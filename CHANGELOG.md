@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/Jubstaaa/configs/compare/v2.2.0...v3.0.0) (2026-11-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* the jubstaa-doctor binary is gone; run alint with alint.yml instead.
+
+### Features
+
+* remove jubstaa-doctor, the repository checks are the alint ruleset ([#41](https://github.com/Jubstaaa/configs/issues/41)) ([cea6ae3](https://github.com/Jubstaaa/configs/commit/cea6ae30be622f40ba6d364c7bb811195dea95bb))
+
 ## [2.2.0](https://github.com/Jubstaaa/configs/compare/v2.1.0...v2.2.0) (2026-11-28)
 
 
