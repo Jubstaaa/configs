@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.0](https://github.com/Jubstaaa/configs/compare/v3.2.0...v3.3.0) (2026-11-28)
+
+
+### Features
+
+* add eslint-plugin-depend, a unicorn subset and rules against agent files and a plain typescript dependency ([#47](https://github.com/Jubstaaa/configs/issues/47)) ([c264eba](https://github.com/Jubstaaa/configs/commit/c264ebaa2a58a093ccd46a5e5e2de45c2e4e664b))
+
 ## [3.2.0](https://github.com/Jubstaaa/configs/compare/v3.1.0...v3.2.0) (2026-11-28)
 
 
