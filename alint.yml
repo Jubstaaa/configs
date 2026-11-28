@@ -108,3 +108,9 @@ rules:
       pattern: '"typescript":\s*"[\^~]?\d[^" |]*"'
       level: error
       message: 'Depend on typescript as the alias "npm:@typescript/typescript6@^6.0.2".'
+    - id: jscpd-threshold
+      kind: file_content_forbidden
+      paths: .jscpd.json
+      pattern: '"threshold":\s*(?:[4-9]|[1-9][0-9]+)'
+      level: error
+      message: 'Duplication above 3 percent fails the build: set "threshold" to 3 or lower and remove the copies.'

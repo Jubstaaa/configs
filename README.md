@@ -144,7 +144,8 @@ as the last heading).
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
 ```
 
-The ruleset also fails a repository that carries `CLAUDE.md`, `AGENTS.md` or markdown
+The ruleset also caps `.jscpd.json` at a `threshold` of 3 (percent of duplicated lines),
+so copy-paste is removed instead of tolerated. It also fails a repository that carries `CLAUDE.md`, `AGENTS.md` or markdown
 under `docs/` (the README is the documentation) and one that depends on
 `typescript` directly instead of through the `npm:@typescript/typescript6` alias.
 
