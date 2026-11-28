@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/Jubstaaa/configs/compare/v2.1.0...v2.2.0) (2026-11-28)
+
+
+### Features
+
+* ship an alint ruleset with the README standard ([#38](https://github.com/Jubstaaa/configs/issues/38)) ([5e4abff](https://github.com/Jubstaaa/configs/commit/5e4abffa8d9a666c922d0ab078ad89b4f779a44d))
+
 ## [2.1.0](https://github.com/Jubstaaa/configs/compare/v2.0.1...v2.1.0) (2026-11-28)
 
 
