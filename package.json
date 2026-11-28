@@ -46,6 +46,7 @@
     "files": [
         "alint.yml",
         "default.json",
+        "dependency-cruiser.js",
         "dist",
         "typescript"
     ],

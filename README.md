@@ -135,7 +135,7 @@ const config: IConfiguration = {
 export default config
 ```
 
-Save it as `.dependency-cruiser.ts`; Node 24 runs it as is.
+Save it as `.dependency-cruiser.ts`; Node 24 runs it as is. The package also ships `dependency-cruiser.js` at its root, because dependency-cruiser resolves `extends` without reading the `exports` map.
 
 ### Repository checks
 
