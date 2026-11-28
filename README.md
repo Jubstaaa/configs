@@ -125,9 +125,11 @@ uvx alint check -c node_modules/@jubstaa/config/alint.yml
 
 The reusable `doctor` workflow of
 [deploy-actions](https://github.com/Jubstaaa/deploy-actions) runs it on every
-pull request. YAML comments are limited to machine-readable ones (the version
-after a pinned action SHA, which Renovate reads, and tool directives); the rule
-is approximate and flags a comment of three or more plain words.
+pull request. YAML comments are limited to machine-readable ones: the version after
+a pinned action SHA, which Renovate reads, and the directives of
+`yaml-language-server`, `renovate`, `yamllint`, `checkov`, `trivy`, `noqa`,
+`shellcheck`, `prettier-ignore` and `zizmor`. The rule is a generated regex, so
+it misses prose that starts with a digit.
 
 The reason to keep comments out of YAML is the same as in code: a comment
 cannot be run, so it goes stale without anything failing. Rationale belongs in
