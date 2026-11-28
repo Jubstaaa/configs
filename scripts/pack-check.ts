@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
 interface Manifest {
-    bin: Record<string, string>
+    bin?: Record<string, string>
     exports: Record<string, Record<string, string> | string>
 }
 
@@ -16,7 +16,7 @@ const report = JSON.parse(
 
 const packed = new Set(report[0]?.files.map(file => file.path) ?? [])
 
-const { bin, exports: map } = JSON.parse(
+const { bin = {}, exports: map } = JSON.parse(
     readFileSync('package.json', 'utf8')
 ) as Manifest
 

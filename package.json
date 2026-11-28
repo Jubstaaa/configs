@@ -94,14 +94,10 @@
         "prettier": "^3.10.1",
         "typescript": "^5.9.3"
     },
-    "bin": {
-        "jubstaa-doctor": "./dist/bin/doctor.js"
-    },
     "packageManager": "bun@1.4.4",
     "scripts": {
         "audit": "bun audit --audit-level=high",
         "build": "tsc -p tsconfig.build.json",
-        "doctor": "node dist/bin/doctor.js",
         "format": "prettier . --write",
         "format:check": "prettier . --check",
         "lint": "eslint .",

@@ -17,6 +17,5 @@ jobs:
             jscpd: false
             depcruise: false
             scripts: |
-                doctor
                 presets:check
                 pack:check

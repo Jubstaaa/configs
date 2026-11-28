@@ -113,8 +113,8 @@ back anywhere else would freeze it in every web project.
 ### Repository checks
 
 `alint.yml` is the ruleset every repository is checked against, run by
-[alint](https://alint.org): the same file, package field, script name and YAML
-comment checks as `jubstaa-doctor` below, plus the README standard (a `# `
+[alint](https://alint.org): the file, package field, script name and YAML comment
+checks every repository needs, plus the README standard (a `# `
 title, a `## Getting started` or `## Usage` section, no legacy section names
 such as `Stack`, `Setup` or `Licence`, no emoji in headings, and `## License`
 as the last heading).
@@ -125,26 +125,9 @@ uvx alint check -c node_modules/@jubstaa/config/alint.yml
 
 The reusable `doctor` workflow of
 [deploy-actions](https://github.com/Jubstaaa/deploy-actions) runs it on every
-pull request. `jubstaa-doctor` is deprecated and goes away in the next major
-version.
-
-#### jubstaa-doctor
-
-```sh
-npx --yes --package=@jubstaa/config jubstaa-doctor
-```
-
-`jubstaa-doctor` checks what every repository is supposed to have, from the
-repository root. `--only=<check>[,<check>]` runs a subset; the checks are
-`yaml-comments`, `files`, `package`, `readme` and `scripts`.
-
-| Check           | What it fails on                                                                                                                                                                                                                                                                                                                                   |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `yaml-comments` | a prose comment in any tracked `.yml`/`.yaml`. Machine-readable ones stay: the version after a pinned action SHA (`# v7.0.1`), which is what Renovate reads to know which tag that SHA is, plus `yaml-language-server:`, `renovate:`, `yamllint`, `checkov:skip=`, `trivy:ignore:`, `noqa`, `shellcheck disable=`, `prettier-ignore` and `zizmor:` |
-| `files`         | a missing `LICENSE` or `README.md`                                                                                                                                                                                                                                                                                                                 |
-| `package`       | a missing `license`, `name`, `repository` or `packageManager`; a public package with no `version`                                                                                                                                                                                                                                                  |
-| `readme`        | a `README.md` with no `# ` title or no `## License` section; code blocks do not count                                                                                                                                                                                                                                                              |
-| `scripts`       | a script under an old name — `type-check`, `tsc`, `types`, `deps:check`, `deps:graph`, `dupes`, `duplication` — when the canonical name (`typecheck`, `depcruise`, `jscpd`) is not also defined                                                                                                                                                    |
+pull request. YAML comments are limited to machine-readable ones (the version
+after a pinned action SHA, which Renovate reads, and tool directives); the rule
+is approximate and flags a comment of three or more plain words.
 
 The reason to keep comments out of YAML is the same as in code: a comment
 cannot be run, so it goes stale without anything failing. Rationale belongs in
