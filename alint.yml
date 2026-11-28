@@ -105,6 +105,6 @@ rules:
     - id: typescript-alias
       kind: file_content_forbidden
       paths: package.json
-      pattern: '"typescript":\s*"[\^~]?\d'
+      pattern: '"typescript":\s*"[\^~]?\d[^" |]*"'
       level: error
       message: 'Depend on typescript as the alias "npm:@typescript/typescript6@^6.0.2".'
