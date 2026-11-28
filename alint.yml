@@ -1,0 +1,96 @@
+version: 1
+rules:
+    - id: license-exists
+      kind: file_exists
+      paths: LICENSE
+      root_only: true
+      level: error
+      message: The repository needs a LICENSE file at the root.
+    - id: readme-exists
+      kind: file_exists
+      paths: README.md
+      root_only: true
+      level: error
+      message: The repository needs a README.md at the root.
+    - id: package-license
+      kind: json_path_matches
+      paths: package.json
+      path: '$.license'
+      matches: '.+'
+      level: error
+      message: package.json needs a "license".
+    - id: package-name
+      kind: json_path_matches
+      paths: package.json
+      path: '$.name'
+      matches: '.+'
+      level: error
+      message: package.json needs a "name".
+    - id: package-repository
+      kind: json_path_matches
+      paths: package.json
+      path: '$.repository.url'
+      matches: '.+'
+      level: error
+      message: package.json needs "repository" as an object with a "url".
+    - id: package-manager-pinned
+      kind: json_path_matches
+      paths: package.json
+      path: '$.packageManager'
+      matches: '^\w+@\d'
+      level: error
+      message: Pin "packageManager" in package.json to the version CI installs.
+    - id: script-alias-typecheck
+      kind: json_path_absent
+      paths: package.json
+      path: '$.scripts["tsc","type","types","type-check","check-types","ts-check"]'
+      level: error
+      message: Name the script "typecheck".
+    - id: script-alias-jscpd
+      kind: json_path_absent
+      paths: package.json
+      path: '$.scripts["dupes","duplication"]'
+      level: error
+      message: Name the script "jscpd".
+    - id: script-alias-depcruise
+      kind: json_path_absent
+      paths: package.json
+      path: '$.scripts["deps:check","deps:graph"]'
+      level: error
+      message: Name the script "depcruise".
+    - id: readme-title
+      kind: file_content_matches
+      paths: README.md
+      pattern: '(?m)^# \S'
+      level: error
+      message: README.md starts with a "# name" title.
+    - id: readme-license-last
+      kind: markdown_required_headings
+      paths: README.md
+      headings: ['*', '## License']
+      level: error
+      message: README.md ends with a "## License" section, spelled License.
+    - id: readme-start-section
+      kind: file_content_matches
+      paths: README.md
+      pattern: '(?mi)^## (getting started|usage)\s*$'
+      level: error
+      message: README.md needs a "## Getting started" or "## Usage" section.
+    - id: readme-legacy-headings
+      kind: file_content_forbidden
+      paths: README.md
+      pattern: '(?mi)^##\s+(stack|tech stack|running it|setup|install|installation|licence)\s*$'
+      level: error
+      message: Rename the section to the README standard (Getting started, Usage, Development, Deployment, License).
+    - id: readme-no-emoji-headings
+      kind: file_content_forbidden
+      paths: README.md
+      pattern: '(?m)^#{1,6} .*[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B50}]'
+      level: error
+      message: Headings carry no emoji.
+    - id: yaml-prose-comments
+      kind: file_content_forbidden
+      paths: '**/*.{yml,yaml}'
+      pattern: '(?m)(^|\s)#\s*[A-Za-z]{2,}\s+[a-z]{2,}\s+[a-z]{2,}'
+      level: error
+      message: No prose comments in YAML; keep version pins and tool directives only.

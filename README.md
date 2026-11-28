@@ -11,13 +11,13 @@ style — semicolons on, two-space indent — from every other. The settings her
 are the ones most of those repositories already agreed on, raised to the
 strictest version any of them had reached.
 
-## Install
+## Getting started
 
 ```bash
 bun add -D @jubstaa/config
 ```
 
-## Use
+## Usage
 
 ### ESLint
 
@@ -111,6 +111,24 @@ so on) are held back only in `apps/mobile`, where the Expo app lives: holding `r
 back anywhere else would freeze it in every web project.
 
 ### Repository checks
+
+`alint.yml` is the ruleset every repository is checked against, run by
+[alint](https://alint.org): the same file, package field, script name and YAML
+comment checks as `jubstaa-doctor` below, plus the README standard (a `# `
+title, a `## Getting started` or `## Usage` section, no legacy section names
+such as `Stack`, `Setup` or `Licence`, no emoji in headings, and `## License`
+as the last heading).
+
+```sh
+uvx alint check -c node_modules/@jubstaa/config/alint.yml
+```
+
+The reusable `doctor` workflow of
+[deploy-actions](https://github.com/Jubstaaa/deploy-actions) runs it on every
+pull request. `jubstaa-doctor` is deprecated and goes away in the next major
+version.
+
+#### jubstaa-doctor
 
 ```sh
 npx --yes --package=@jubstaa/config jubstaa-doctor
