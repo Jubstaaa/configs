@@ -144,6 +144,10 @@ as the last heading).
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
 ```
 
+The ruleset also fails a repository that carries `CLAUDE.md`, `AGENTS.md` or markdown
+under `docs/` (the README is the documentation) and one that depends on
+`typescript` directly instead of through the `npm:@typescript/typescript6` alias.
+
 The reusable `doctor` workflow of
 [deploy-actions](https://github.com/Jubstaaa/deploy-actions) runs it on every
 pull request. YAML comments are limited to machine-readable ones: the version after
@@ -191,6 +195,12 @@ against the file that declares it, so a project extending
 `@jubstaa/config/tsconfig/library` and emitting would have written its build
 into `node_modules`. Paths describe a project's layout, so they belong in the
 project.
+
+The ESLint presets also include `eslint-plugin-depend`, which flags a dependency that
+has a native or lighter replacement (`axios` for `fetch`, for example), and a short
+list of `eslint-plugin-unicorn` rules that prefer the platform's own methods
+(`replaceAll`, `Set#has`, `node:` imports and similar). The rest of unicorn is left off:
+its naming and `null` rules are opinions, not defects.
 
 ## What the presets decide
 

@@ -13,3 +13,10 @@ declare module 'eslint-plugin-jsx-a11y' {
     }
     export default plugin
 }
+
+declare module 'eslint-plugin-depend' {
+    import type { Linter } from 'eslint'
+
+    const plugin: { configs: { 'flat/recommended': Linter.Config } }
+    export default plugin
+}

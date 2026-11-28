@@ -94,3 +94,17 @@ rules:
       pattern: '(?m)(?:^|\s)#(?: ?(?:[^0123456789cnprstvyz\s]|y(?:[^a]|a(?:[^m]|m(?:[^l]|l(?:[^\-l]|\-(?:[^l]|l(?:[^a]|a(?:[^n]|n(?:[^g]|g(?:[^u]|u(?:[^a]|a(?:[^g]|g(?:[^e]|e(?:[^\-]|\-(?:[^s]|s(?:[^e]|e(?:[^r]|r(?:[^v]|v(?:[^e]|e(?:[^r]|r(?:[^:]))))))))))))))))|l(?:[^i]|i(?:[^n]|n(?:[^t]|t(?:\w))))))))|r(?:[^e]|e(?:[^n]|n(?:[^o]|o(?:[^v]|v(?:[^a]|a(?:[^t]|t(?:[^e]|e(?:[^:]))))))))|c(?:[^h]|h(?:[^e]|e(?:[^c]|c(?:[^k]|k(?:[^o]|o(?:[^v]|v(?:[^:]|:(?:[^s]|s(?:[^k]|k(?:[^i]|i(?:[^p]|p(?:[^=]))))))))))))|t(?:[^r]|r(?:[^i]|i(?:[^v]|v(?:[^y]|y(?:[^:]|:(?:[^i]|i(?:[^g]|g(?:[^n]|n(?:[^o]|o(?:[^r]|r(?:[^e]|e(?:[^:]))))))))))))|n(?:[^o]|o(?:[^q]|q(?:[^a]|a(?:\w))))|s(?:[^h]|h(?:[^e]|e(?:[^l]|l(?:[^l]|l(?:[^c]|c(?:[^h]|h(?:[^e]|e(?:[^c]|c(?:[^k]|k(?:[^ ]| (?:[^ds]|d(?:[^i]|i(?:[^s]|s(?:[^a]|a(?:[^b]|b(?:[^l]|l(?:[^e]|e(?:[^=])))))))|s(?:[^h]|h(?:[^e]|e(?:[^l]|l(?:[^l]|l(?:[^=]))))))))))))))))|p(?:[^r]|r(?:[^e]|e(?:[^t]|t(?:[^t]|t(?:[^i]|i(?:[^e]|e(?:[^r]|r(?:[^\-]|\-(?:[^i]|i(?:[^g]|g(?:[^n]|n(?:[^o]|o(?:[^r]|r(?:[^e]|e(?:\w)))))))))))))))|z(?:[^i]|i(?:[^z]|z(?:[^m]|m(?:[^o]|o(?:[^r]|r(?:[^:]|:(?:[^ ])))))))|v(?:[^0-9]))|  +\S)'
       level: error
       message: No prose comments in YAML; keep version pins and tool directives only.
+    - id: no-agent-files
+      kind: file_absent
+      paths:
+          - CLAUDE.md
+          - AGENTS.md
+          - docs/**/*.md
+      level: error
+      message: The README is the project documentation; no CLAUDE.md, AGENTS.md or markdown under docs/.
+    - id: typescript-alias
+      kind: file_content_forbidden
+      paths: package.json
+      pattern: '"typescript":\s*"[\^~]?\d[^" |]*"'
+      level: error
+      message: 'Depend on typescript as the alias "npm:@typescript/typescript6@^6.0.2".'
