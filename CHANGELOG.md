@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.0](https://github.com/Jubstaaa/configs/compare/v3.3.0...v3.4.0) (2026-11-28)
+
+
+### Features
+
+* cap the jscpd duplication threshold at 3 percent ([#50](https://github.com/Jubstaaa/configs/issues/50)) ([5558ea2](https://github.com/Jubstaaa/configs/commit/5558ea24b33bb982a6b6871bbd75bbda6888df05))
+
 ## [3.3.0](https://github.com/Jubstaaa/configs/compare/v3.2.0...v3.3.0) (2026-11-28)
 
 
