@@ -10,7 +10,10 @@
     },
     "type": "module",
     "exports": {
-        "./dependency-cruiser": "./dependency-cruiser.cjs",
+        "./dependency-cruiser": {
+            "types": "./dist/dependency-cruiser.d.ts",
+            "default": "./dist/dependency-cruiser.js"
+        },
         "./eslint/base": {
             "types": "./dist/eslint/base.d.ts",
             "default": "./dist/eslint/base.js"
@@ -43,7 +46,6 @@
     "files": [
         "alint.yml",
         "default.json",
-        "dependency-cruiser.cjs",
         "dist",
         "typescript"
     ],
@@ -90,6 +92,7 @@
     "homepage": "https://github.com/Jubstaaa/configs#readme",
     "devDependencies": {
         "@types/node": "^26.6.11",
+        "dependency-cruiser": "^18.9.0",
         "eslint": "^10.15.0",
         "eslint-config-next": "^16.4.6",
         "eslint-plugin-react-hooks": "^7.1.1",

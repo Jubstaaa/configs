@@ -1,6 +1,8 @@
+import type { IConfiguration } from 'dependency-cruiser'
+
 const TEST_FILE = '[.](?:test|spec)[.]tsx?$'
 
-module.exports = {
+const config: IConfiguration = {
     forbidden: [
         {
             from: {},
@@ -73,3 +75,5 @@ module.exports = {
         tsPreCompilationDeps: true,
     },
 }
+
+export default config

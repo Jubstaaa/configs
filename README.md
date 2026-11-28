@@ -117,8 +117,10 @@ orphan modules, no dev dependency imported from shipped code, nothing
 unresolvable, deprecated or missing from `package.json`. A project extends it and
 adds its own architecture rules; a rule with the same name replaces the shared one.
 
-```js
-module.exports = {
+```ts
+import type { IConfiguration } from 'dependency-cruiser'
+
+const config: IConfiguration = {
     extends: '@jubstaa/config/dependency-cruiser',
     forbidden: [
         {
@@ -129,7 +131,11 @@ module.exports = {
         },
     ],
 }
+
+export default config
 ```
+
+Save it as `.dependency-cruiser.ts`; Node 24 runs it as is.
 
 ### Repository checks
 
@@ -144,7 +150,9 @@ as the last heading).
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
 ```
 
-The ruleset also caps `.jscpd.json` at a `threshold` of 3 (percent of duplicated lines),
+The ruleset also requires a `.node-version` file naming Node 24 or newer in every
+repository with a `package.json`, and a dependency-cruiser configuration written as
+`.dependency-cruiser.ts`. It also caps `.jscpd.json` at a `threshold` of 3 (percent of duplicated lines),
 so copy-paste is removed instead of tolerated. It also fails a repository that carries `CLAUDE.md`, `AGENTS.md` or markdown
 under `docs/` (the README is the documentation) and one that depends on
 `typescript` directly instead of through the `npm:@typescript/typescript6` alias.
