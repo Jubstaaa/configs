@@ -1,12 +1,41 @@
 import type { Linter } from 'eslint'
 
 import prettier from 'eslint-config-prettier/flat'
+import depend from 'eslint-plugin-depend'
 import noComments from 'eslint-plugin-no-comments'
 import perfectionist from 'eslint-plugin-perfectionist'
+import unicorn from 'eslint-plugin-unicorn'
 import { defineConfig, includeIgnoreFile } from 'eslint/config'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import tseslint from 'typescript-eslint'
+
+const UNICORN_RULES = [
+    'error-message',
+    'no-array-push-push',
+    'no-instanceof-builtins',
+    'no-new-array',
+    'no-typeof-undefined',
+    'no-useless-fallback-in-spread',
+    'no-useless-promise-resolve-reject',
+    'no-useless-spread',
+    'prefer-array-find',
+    'prefer-array-flat',
+    'prefer-array-flat-map',
+    'prefer-array-some',
+    'prefer-date-now',
+    'prefer-includes',
+    'prefer-node-protocol',
+    'prefer-number-properties',
+    'prefer-optional-catch-binding',
+    'prefer-set-has',
+    'prefer-string-replace-all',
+    'prefer-string-slice',
+    'prefer-string-starts-ends-with',
+    'prefer-structured-clone',
+    'prefer-type-error',
+    'throw-new-error',
+]
 
 export interface PresetOptions {
     internalPattern?: string[] | undefined
@@ -55,6 +84,14 @@ export function base({
                     { allowNumber: true },
                 ],
             },
+        },
+
+        depend.configs['flat/recommended'],
+        {
+            plugins: { unicorn },
+            rules: Object.fromEntries(
+                UNICORN_RULES.map(rule => [`unicorn/${rule}`, 'error'])
+            ),
         },
 
         perfectionist.configs['recommended-natural'],
