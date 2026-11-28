@@ -110,6 +110,27 @@ everywhere, and the versions each Expo SDK pins (`react`, `react-native`, reanim
 so on) are held back only in `apps/mobile`, where the Expo app lives: holding `react`
 back anywhere else would freeze it in every web project.
 
+### Dependency rules
+
+`dependency-cruiser` holds the rules every project shares: no import cycles, no
+orphan modules, no dev dependency imported from shipped code, nothing
+unresolvable, deprecated or missing from `package.json`. A project extends it and
+adds its own architecture rules; a rule with the same name replaces the shared one.
+
+```js
+module.exports = {
+    extends: '@jubstaa/config/dependency-cruiser',
+    forbidden: [
+        {
+            from: { path: '^src/lib/' },
+            name: 'lib-not-to-app',
+            severity: 'error',
+            to: { path: '^src/app/' },
+        },
+    ],
+}
+```
+
 ### Repository checks
 
 `alint.yml` is the ruleset every repository is checked against, run by
