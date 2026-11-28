@@ -10,6 +10,7 @@
     },
     "type": "module",
     "exports": {
+        "./dependency-cruiser": "./dependency-cruiser.cjs",
         "./eslint/base": {
             "types": "./dist/eslint/base.d.ts",
             "default": "./dist/eslint/base.js"
@@ -42,6 +43,7 @@
     "files": [
         "alint.yml",
         "default.json",
+        "dependency-cruiser.cjs",
         "dist",
         "typescript"
     ],
