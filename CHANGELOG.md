@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0](https://github.com/Jubstaaa/configs/compare/v3.1.0...v3.2.0) (2026-11-28)
+
+
+### Features
+
+* share the dependency-cruiser rules every project uses ([#45](https://github.com/Jubstaaa/configs/issues/45)) ([81a20b2](https://github.com/Jubstaaa/configs/commit/81a20b20e708e2dd9312e09cf51e33f10e898f7d))
+
 ## [3.1.0](https://github.com/Jubstaaa/configs/compare/v3.0.0...v3.1.0) (2026-11-28)
 
 
