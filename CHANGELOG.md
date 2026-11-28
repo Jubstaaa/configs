@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.0](https://github.com/Jubstaaa/configs/compare/v3.4.0...v3.5.0) (2026-11-28)
+
+
+### Features
+
+* write the shared depcruise rules in TypeScript and require a .node-version file ([#52](https://github.com/Jubstaaa/configs/issues/52)) ([0e4aa2c](https://github.com/Jubstaaa/configs/commit/0e4aa2c8a33f11a8090e624fff581f9b8927adfb))
+
 ## [3.4.0](https://github.com/Jubstaaa/configs/compare/v3.3.0...v3.4.0) (2026-11-28)
 
 
