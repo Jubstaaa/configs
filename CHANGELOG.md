@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.0](https://github.com/Jubstaaa/configs/compare/v3.0.0...v3.1.0) (2026-11-28)
+
+
+### Features
+
+* match the YAML comment allowlist exactly in the alint ruleset ([#43](https://github.com/Jubstaaa/configs/issues/43)) ([f162388](https://github.com/Jubstaaa/configs/commit/f162388d4a17e5e50ee5076580e66e3e2e80afea))
+
 ## [3.0.0](https://github.com/Jubstaaa/configs/compare/v2.2.0...v3.0.0) (2026-11-28)
 
 
