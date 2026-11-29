@@ -135,7 +135,7 @@ const config: IConfiguration = {
 export default config
 ```
 
-Save it as `.dependency-cruiser.ts`; Node 24 runs it as is. The package also ships `dependency-cruiser.js` at its root, because dependency-cruiser resolves `extends` without reading the `exports` map.
+Save it as `.dependency-cruiser.ts`; Node 26 runs it as is. The package also ships `dependency-cruiser.js` at its root, because dependency-cruiser resolves `extends` without reading the `exports` map.
 
 ### Repository checks
 
@@ -150,7 +150,7 @@ as the last heading).
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
 ```
 
-The ruleset also requires a `.node-version` file naming Node 24 or newer in every
+The ruleset also requires a `.node-version` file naming Node 26 or newer in every
 repository with a `package.json`, and a dependency-cruiser configuration written as
 `.dependency-cruiser.ts`. It also caps `.jscpd.json` at a `threshold` of 3 (percent of duplicated lines),
 so copy-paste is removed instead of tolerated. It also fails a repository that carries `CLAUDE.md`, `AGENTS.md` or markdown

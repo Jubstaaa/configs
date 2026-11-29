@@ -123,13 +123,13 @@ rules:
       root_only: true
       when: facts.has_package
       level: error
-      message: Pin the Node version CI and local installs use in a .node-version file (24 or newer).
-    - id: node-version-24
+      message: Pin the Node version CI and local installs use in a .node-version file (26 or newer).
+    - id: node-version-26
       kind: file_content_matches
       paths: .node-version
-      pattern: '^(?:2[4-9]|[3-9][0-9])(?:[.][0-9]+){0,2}\s*$'
+      pattern: '^(?:2[6-9]|[3-9][0-9])(?:[.][0-9]+){0,2}\s*$'
       level: error
-      message: .node-version must name Node 24 or newer.
+      message: .node-version must name Node 26 or newer.
     - id: depcruise-config-ts
       kind: file_absent
       paths:
