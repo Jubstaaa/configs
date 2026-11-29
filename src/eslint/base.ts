@@ -13,6 +13,8 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import tseslint from 'typescript-eslint'
 
+const COMPLEXITY_LEVEL = 'warn'
+
 const UNICORN_RULES = [
     'error-message',
     'no-array-push-push',
@@ -121,6 +123,28 @@ export function base({
             ),
         },
 
+        {
+            files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
+            rules: {
+                'complexity': [COMPLEXITY_LEVEL, 15],
+                'max-depth': [COMPLEXITY_LEVEL, 4],
+                'max-lines': [
+                    COMPLEXITY_LEVEL,
+                    { max: 400, skipBlankLines: true, skipComments: true },
+                ],
+                'max-lines-per-function': [
+                    COMPLEXITY_LEVEL,
+                    {
+                        IIFEs: true,
+                        max: 100,
+                        skipBlankLines: true,
+                        skipComments: true,
+                    },
+                ],
+                'max-params': [COMPLEXITY_LEVEL, 5],
+            },
+        },
+
         perfectionist.configs['recommended-natural'],
         {
             rules: {
@@ -181,6 +205,8 @@ export function base({
                 '@typescript-eslint/no-unsafe-member-access': 'off',
                 '@typescript-eslint/require-await': 'off',
                 '@typescript-eslint/unbound-method': 'off',
+                'max-lines': 'off',
+                'max-lines-per-function': 'off',
                 'no-console': 'off',
             },
         },
