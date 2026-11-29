@@ -12,5 +12,6 @@
         "prettier.config.ts",
         "scripts",
         "test"
-    ]
+    ],
+    "exclude": ["test/fixtures"]
 }

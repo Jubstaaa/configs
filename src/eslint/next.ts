@@ -34,7 +34,11 @@ function a11yBlock(): Linter.Config[] {
         ?.plugins?.['jsx-a11y']
     const rules = registered?.configs?.recommended as Linter.Config | undefined
 
-    if (!rules?.rules) return []
+    if (!rules?.rules) {
+        throw new Error(
+            'eslint-config-next no longer registers jsx-a11y recommended rules; update the next preset'
+        )
+    }
 
     return [{ files: ['**/*.{jsx,tsx}'], rules: rules.rules }]
 }
