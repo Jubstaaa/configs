@@ -248,6 +248,11 @@ preset. These catch floating promises, unsafe `any` flow and misused
 them naturally; `consistent-type-imports` writes them inline. That combination
 is what `verbatimModuleSyntax` needs to erase types correctly.
 
+**Imports reach at most one level up.** `./x` and `../x` are fine; `../../x`
+and deeper are an `error`, as is `../..`. Use the `@/` alias in apps, or the
+package `imports` field (`#...`) in published libraries, so a file can move
+without rewriting its imports.
+
 **Unused code is an error, with `_` as the escape hatch.** A leading underscore
 on a variable, argument or caught error silences it, so a deliberate placeholder
 reads differently from an oversight.

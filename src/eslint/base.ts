@@ -68,6 +68,24 @@ const UNICORN_CONFIG: Linter.Config = {
     ),
 }
 
+const IMPORT_DEPTH_CONFIG: Linter.Config = {
+    files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
+    rules: {
+        'no-restricted-imports': [
+            'error',
+            {
+                patterns: [
+                    {
+                        group: ['../../*', '../..'],
+                        message:
+                            'Imports two or more levels up are not allowed: use the "@/" alias in apps, or the package "imports" field ("#...") in published libraries. "./x" and "../x" stay allowed.',
+                    },
+                ],
+            },
+        ],
+    },
+}
+
 const COMPLEXITY_CONFIG: Linter.Config = {
     files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
     rules: {
@@ -171,6 +189,7 @@ export function base({
         ...tailwindConfigs(tailwindEntry),
         UNICORN_CONFIG,
         COMPLEXITY_CONFIG,
+        IMPORT_DEPTH_CONFIG,
         perfectionist.configs['recommended-natural'],
         importOrderConfig(internalPattern),
         NO_COMMENTS_CONFIG,
