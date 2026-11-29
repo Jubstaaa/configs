@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.10.0](https://github.com/Jubstaaa/configs/compare/v3.9.0...v3.10.0) (2026-11-29)
+
+
+### Features
+
+* ship a shared hadolint configuration ([#75](https://github.com/Jubstaaa/configs/issues/75)) ([d86ea26](https://github.com/Jubstaaa/configs/commit/d86ea26dfaac27d869ca8e7fcba2929ef46025a4))
+
 ## [3.9.0](https://github.com/Jubstaaa/configs/compare/v3.8.0...v3.9.0) (2026-11-29)
 
 
