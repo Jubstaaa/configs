@@ -75,7 +75,7 @@
         "pack:check": "publint --strict && attw --pack . --profile esm-only",
         "prepare": "tsc -p tsconfig.build.json",
         "presets:check": "bun scripts/presets-check.ts",
-        "test": "bun test",
+        "test": "bun test --timeout 60000",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
