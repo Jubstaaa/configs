@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.6.0](https://github.com/Jubstaaa/configs/compare/v3.5.1...v3.6.0) (2026-11-29)
+
+
+### Features
+
+* require Node 26 or newer in the .node-version file ([#57](https://github.com/Jubstaaa/configs/issues/57)) ([0714f84](https://github.com/Jubstaaa/configs/commit/0714f84cb40ad7a7faed54d481cbe4f1b6eb136f))
+
 ## [3.5.1](https://github.com/Jubstaaa/configs/compare/v3.5.0...v3.5.1) (2026-11-28)
 
 
