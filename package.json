@@ -62,6 +62,7 @@
         "default.json",
         "dependency-cruiser.js",
         "dist",
+        "hadolint.yaml",
         "typescript"
     ],
     "scripts": {

@@ -152,6 +152,20 @@ For a Tailwind v4 stylesheet other than the default, call it:
 `react` presets take `tailwindEntry: 'src/app/globals.css'`, which turns on
 `eslint-plugin-better-tailwindcss` correctness rules (unknown, duplicate and conflicting classes).
 
+### Dockerfile lint
+
+`hadolint.yaml` is the shared [hadolint](https://github.com/hadolint/hadolint) configuration. It ignores `DL3018` (pinned `apk add` versions break on every Alpine point release) and `DL3066` (a named non-root `USER` is fine) and keeps every other rule on. The `quality-gate` workflow of [deploy-actions](https://github.com/Jubstaaa/deploy-actions) uses it for a repository without its own `.hadolint.yaml`. A repository that serves HTTP opts in to the missing-`HEALTHCHECK` rule in its own `.hadolint.yaml`:
+
+```yaml
+override:
+    error:
+        - DL3057
+```
+
+```sh
+hadolint --config node_modules/@jubstaa/config/hadolint.yaml Dockerfile
+```
+
 ### Repository checks
 
 `alint.yml` is the ruleset every repository is checked against, run by
