@@ -9,7 +9,7 @@ permissions:
     contents: read
 
 jobs:
-    check:
+    gate:
         uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@bbf771c39e028fce882239cb12d897e14decae60 # v2.6.0
         with:
             node-version-file: .node-version
@@ -19,3 +19,13 @@ jobs:
             scripts: |
                 presets:check
                 pack:check
+
+    check:
+        needs: [gate]
+        if: ${{ !cancelled() }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 2
+        steps:
+            - env:
+                  GATE_RESULT: ${{ needs.gate.result }}
+              run: test "$GATE_RESULT" = success
