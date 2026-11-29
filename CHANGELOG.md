@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.7.1](https://github.com/Jubstaaa/configs/compare/v3.7.0...v3.7.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* declare eslint-plugin-jsx-a11y, which the react preset imports ([#66](https://github.com/Jubstaaa/configs/issues/66)) ([0bd84a2](https://github.com/Jubstaaa/configs/commit/0bd84a2d472e1bb3f574f2393fb1ca4ed7d65da5))
+
 ## [3.7.0](https://github.com/Jubstaaa/configs/compare/v3.6.0...v3.7.0) (2026-11-29)
 
 
