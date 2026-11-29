@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9.0](https://github.com/Jubstaaa/configs/compare/v3.8.0...v3.9.0) (2026-11-29)
+
+
+### Features
+
+* make the complexity and size limits errors ([#73](https://github.com/Jubstaaa/configs/issues/73)) ([5ac7d4b](https://github.com/Jubstaaa/configs/commit/5ac7d4be08c55578daa94e3e456dc266534d795f))
+
 ## [3.8.0](https://github.com/Jubstaaa/configs/compare/v3.7.1...v3.8.0) (2026-11-29)
 
 
