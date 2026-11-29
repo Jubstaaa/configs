@@ -138,3 +138,40 @@ rules:
           - .dependency-cruiser.mjs
       level: error
       message: 'Write the dependency-cruiser configuration as .dependency-cruiser.ts.'
+    - id: gitignore-exists
+      kind: file_exists
+      paths: .gitignore
+      root_only: true
+      level: error
+      message: The repository needs a .gitignore at the root.
+    - id: gitignore-node-modules
+      kind: file_content_matches
+      paths: .gitignore
+      pattern: '(?m)^/?node_modules/?$'
+      when: facts.has_package
+      level: error
+      message: .gitignore must ignore node_modules.
+    - id: gitignore-env
+      kind: file_content_matches
+      paths: .gitignore
+      pattern: '(?m)^/?\.env(?:\*|\.\*|\.local)?$'
+      level: error
+      message: .gitignore must ignore .env files.
+    - id: gitignore-ds-store
+      kind: file_content_matches
+      paths: .gitignore
+      pattern: '(?m)^(?:\*\*/)?\.DS_Store$'
+      level: error
+      message: .gitignore must ignore .DS_Store.
+    - id: gitignore-mcp
+      kind: file_content_matches
+      paths: .gitignore
+      pattern: '(?m)^/?\.mcp\.json$'
+      level: error
+      message: .gitignore must ignore the local .mcp.json.
+    - id: gitignore-claude
+      kind: file_content_matches
+      paths: .gitignore
+      pattern: '(?m)^/?\.claude/?\*?$'
+      level: error
+      message: .gitignore must ignore the local .claude folder.

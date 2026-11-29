@@ -10,6 +10,7 @@ import { base } from './base.js'
 
 export function next({
     internalPattern = ['^@/'],
+    tailwindEntry,
     tsconfigRootDir,
 }: PresetOptions = {}): Linter.Config[] {
     return defineConfig([
@@ -23,7 +24,7 @@ export function next({
         ...nextVitals,
         ...nextTs,
         ...a11yBlock(),
-        ...base({ internalPattern, tsconfigRootDir }),
+        ...base({ internalPattern, tailwindEntry, tsconfigRootDir }),
         {
             files: ['next.config.{ts,mts,js,mjs}'],
             rules: { '@typescript-eslint/require-await': 'off' },

@@ -137,6 +137,21 @@ export default config
 
 Save it as `.dependency-cruiser.ts`; Node 26 runs it as is. The package also ships `dependency-cruiser.js` at its root, because dependency-cruiser resolves `extends` without reading the `exports` map.
 
+### Tailwind
+
+`@jubstaa/config/prettier/tailwind` is the Prettier config with the Tailwind class sorter
+and `package.json` key sorting already wired in, so a project does not install or list
+the plugins itself:
+
+```ts
+export { default } from '@jubstaa/config/prettier/tailwind'
+```
+
+For a Tailwind v4 stylesheet other than the default, call it:
+`export default tailwind({ stylesheet: './src/styles/global.css' })`. The ESLint `next` and
+`react` presets take `tailwindEntry: 'src/app/globals.css'`, which turns on
+`eslint-plugin-better-tailwindcss` correctness rules (unknown, duplicate and conflicting classes).
+
 ### Repository checks
 
 `alint.yml` is the ruleset every repository is checked against, run by
@@ -152,7 +167,8 @@ uvx alint check -c node_modules/@jubstaa/config/alint.yml
 
 The ruleset also requires a `.node-version` file naming Node 26 or newer in every
 repository with a `package.json`, and a dependency-cruiser configuration written as
-`.dependency-cruiser.ts`. It also caps `.jscpd.json` at a `threshold` of 3 (percent of duplicated lines),
+`.dependency-cruiser.ts`. It also requires a `.gitignore` that covers `node_modules`, `.env` files,
+`.DS_Store`, the local `.mcp.json` and the `.claude` folder, and caps `.jscpd.json` at a `threshold` of 3 (percent of duplicated lines),
 so copy-paste is removed instead of tolerated. It also fails a repository that carries `CLAUDE.md`, `AGENTS.md` or markdown
 under `docs/` (the README is the documentation) and one that depends on
 `typescript` directly instead of through the `npm:@typescript/typescript6` alias.
@@ -205,7 +221,7 @@ against the file that declares it, so a project extending
 into `node_modules`. Paths describe a project's layout, so they belong in the
 project.
 
-The ESLint presets also include `eslint-plugin-depend`, which flags a dependency that
+The ESLint presets also include `eslint-plugin-regexp` (regex mistakes and super-linear backtracking), `eslint-plugin-eslint-comments` (every `eslint-disable` needs a `-- reason`), and `eslint-plugin-depend`, which flags a dependency that
 has a native or lighter replacement (`axios` for `fetch`, for example), and a short
 list of `eslint-plugin-unicorn` rules that prefer the platform's own methods
 (`replaceAll`, `Set#has`, `node:` imports and similar). The rest of unicorn is left off:
