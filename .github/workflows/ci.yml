@@ -13,7 +13,6 @@ jobs:
         uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@bbf771c39e028fce882239cb12d897e14decae60 # v2.6.0
         with:
             node-version-file: .node-version
-            test: false
             knip: false
             jscpd: false
             depcruise: false

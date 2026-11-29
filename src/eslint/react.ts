@@ -16,10 +16,8 @@ export interface ReactPresetOptions extends PresetOptions {
 export type RefreshTarget = 'next' | 'recommended' | 'vite'
 
 export function react({
-    internalPattern = ['^@/'],
     refresh = 'vite',
-    tailwindEntry,
-    tsconfigRootDir,
+    ...options
 }: ReactPresetOptions = {}): Linter.Config[] {
     return defineConfig([
         globalIgnores(['dist/**', 'build/**', 'coverage/**']),
@@ -28,7 +26,7 @@ export function react({
             reactRefresh.configs[refresh]
         ),
         jsxA11y.flatConfigs.recommended,
-        ...base({ internalPattern, tailwindEntry, tsconfigRootDir }),
+        ...base(options),
     ])
 }
 
