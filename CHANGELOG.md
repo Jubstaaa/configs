@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.7.0](https://github.com/Jubstaaa/configs/compare/v3.6.0...v3.7.0) (2026-11-29)
+
+
+### Features
+
+* add regexp, eslint-comments and Tailwind presets, a shared packagejson sorter and gitignore rules ([#59](https://github.com/Jubstaaa/configs/issues/59)) ([4c59904](https://github.com/Jubstaaa/configs/commit/4c59904a65570f65de9c320b6ef0a5d574ada4ac))
+
 ## [3.6.0](https://github.com/Jubstaaa/configs/compare/v3.5.1...v3.6.0) (2026-11-29)
 
 
