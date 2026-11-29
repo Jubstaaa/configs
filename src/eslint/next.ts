@@ -8,11 +8,7 @@ import type { PresetOptions } from './base.js'
 
 import { base } from './base.js'
 
-export function next({
-    internalPattern = ['^@/'],
-    tailwindEntry,
-    tsconfigRootDir,
-}: PresetOptions = {}): Linter.Config[] {
+export function next(options: PresetOptions = {}): Linter.Config[] {
     return defineConfig([
         globalIgnores([
             '.next/**',
@@ -24,7 +20,7 @@ export function next({
         ...nextVitals,
         ...nextTs,
         ...a11yBlock(),
-        ...base({ internalPattern, tailwindEntry, tsconfigRootDir }),
+        ...base(options),
         {
             files: ['next.config.{ts,mts,js,mjs}'],
             rules: { '@typescript-eslint/require-await': 'off' },

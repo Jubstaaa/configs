@@ -6,5 +6,11 @@
         "noEmit": true,
         "types": ["node"]
     },
-    "include": ["src", "eslint.config.ts", "prettier.config.ts", "scripts"]
+    "include": [
+        "src",
+        "eslint.config.ts",
+        "prettier.config.ts",
+        "scripts",
+        "test"
+    ]
 }
