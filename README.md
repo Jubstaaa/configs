@@ -175,6 +175,16 @@ entries, README structure, the dependency-cruiser and jscpd settings, and the
 banned `CLAUDE.md`, `AGENTS.md` and `docs/` files); read the file for the exact
 list instead of a copy of it here, which would drift.
 
+`.env.example` is checked in three ways: a private application whose source
+reads a credential from `process.env`, `import.meta.env` or `Bun.env` (a name
+ending in `_KEY`, `_SECRET`, `_TOKEN`, `_PASSWORD`, `_DSN`, or `DATABASE_URL`
+or `DATABASE_URI`) must commit one; its values must not look like real
+secrets; and `.gitignore` must not ignore it (ignore `.env` and `.env.local`,
+or add `!.env.example` after a `.env*` pattern). GitHub Actions, published
+libraries, and apps that read only `NODE_ENV`, `PORT`, `CI` or platform
+variables are exempt: alint cannot tell a required variable from an optional
+one, so the check keys on credential names and stays silent otherwise.
+
 ```sh
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
 ```
