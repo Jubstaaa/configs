@@ -155,23 +155,15 @@ For a Tailwind v4 stylesheet other than the default, call it:
 ### Repository checks
 
 `alint.yml` is the ruleset every repository is checked against, run by
-[alint](https://alint.org): the file, package field, script name and YAML comment
-checks every repository needs, plus the README standard (a `# `
-title, a `## Getting started` or `## Usage` section, no legacy section names
-such as `Stack`, `Setup` or `Licence`, no emoji in headings, and `## License`
-as the last heading).
+[alint](https://alint.org). It is the single source of truth for what is
+required (files, package fields, script names, `.node-version`, `.gitignore`
+entries, README structure, the dependency-cruiser and jscpd settings, and the
+banned `CLAUDE.md`, `AGENTS.md` and `docs/` files); read the file for the exact
+list instead of a copy of it here, which would drift.
 
 ```sh
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
 ```
-
-The ruleset also requires a `.node-version` file naming Node 26 or newer in every
-repository with a `package.json`, and a dependency-cruiser configuration written as
-`.dependency-cruiser.ts`. It also requires a `.gitignore` that covers `node_modules`, `.env` files,
-`.DS_Store`, the local `.mcp.json` and the `.claude` folder, and caps `.jscpd.json` at a `threshold` of 3 (percent of duplicated lines),
-so copy-paste is removed instead of tolerated. It also fails a repository that carries `CLAUDE.md`, `AGENTS.md` or markdown
-under `docs/` (the README is the documentation) and one that depends on
-`typescript` directly instead of through the `npm:@typescript/typescript6` alias.
 
 The reusable `doctor` workflow of
 [deploy-actions](https://github.com/Jubstaaa/deploy-actions) runs it on every
