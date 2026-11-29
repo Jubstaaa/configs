@@ -74,6 +74,7 @@
         "pack:check": "bun scripts/pack-check.ts",
         "prepare": "tsc -p tsconfig.build.json",
         "presets:check": "bun scripts/presets-check.ts",
+        "test": "bun test",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
