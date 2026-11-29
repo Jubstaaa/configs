@@ -1,0 +1,11 @@
+{
+    "library": "7e40b844ab2f08495b7f55382c1a539df3cd40a4fed8eb59c93832d8e014f858",
+    "library-custom-pattern": "5911feaaf9c3df0ab510c396840f8db1bf34e3020c7eae6f64c47840694c4286",
+    "next": "eb26a776656476fe964e1fa0a69b9b93ade1837e3617e8560c2fca7b9f139eab",
+    "next-tailwind": "9ca694f70314f29bae3c3f47522c4251ea07f499a972bdfc8f5d2f73f67ceb83",
+    "node": "bf72e506758ea286f22de8f032c35d4aa8a030a12a708f2f2d9ad21de933c75e",
+    "node-custom-pattern": "b9712e5adda0817b7018baead0643c94f969c4ff1e5b3a238e6856cafb66e526",
+    "react": "3966f86d24664ff7022187ae3d54f6b907db700a2fb7119b5da22988197263d0",
+    "react-next-refresh": "f66bf43d62de3d49f77394306696dfb8f4e85f2e84a8fb3afb9acaaae11cc70e",
+    "react-tailwind": "00f70a8184bde7410593d3b5dc399f4ea98718d964bafab99b81dbdd72dd1d94"
+}
