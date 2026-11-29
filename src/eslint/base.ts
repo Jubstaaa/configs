@@ -13,7 +13,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import tseslint from 'typescript-eslint'
 
-const COMPLEXITY_LEVEL = 'warn'
+const COMPLEXITY_LEVEL = 'error'
 
 const UNICORN_RULES = [
     'error-message',
