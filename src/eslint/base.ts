@@ -42,12 +42,118 @@ const UNICORN_RULES = [
     'throw-new-error',
 ]
 
+type ConfigInput = Parameters<typeof defineConfig>[number]
+
 export const DEFAULT_INTERNAL_PATTERN = ['^@/']
 
 export interface PresetOptions {
     internalPattern?: string[] | undefined
     tailwindEntry?: string | undefined
     tsconfigRootDir?: string | undefined
+}
+
+const COMMENTS_RULES: Linter.Config = {
+    rules: {
+        '@eslint-community/eslint-comments/require-description': [
+            'error',
+            { ignore: [] },
+        ],
+    },
+}
+
+const UNICORN_CONFIG: Linter.Config = {
+    plugins: { unicorn },
+    rules: Object.fromEntries(
+        UNICORN_RULES.map(rule => [`unicorn/${rule}`, 'error'])
+    ),
+}
+
+const COMPLEXITY_CONFIG: Linter.Config = {
+    files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
+    rules: {
+        'complexity': [COMPLEXITY_LEVEL, 15],
+        'max-depth': [COMPLEXITY_LEVEL, 4],
+        'max-lines': [
+            COMPLEXITY_LEVEL,
+            { max: 400, skipBlankLines: true, skipComments: true },
+        ],
+        'max-lines-per-function': [
+            COMPLEXITY_LEVEL,
+            {
+                IIFEs: true,
+                max: 100,
+                skipBlankLines: true,
+                skipComments: true,
+            },
+        ],
+        'max-params': [COMPLEXITY_LEVEL, 5],
+    },
+}
+
+const NO_COMMENTS_CONFIG: Linter.Config = {
+    plugins: { 'no-comments': noComments },
+    rules: {
+        'no-comments/disallowComments': [
+            'error',
+            {
+                allow: [
+                    '/(usr|bin)/',
+                    '#__PURE__',
+                    '/ <reference',
+                    '@jsx',
+                    '@license',
+                    '@preserve',
+                    '@ts-',
+                    '@vitest-environment',
+                    'biome-ignore',
+                    'c8 ignore',
+                    'eslint',
+                    'global',
+                    'istanbul ',
+                    'prettier-ignore',
+                    'v8 ignore',
+                ],
+            },
+        ],
+        'no-console': ['error', { allow: ['error', 'warn'] }],
+    },
+}
+
+const TEST_FILES_CONFIG: Linter.Config = {
+    files: [
+        '**/*.test.{ts,tsx}',
+        '**/*.spec.{ts,tsx}',
+        'e2e/**',
+        'test/**',
+        'tests/**',
+    ],
+    rules: {
+        '@typescript-eslint/await-thenable': 'off',
+        '@typescript-eslint/no-confusing-void-expression': 'off',
+        '@typescript-eslint/no-empty-function': 'off',
+        '@typescript-eslint/no-non-null-assertion': 'off',
+        '@typescript-eslint/no-unsafe-argument': 'off',
+        '@typescript-eslint/no-unsafe-assignment': 'off',
+        '@typescript-eslint/no-unsafe-call': 'off',
+        '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
+        '@typescript-eslint/no-unsafe-enum-assignment': 'off',
+        '@typescript-eslint/no-unsafe-member-access': 'off',
+        '@typescript-eslint/require-await': 'off',
+        '@typescript-eslint/unbound-method': 'off',
+        'max-lines': 'off',
+        'max-lines-per-function': 'off',
+        'no-console': 'off',
+    },
+}
+
+const SCRIPT_FILES_CONFIG: Linter.Config = {
+    files: [
+        'scripts/**',
+        '**/bin/**',
+        '**/cli.{ts,mts,js,mjs}',
+        '**/*.config.{ts,mts,js,mjs}',
+    ],
+    rules: { 'no-console': 'off' },
 }
 
 export function base({
@@ -57,169 +163,19 @@ export function base({
 }: PresetOptions = {}): Linter.Config[] {
     return defineConfig([
         ...gitignore(tsconfigRootDir),
-        {
-            extends: [
-                tseslint.configs.strictTypeChecked,
-                tseslint.configs.stylisticTypeChecked,
-            ],
-            files: ['**/*.{ts,tsx,mts,cts}'],
-            languageOptions: {
-                parserOptions: { projectService: true, tsconfigRootDir },
-            },
-            rules: {
-                '@typescript-eslint/consistent-type-imports': [
-                    'error',
-                    { fixStyle: 'inline-type-imports' },
-                ],
-                '@typescript-eslint/no-empty-function': [
-                    'error',
-                    { allow: ['arrowFunctions'] },
-                ],
-                '@typescript-eslint/no-import-type-side-effects': 'error',
-                '@typescript-eslint/no-unused-vars': [
-                    'error',
-                    {
-                        argsIgnorePattern: '^_',
-                        caughtErrorsIgnorePattern: '^_',
-                        varsIgnorePattern: '^_',
-                    },
-                ],
-                '@typescript-eslint/prefer-nullish-coalescing': [
-                    'error',
-                    { ignorePrimitives: { string: true } },
-                ],
-                '@typescript-eslint/restrict-template-expressions': [
-                    'error',
-                    { allowNumber: true },
-                ],
-            },
-        },
-
+        typescriptConfig(tsconfigRootDir),
         depend.configs['flat/recommended'],
         regexp.configs['flat/recommended'],
         comments.recommended,
-        {
-            rules: {
-                '@eslint-community/eslint-comments/require-description': [
-                    'error',
-                    { ignore: [] },
-                ],
-            },
-        },
-        ...(tailwindEntry
-            ? [
-                  {
-                      ...betterTailwind.configs['correctness-error'],
-                      settings: {
-                          'better-tailwindcss': { entryPoint: tailwindEntry },
-                      },
-                  } as Linter.Config,
-              ]
-            : []),
-        {
-            plugins: { unicorn },
-            rules: Object.fromEntries(
-                UNICORN_RULES.map(rule => [`unicorn/${rule}`, 'error'])
-            ),
-        },
-
-        {
-            files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
-            rules: {
-                'complexity': [COMPLEXITY_LEVEL, 15],
-                'max-depth': [COMPLEXITY_LEVEL, 4],
-                'max-lines': [
-                    COMPLEXITY_LEVEL,
-                    { max: 400, skipBlankLines: true, skipComments: true },
-                ],
-                'max-lines-per-function': [
-                    COMPLEXITY_LEVEL,
-                    {
-                        IIFEs: true,
-                        max: 100,
-                        skipBlankLines: true,
-                        skipComments: true,
-                    },
-                ],
-                'max-params': [COMPLEXITY_LEVEL, 5],
-            },
-        },
-
+        COMMENTS_RULES,
+        ...tailwindConfigs(tailwindEntry),
+        UNICORN_CONFIG,
+        COMPLEXITY_CONFIG,
         perfectionist.configs['recommended-natural'],
-        {
-            rules: {
-                'perfectionist/sort-imports': [
-                    'error',
-                    { internalPattern, type: 'natural' },
-                ],
-            },
-        },
-
-        {
-            plugins: { 'no-comments': noComments },
-            rules: {
-                'no-comments/disallowComments': [
-                    'error',
-                    {
-                        allow: [
-                            '/(usr|bin)/',
-                            '#__PURE__',
-                            '/ <reference',
-                            '@jsx',
-                            '@license',
-                            '@preserve',
-                            '@ts-',
-                            '@vitest-environment',
-                            'biome-ignore',
-                            'c8 ignore',
-                            'eslint',
-                            'global',
-                            'istanbul ',
-                            'prettier-ignore',
-                            'v8 ignore',
-                        ],
-                    },
-                ],
-                'no-console': ['error', { allow: ['error', 'warn'] }],
-            },
-        },
-
-        {
-            files: [
-                '**/*.test.{ts,tsx}',
-                '**/*.spec.{ts,tsx}',
-                'e2e/**',
-                'test/**',
-                'tests/**',
-            ],
-            rules: {
-                '@typescript-eslint/await-thenable': 'off',
-                '@typescript-eslint/no-confusing-void-expression': 'off',
-                '@typescript-eslint/no-empty-function': 'off',
-                '@typescript-eslint/no-non-null-assertion': 'off',
-                '@typescript-eslint/no-unsafe-argument': 'off',
-                '@typescript-eslint/no-unsafe-assignment': 'off',
-                '@typescript-eslint/no-unsafe-call': 'off',
-                '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
-                '@typescript-eslint/no-unsafe-enum-assignment': 'off',
-                '@typescript-eslint/no-unsafe-member-access': 'off',
-                '@typescript-eslint/require-await': 'off',
-                '@typescript-eslint/unbound-method': 'off',
-                'max-lines': 'off',
-                'max-lines-per-function': 'off',
-                'no-console': 'off',
-            },
-        },
-        {
-            files: [
-                'scripts/**',
-                '**/bin/**',
-                '**/cli.{ts,mts,js,mjs}',
-                '**/*.config.{ts,mts,js,mjs}',
-            ],
-            rules: { 'no-console': 'off' },
-        },
-
+        importOrderConfig(internalPattern),
+        NO_COMMENTS_CONFIG,
+        TEST_FILES_CONFIG,
+        SCRIPT_FILES_CONFIG,
         prettier,
     ])
 }
@@ -229,6 +185,67 @@ function gitignore(root: string | undefined): Linter.Config[] {
     const file = join(root, '.gitignore')
 
     return existsSync(file) ? [includeIgnoreFile(file)] : []
+}
+
+function importOrderConfig(internalPattern: string[]): Linter.Config {
+    return {
+        rules: {
+            'perfectionist/sort-imports': [
+                'error',
+                { internalPattern, type: 'natural' },
+            ],
+        },
+    }
+}
+
+function tailwindConfigs(entry: string | undefined): Linter.Config[] {
+    if (!entry) return []
+    return [
+        {
+            ...betterTailwind.configs['correctness-error'],
+            settings: { 'better-tailwindcss': { entryPoint: entry } },
+        },
+    ]
+}
+
+function typescriptConfig(tsconfigRootDir: string | undefined): ConfigInput {
+    return {
+        extends: [
+            tseslint.configs.strictTypeChecked,
+            tseslint.configs.stylisticTypeChecked,
+        ],
+        files: ['**/*.{ts,tsx,mts,cts}'],
+        languageOptions: {
+            parserOptions: { projectService: true, tsconfigRootDir },
+        },
+        rules: {
+            '@typescript-eslint/consistent-type-imports': [
+                'error',
+                { fixStyle: 'inline-type-imports' },
+            ],
+            '@typescript-eslint/no-empty-function': [
+                'error',
+                { allow: ['arrowFunctions'] },
+            ],
+            '@typescript-eslint/no-import-type-side-effects': 'error',
+            '@typescript-eslint/no-unused-vars': [
+                'error',
+                {
+                    argsIgnorePattern: '^_',
+                    caughtErrorsIgnorePattern: '^_',
+                    varsIgnorePattern: '^_',
+                },
+            ],
+            '@typescript-eslint/prefer-nullish-coalescing': [
+                'error',
+                { ignorePrimitives: { string: true } },
+            ],
+            '@typescript-eslint/restrict-template-expressions': [
+                'error',
+                { allowNumber: true },
+            ],
+        },
+    }
 }
 
 export default base
