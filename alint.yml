@@ -2,7 +2,42 @@ version: 1
 facts:
     - id: has_package
       any_file_exists: [package.json]
+    - id: has_env_example
+      any_file_exists: ['**/.env.example']
+    - id: is_github_action
+      any_file_exists: [action.yml, action.yaml]
+    - id: is_private_package
+      file_content_matches:
+          paths: package.json
+          pattern: '"private":\s*true\b'
+    - id: reads_credential_env
+      file_content_matches:
+          paths: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}']
+          pattern: '(?:process\.env|import\.meta\.env|Bun\.env)(?:\.|\[\s*[''"])[A-Z0-9_]*(?:_KEY|_SECRET|_TOKEN|_PASSWORD|_PASS|_DSN|DATABASE_URL|DATABASE_URI)\b'
+    - id: gitignore_unignores_example
+      file_content_matches:
+          paths: .gitignore
+          pattern: '(?m)^!/?\.env\.example\s*$'
 rules:
+    - id: env-example-exists
+      kind: file_exists
+      paths: '**/.env.example'
+      when: facts.reads_credential_env and facts.is_private_package and not facts.is_github_action
+      level: error
+      message: 'An application that reads credentials from the environment (process.env, import.meta.env or Bun.env: *_KEY, *_SECRET, *_TOKEN, *_PASSWORD, DATABASE_URL) needs a committed .env.example listing every variable with a placeholder value (a .gitignore that ignores .env* hides it: ignore .env and .env.local instead).'
+    - id: env-example-no-secrets
+      kind: file_content_forbidden
+      paths: '**/.env.example'
+      pattern: '(?m)^\s*(?:export\s+)?[A-Z0-9_]*(?:SECRET|TOKEN|PASSWORD|PASS|API_KEY|PRIVATE_KEY|ACCESS_KEY|AUTH)[A-Z0-9_]*\s*=\s*[''"]?[A-Za-z0-9+/]{32,}|(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|sk-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,}|glpat-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|dop_v1_[a-f0-9]{64}|RGAPI-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
+      level: error
+      message: .env.example holds placeholders only; this value looks like a real secret. Rotate it and replace it with an empty value or a clear placeholder.
+    - id: env-example-not-ignored
+      kind: file_content_forbidden
+      paths: .gitignore
+      pattern: '(?m)^/?\.env(?:\*|\.\*|\.example)$'
+      when: not facts.gitignore_unignores_example and (facts.has_env_example or (facts.reads_credential_env and facts.is_private_package and not facts.is_github_action))
+      level: error
+      message: .gitignore must not ignore .env.example; ignore .env and .env.local, or add a "!.env.example" line after a .env.* pattern.
     - id: license-exists
       kind: file_exists
       paths: LICENSE
