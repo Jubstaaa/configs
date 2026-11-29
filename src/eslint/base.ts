@@ -40,6 +40,8 @@ const UNICORN_RULES = [
     'throw-new-error',
 ]
 
+export const DEFAULT_INTERNAL_PATTERN = ['^@/']
+
 export interface PresetOptions {
     internalPattern?: string[] | undefined
     tailwindEntry?: string | undefined
@@ -47,7 +49,7 @@ export interface PresetOptions {
 }
 
 export function base({
-    internalPattern = ['^@/'],
+    internalPattern = DEFAULT_INTERNAL_PATTERN,
     tailwindEntry,
     tsconfigRootDir,
 }: PresetOptions = {}): Linter.Config[] {

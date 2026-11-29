@@ -6,13 +6,10 @@ import type { PresetOptions } from './base.js'
 
 import { base } from './base.js'
 
-export function library({
-    internalPattern = ['^@/'],
-    tsconfigRootDir,
-}: PresetOptions = {}): Linter.Config[] {
+export function library(options: PresetOptions = {}): Linter.Config[] {
     return defineConfig([
         globalIgnores(['dist/**', 'lib/**', 'coverage/**', '*.d.ts']),
-        ...base({ internalPattern, tsconfigRootDir }),
+        ...base(options),
         {
             files: ['src/**/*.{ts,tsx}'],
             rules: {
