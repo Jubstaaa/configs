@@ -176,8 +176,8 @@ blocked behind the branch ruleset. The App's token lasts an hour, where a
 personal access token would live for ever.
 
 Two things the release workflow no longer says in a comment, because they are
-easy to break and belong here: it runs on **Node 24**, since trusted publishing
-needs npm 11.5.1 or newer, and it deliberately sets **no `NODE_AUTH_TOKEN`** —
+easy to break and belong here: it runs on the Node in `.node-version` (26), whose
+npm is newer than the 11.5.1 trusted publishing needs, and it deliberately sets **no `NODE_AUTH_TOKEN`** —
 npm reverts to token authentication when one is present, and the OIDC identity
 (`id-token: write`) is the credential that also produces provenance.
 
