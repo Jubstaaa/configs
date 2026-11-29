@@ -219,10 +219,9 @@ list of `eslint-plugin-unicorn` rules that prefer the platform's own methods
 (`replaceAll`, `Set#has`, `node:` imports and similar). The rest of unicorn is left off:
 its naming and `null` rules are opinions, not defects.
 
-Size and complexity limits are `warn` for now: `complexity` 15, `max-depth` 4, `max-params` 5,
+Size and complexity limits are errors: `complexity` 15, `max-depth` 4, `max-params` 5,
 `max-lines-per-function` 100 and `max-lines` 400 (blank lines and comments do not count; test
-files are exempt from the two line limits). They become `error` in one release once the
-warnings are gone from every repository.
+files are exempt from the two line limits).
 
 ## What the presets decide
 
