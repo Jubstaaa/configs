@@ -1,11 +1,11 @@
 {
-    "library": "84133579b3cae5a6e372269e7e9ae7ec1fe2f91b310469954c07ee7cecdd3aae",
-    "library-custom-pattern": "637ee2dd415ecaf25e62de1d1efe53ed44dc46106c4487d6535862e0872e8530",
-    "next": "a29056a5a18a8997c4b1220cff068d4720280a3f6c50c0ccb7ccb9bf41424f7a",
-    "next-tailwind": "ae92c99bf46e51c8a9d99807e67a48b09b7cebb6cb1e14a7d957bdfa371b2905",
-    "node": "279f7c810a787ee5e82f479a8c66a39e25db36843a7cb1283a4df2cd1ea221c1",
-    "node-custom-pattern": "85c490917ea1ce5aa164632f5fd5ae7f48981f395d08780fd5c39ac93eca5ccf",
-    "react": "ac54e7c0525e159f109ca1ec4cefd73823741ad189ebcc81f2da12fbdf0e9aee",
-    "react-next-refresh": "e23c6c2f409a16ad69b1749c7d5263bd194717ac2009b14a9e3a15e70c0c7b5e",
-    "react-tailwind": "a1fcd32af5c97560c91008e3dc873c308a33714919eeb1382a5de26be08d9ef2"
+    "library": "da13bb352575f1c07912c790ffc66e148e8aab0cf789bdb7261b683759d8b903",
+    "library-custom-pattern": "169eb4048071e8582410cadff7b237689983bdf60811a05fe25b70da2176ef63",
+    "next": "44a30555a026f527b8e423e7769ba0d3e45ec99d13fd5afe93ea73bc694a14fa",
+    "next-tailwind": "badce4ffcd344a1ab6e7ed51bbe3b45b7b3f9c50f0d5c48db905760cac2ca87b",
+    "node": "739245e657e06edfb387239fb121627170ef2f5549bef30213d78059d390589a",
+    "node-custom-pattern": "425e3f5dcba88bca7196aadc58a0413f05914383e6199409b63365dd012ce66c",
+    "react": "6d03a71d2a00a4a1eb134406c36724e6fb3e9622c01a6c4c733fbad8bf36dd82",
+    "react-next-refresh": "68c6274b2a5e987fe6cf2cf47bfa3f25ae210aa3d0e57d6432cb4ce95da45e3f",
+    "react-tailwind": "b1099be88834a53882d36cb68bee80d8478f88c36d61564345eb702984e8f0e8"
 }
