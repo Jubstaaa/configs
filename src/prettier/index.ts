@@ -1,9 +1,12 @@
 import type { Config } from 'prettier'
 
+import * as packageJson from 'prettier-plugin-packagejson'
+
 const config: Config = {
     arrowParens: 'avoid',
     bracketSameLine: true,
     bracketSpacing: true,
+    plugins: [packageJson],
     quoteProps: 'consistent',
     semi: false,
     singleQuote: true,

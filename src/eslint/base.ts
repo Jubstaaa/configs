@@ -1,9 +1,12 @@
 import type { Linter } from 'eslint'
 
+import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
 import prettier from 'eslint-config-prettier/flat'
+import betterTailwind from 'eslint-plugin-better-tailwindcss'
 import depend from 'eslint-plugin-depend'
 import noComments from 'eslint-plugin-no-comments'
 import perfectionist from 'eslint-plugin-perfectionist'
+import regexp from 'eslint-plugin-regexp'
 import unicorn from 'eslint-plugin-unicorn'
 import { defineConfig, includeIgnoreFile } from 'eslint/config'
 import { existsSync } from 'node:fs'
@@ -39,11 +42,13 @@ const UNICORN_RULES = [
 
 export interface PresetOptions {
     internalPattern?: string[] | undefined
+    tailwindEntry?: string | undefined
     tsconfigRootDir?: string | undefined
 }
 
 export function base({
     internalPattern = ['^@/'],
+    tailwindEntry,
     tsconfigRootDir,
 }: PresetOptions = {}): Linter.Config[] {
     return defineConfig([
@@ -87,6 +92,26 @@ export function base({
         },
 
         depend.configs['flat/recommended'],
+        regexp.configs['flat/recommended'],
+        comments.recommended,
+        {
+            rules: {
+                '@eslint-community/eslint-comments/require-description': [
+                    'error',
+                    { ignore: [] },
+                ],
+            },
+        },
+        ...(tailwindEntry
+            ? [
+                  {
+                      ...betterTailwind.configs['correctness-error'],
+                      settings: {
+                          'better-tailwindcss': { entryPoint: tailwindEntry },
+                      },
+                  } as Linter.Config,
+              ]
+            : []),
         {
             plugins: { unicorn },
             rules: Object.fromEntries(

@@ -18,6 +18,7 @@ export type RefreshTarget = 'next' | 'recommended' | 'vite'
 export function react({
     internalPattern = ['^@/'],
     refresh = 'vite',
+    tailwindEntry,
     tsconfigRootDir,
 }: ReactPresetOptions = {}): Linter.Config[] {
     return defineConfig([
@@ -27,7 +28,7 @@ export function react({
             reactRefresh.configs[refresh]
         ),
         jsxA11y.flatConfigs.recommended,
-        ...base({ internalPattern, tsconfigRootDir }),
+        ...base({ internalPattern, tailwindEntry, tsconfigRootDir }),
     ])
 }
 
