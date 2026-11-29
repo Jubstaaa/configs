@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.11.0](https://github.com/Jubstaaa/configs/compare/v3.10.0...v3.11.0) (2026-11-29)
+
+
+### Features
+
+* **alint:** require and police .env.example ([#78](https://github.com/Jubstaaa/configs/issues/78)) ([5aa87a6](https://github.com/Jubstaaa/configs/commit/5aa87a650e172e2549738a3d222eae603012c948))
+* **eslint:** forbid imports two or more levels up ([#77](https://github.com/Jubstaaa/configs/issues/77)) ([96dc7d0](https://github.com/Jubstaaa/configs/commit/96dc7d097957db2fa0fc09f8da645336fb5d3b18))
+* **renovate:** leave the pins of the synced workflow files to the sync ([#81](https://github.com/Jubstaaa/configs/issues/81)) ([c2903d3](https://github.com/Jubstaaa/configs/commit/c2903d30ae4d4a2556ffa948e388265f45474172))
+
+
+### Bug Fixes
+
+* give the preset lint tests room on slow runners ([#82](https://github.com/Jubstaaa/configs/issues/82)) ([6f81f88](https://github.com/Jubstaaa/configs/commit/6f81f88b62c2d028343494be486a8586d1320e1d))
+
 ## [3.10.0](https://github.com/Jubstaaa/configs/compare/v3.9.0...v3.10.0) (2026-11-29)
 
 
