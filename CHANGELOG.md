@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.1](https://github.com/Jubstaaa/configs/compare/v3.5.0...v3.5.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* ship the depcruise preset at the package root so extends resolves it ([#54](https://github.com/Jubstaaa/configs/issues/54)) ([704d479](https://github.com/Jubstaaa/configs/commit/704d4795a0d255a7b3cd94db9475fc931a995858))
+
 ## [3.5.0](https://github.com/Jubstaaa/configs/compare/v3.4.0...v3.5.0) (2026-11-28)
 
 
