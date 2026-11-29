@@ -74,6 +74,7 @@
         "pack:check": "bun scripts/pack-check.ts",
         "prepare": "tsc -p tsconfig.build.json",
         "presets:check": "bun scripts/presets-check.ts",
+        "test": "bun test",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
@@ -81,6 +82,7 @@
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-better-tailwindcss": "^4.11.0",
         "eslint-plugin-depend": "^1.5.0",
+        "eslint-plugin-jsx-a11y": "^6.10.2",
         "eslint-plugin-no-comments": "^1.2.1",
         "eslint-plugin-perfectionist": "^5.14.0",
         "eslint-plugin-regexp": "^3.3.3",
