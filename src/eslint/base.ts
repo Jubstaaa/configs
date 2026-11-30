@@ -3,6 +3,7 @@ import type { Linter } from 'eslint'
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
 import prettier from 'eslint-config-prettier/flat'
 import betterTailwind from 'eslint-plugin-better-tailwindcss'
+import checkFile from 'eslint-plugin-check-file'
 import depend from 'eslint-plugin-depend'
 import noComments from 'eslint-plugin-no-comments'
 import perfectionist from 'eslint-plugin-perfectionist'
@@ -67,6 +68,53 @@ const UNICORN_CONFIG: Linter.Config = {
         UNICORN_RULES.map(rule => [`unicorn/${rule}`, 'error'])
     ),
 }
+
+const FRAMEWORK_FILE_NAMES = [
+    String.raw`^not-found\.tsx$`,
+    String.raw`^mdx-components\.tsx$`,
+    String.raw`\.d\.ts$`,
+]
+
+const NAMING_LEVEL = 'warn'
+
+const FILENAME_CONFIG: Linter.Config[] = [
+    {
+        files: ['**/*.{ts,mts,cts}'],
+        rules: {
+            'unicorn/filename-case': [
+                NAMING_LEVEL,
+                {
+                    case: 'camelCase',
+                    checkDirectories: false,
+                    ignore: FRAMEWORK_FILE_NAMES,
+                },
+            ],
+        },
+    },
+    {
+        files: ['**/*.tsx'],
+        rules: {
+            'unicorn/filename-case': [
+                NAMING_LEVEL,
+                {
+                    cases: { camelCase: true, pascalCase: true },
+                    checkDirectories: false,
+                    ignore: FRAMEWORK_FILE_NAMES,
+                },
+            ],
+        },
+    },
+    {
+        files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
+        plugins: { 'check-file': checkFile },
+        rules: {
+            'check-file/folder-naming-convention': [
+                NAMING_LEVEL,
+                { '**/src/**/': 'NEXT_JS_APP_ROUTER_CASE' },
+            ],
+        },
+    },
+]
 
 const IMPORT_DEPTH_CONFIG: Linter.Config = {
     files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
@@ -188,6 +236,7 @@ export function base({
         COMMENTS_RULES,
         ...tailwindConfigs(tailwindEntry),
         UNICORN_CONFIG,
+        ...FILENAME_CONFIG,
         COMPLEXITY_CONFIG,
         IMPORT_DEPTH_CONFIG,
         perfectionist.configs['recommended-natural'],

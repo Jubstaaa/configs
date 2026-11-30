@@ -243,6 +243,14 @@ list of `eslint-plugin-unicorn` rules that prefer the platform's own methods
 (`replaceAll`, `Set#has`, `node:` imports and similar). The rest of unicorn is left off:
 its naming and `null` rules are opinions, not defects.
 
+File and folder names are checked as warnings while repositories adapt: modules are
+`camelCase.ts`, React files are `camelCase.tsx` or `PascalCase.tsx`, and folders under `src` are
+`kebab-case` (`unicorn/filename-case` and `check-file/folder-naming-convention`). Next.js
+conventions stay valid: `[slug]`, `(group)` and `_private` folders, `not-found.tsx`,
+`mdx-components.tsx` and `*.d.ts` declaration files. A repository that must keep another
+spelling for a folder of files, such as e-mail templates named after their template id, overrides
+`unicorn/filename-case` for that glob.
+
 Size and complexity limits are errors: `complexity` 15, `max-depth` 4, `max-params` 5,
 `max-lines-per-function` 100 and `max-lines` 400 (blank lines and comments do not count; test
 files are exempt from the two line limits).
