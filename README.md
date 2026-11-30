@@ -152,6 +152,27 @@ For a Tailwind v4 stylesheet other than the default, call it:
 `react` presets take `tailwindEntry: 'src/app/globals.css'`, which turns on
 `eslint-plugin-better-tailwindcss` correctness rules (unknown, duplicate and conflicting classes).
 
+### Bundle size budgets
+
+`@jubstaa/config/size-limit` turns a map of budgets into a [size-limit](https://github.com/ai/size-limit) config. Every budget is a gzip check (size-limit's own default is brotli), named after its key, so the budgets of a whole repository sit in one file at its root and a tuned limit is a one-line change:
+
+```ts
+// .size-limit.ts
+import { sizeLimit } from '@jubstaa/config/size-limit'
+
+export default sizeLimit({
+    web: { limit: '120 kB', path: 'apps/web/out/_next/static/**/*.js' },
+    admin: { limit: '200 kB', path: 'apps/admin/out/_next/static/**/*.js' },
+})
+```
+
+```sh
+bun add -D size-limit @size-limit/file
+bunx size-limit
+```
+
+`@size-limit/file` measures the built files as they are, so there is no bundler to configure; run it after the build. A budget takes `path`, `limit` and `ignore`. Set each limit slightly above the size measured today, so the check catches a regression without failing on noise.
+
 ### Dockerfile lint
 
 `hadolint.yaml` is the shared [hadolint](https://github.com/hadolint/hadolint) configuration. It ignores `DL3018` (pinned `apk add` versions break on every Alpine point release) and `DL3066` (a named non-root `USER` is fine) and keeps every other rule on. The `quality-gate` workflow of [deploy-actions](https://github.com/Jubstaaa/deploy-actions) uses it for a repository without its own `.hadolint.yaml`. A repository that serves HTTP opts in to the missing-`HEALTHCHECK` rule in its own `.hadolint.yaml`:
