@@ -35,6 +35,7 @@ const accepted = [
     'src/mdx-components.tsx',
     'src/app/not-found.tsx',
     'vite.config.ts',
+    'openapi-ts.config.ts',
     'src/app/[pageId]/page.tsx',
     'src/app/(marketing)/page.tsx',
     'src/app/_private/helper.ts',
