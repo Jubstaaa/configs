@@ -21,8 +21,8 @@
     "type": "module",
     "exports": {
         "./dependency-cruiser": {
-            "types": "./dist/dependency-cruiser.d.ts",
-            "default": "./dist/dependency-cruiser.js"
+            "types": "./dist/dependencyCruiser.d.ts",
+            "default": "./dist/dependencyCruiser.js"
         },
         "./eslint/base": {
             "types": "./dist/eslint/base.d.ts",
@@ -74,7 +74,7 @@
         "prepack": "tsc -p tsconfig.build.json",
         "pack:check": "publint --strict && attw --pack . --profile esm-only",
         "prepare": "tsc -p tsconfig.build.json",
-        "presets:check": "bun scripts/presets-check.ts",
+        "presets:check": "bun scripts/presetsCheck.ts",
         "test": "bun test --timeout 60000",
         "typecheck": "tsc --noEmit"
     },
@@ -82,6 +82,7 @@
         "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-better-tailwindcss": "^4.11.0",
+        "eslint-plugin-check-file": "^3.3.2",
         "eslint-plugin-depend": "^1.5.0",
         "eslint-plugin-jsx-a11y": "^6.10.2",
         "eslint-plugin-no-comments": "^1.2.1",

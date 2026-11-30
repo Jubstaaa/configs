@@ -1,1 +1,1 @@
-export { default } from './dist/dependency-cruiser.js'
+export { default } from './dist/dependencyCruiser.js'
