@@ -52,6 +52,10 @@
             "types": "./dist/prettier/tailwind.d.ts",
             "default": "./dist/prettier/tailwind.js"
         },
+        "./size-limit": {
+            "types": "./dist/sizeLimit.d.ts",
+            "default": "./dist/sizeLimit.js"
+        },
         "./tsconfig/base": "./typescript/base.json",
         "./tsconfig/library": "./typescript/library.json",
         "./tsconfig/next": "./typescript/next.json",
@@ -106,6 +110,7 @@
         "next": "16.4.6",
         "prettier": "^3.10.1",
         "publint": "^0.3.25",
+        "size-limit": "^14.3.0",
         "typescript": "npm:@typescript/typescript6@^6.0.2"
     },
     "peerDependencies": {
@@ -114,6 +119,7 @@
         "eslint-plugin-react-hooks": "^5.0.0 || ^6.0.0 || ^7.0.0",
         "eslint-plugin-react-refresh": "^0.4.0 || ^0.5.0",
         "prettier": "^3.0.0",
+        "size-limit": "^14.0.0",
         "typescript": "^5.0.0 || ^6.0.0"
     },
     "peerDependenciesMeta": {
@@ -124,6 +130,9 @@
             "optional": true
         },
         "eslint-plugin-react-refresh": {
+            "optional": true
+        },
+        "size-limit": {
             "optional": true
         }
     },
