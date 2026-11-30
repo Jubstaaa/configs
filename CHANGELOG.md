@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.13.0](https://github.com/Jubstaaa/configs/compare/v3.12.1...v3.13.0) (2026-11-30)
+
+
+### Features
+
+* **size-limit:** add a size-limit preset with gzip budgets ([#88](https://github.com/Jubstaaa/configs/issues/88)) ([2a4fef6](https://github.com/Jubstaaa/configs/commit/2a4fef6b79590bb04e4d93333baa2c1e0a302130))
+
 ## [3.12.1](https://github.com/Jubstaaa/configs/compare/v3.12.0...v3.12.1) (2026-11-30)
 
 
