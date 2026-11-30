@@ -4,7 +4,7 @@ import { test } from 'node:test'
 
 import { base } from '../src/eslint/base.js'
 
-const NAMING_RULES = /^(unicorn\/filename-case|check-file\/)/
+const NAMING_RULES = /^(?:unicorn\/filename-case|check-file\/)/
 
 const eslint = new ESLint({
     overrideConfig: base().filter(

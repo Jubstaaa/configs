@@ -21,8 +21,8 @@
     "type": "module",
     "exports": {
         "./dependency-cruiser": {
-            "types": "./dist/dependency-cruiser.d.ts",
-            "default": "./dist/dependency-cruiser.js"
+            "types": "./dist/dependencyCruiser.d.ts",
+            "default": "./dist/dependencyCruiser.js"
         },
         "./eslint/base": {
             "types": "./dist/eslint/base.d.ts",
@@ -74,7 +74,7 @@
         "prepack": "tsc -p tsconfig.build.json",
         "pack:check": "publint --strict && attw --pack . --profile esm-only",
         "prepare": "tsc -p tsconfig.build.json",
-        "presets:check": "bun scripts/presets-check.ts",
+        "presets:check": "bun scripts/presetsCheck.ts",
         "test": "bun test --timeout 60000",
         "typecheck": "tsc --noEmit"
     },
