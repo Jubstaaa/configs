@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.12.1](https://github.com/Jubstaaa/configs/compare/v3.12.0...v3.12.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **eslint:** accept tool configuration file names in the filename check ([#86](https://github.com/Jubstaaa/configs/issues/86)) ([644aa19](https://github.com/Jubstaaa/configs/commit/644aa1954c632fcaa2629823e258a2b2273e1e3c))
+
 ## [3.12.0](https://github.com/Jubstaaa/configs/compare/v3.11.0...v3.12.0) (2026-11-30)
 
 
