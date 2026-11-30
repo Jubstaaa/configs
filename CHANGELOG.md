@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.12.0](https://github.com/Jubstaaa/configs/compare/v3.11.0...v3.12.0) (2026-11-30)
+
+
+### Features
+
+* **eslint:** warn on file and folder names that break the naming convention ([#84](https://github.com/Jubstaaa/configs/issues/84)) ([808e0f8](https://github.com/Jubstaaa/configs/commit/808e0f8f35f93d40fe2754c97704ebb8040955bc))
+
 ## [3.11.0](https://github.com/Jubstaaa/configs/compare/v3.10.0...v3.11.0) (2026-11-29)
 
 
