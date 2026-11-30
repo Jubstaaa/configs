@@ -247,7 +247,7 @@ File and folder names are checked as warnings while repositories adapt: modules 
 `camelCase.ts`, React files are `camelCase.tsx` or `PascalCase.tsx`, and folders under `src` are
 `kebab-case` (`unicorn/filename-case` and `check-file/folder-naming-convention`). Next.js
 conventions stay valid: `[slug]`, `(group)` and `_private` folders, `not-found.tsx`,
-`mdx-components.tsx` and `*.d.ts` declaration files. A repository that must keep another
+`mdx-components.tsx`, `*.d.ts` declaration files and tool configuration files named `*.config.ts`. A repository that must keep another
 spelling for a folder of files, such as e-mail templates named after their template id, overrides
 `unicorn/filename-case` for that glob.
 

@@ -72,6 +72,7 @@ const UNICORN_CONFIG: Linter.Config = {
 const FRAMEWORK_FILE_NAMES = [
     String.raw`^not-found\.tsx$`,
     String.raw`^mdx-components\.tsx$`,
+    String.raw`\.config\.(?:ts|mts|cts)$`,
     String.raw`\.d\.ts$`,
 ]
 
