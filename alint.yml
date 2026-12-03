@@ -44,6 +44,17 @@ rules:
       root_only: true
       level: error
       message: The repository needs a LICENSE file at the root.
+    - id: codeowners-exists
+      kind: file_exists
+      paths: .github/CODEOWNERS
+      level: error
+      message: The repository needs a .github/CODEOWNERS that names the owner, so pull requests from others request their review.
+    - id: codeowners-catch-all
+      kind: file_content_matches
+      paths: .github/CODEOWNERS
+      pattern: '(?m)^\*\s+@\S+'
+      level: error
+      message: .github/CODEOWNERS needs a catch-all "* @owner" line.
     - id: readme-exists
       kind: file_exists
       paths: README.md
