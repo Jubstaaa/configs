@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.14.0](https://github.com/Jubstaaa/configs/compare/v3.13.0...v3.14.0) (2026-12-03)
+
+
+### Features
+
+* **alint:** require a CODEOWNERS file with a catch-all owner ([#92](https://github.com/Jubstaaa/configs/issues/92)) ([6397cd0](https://github.com/Jubstaaa/configs/commit/6397cd075b5550a7eef10e346fb363b7ee2de1b3))
+
+
+### Bug Fixes
+
+* **deps:** update cross-spawn to 7.1 for GHSA-ghv9-86vm-4v8m ([#90](https://github.com/Jubstaaa/configs/issues/90)) ([637d633](https://github.com/Jubstaaa/configs/commit/637d633f3f50bdd4b754bc7023de0f1f962544a0))
+
 ## [3.13.0](https://github.com/Jubstaaa/configs/compare/v3.12.1...v3.13.0) (2026-11-30)
 
 
