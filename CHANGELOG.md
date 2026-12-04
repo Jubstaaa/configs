@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.16.0](https://github.com/Jubstaaa/configs/compare/v3.15.1...v3.16.0) (2026-12-04)
+
+
+### Features
+
+* **eslint:** file and folder names that are not kebab-case are errors ([#106](https://github.com/Jubstaaa/configs/issues/106)) ([e596500](https://github.com/Jubstaaa/configs/commit/e5965007b985ab130aa1b3d38f2e881acaabfe4e))
+
+
+### Bug Fixes
+
+* **deps:** cross-spawn 7.1.1 for GHSA-w3gc-668g-rf8f ([#107](https://github.com/Jubstaaa/configs/issues/107)) ([1580024](https://github.com/Jubstaaa/configs/commit/158002464f6c40108d7d4994dc776653e7f012eb))
+
 ## [3.15.1](https://github.com/Jubstaaa/configs/compare/v3.15.0...v3.15.1) (2026-12-04)
 
 
