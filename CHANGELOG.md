@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.15.1](https://github.com/Jubstaaa/configs/compare/v3.15.0...v3.15.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **eslint:** the next preset no longer loads the react preset ([#104](https://github.com/Jubstaaa/configs/issues/104)) ([dca3d6e](https://github.com/Jubstaaa/configs/commit/dca3d6ed709ea2e144788b7c78b5d4b1b62a0f34))
+
 ## [3.15.0](https://github.com/Jubstaaa/configs/compare/v3.14.0...v3.15.0) (2026-12-04)
 
 
