@@ -2,6 +2,7 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
         "config:recommended",
+        "docker:pinDigests",
         ":semanticCommits",
         ":semanticCommitTypeAll(chore)"
     ],
@@ -156,6 +157,18 @@
             "minimumReleaseAge": null
         },
         {
+            "description": "Own packages: no waiting period, so a fix in the shared actions or presets reaches every repository the same day",
+            "matchPackageNames": ["Jubstaaa/**", "@jubstaa/**"],
+            "groupName": "jubstaa",
+            "minimumReleaseAge": null
+        },
+        {
+            "description": "Own packages merge automatically once CI is green, minor and patch only; a major waits for a review",
+            "matchPackageNames": ["Jubstaaa/**", "@jubstaa/**"],
+            "matchUpdateTypes": ["minor", "patch", "digest"],
+            "automerge": true
+        },
+        {
             "matchManagers": ["github-actions"],
             "matchFileNames": [
                 ".github/workflows/standard.yml",
@@ -175,5 +188,7 @@
         "schedule": ["at any time"],
         "automerge": true
     },
-    "dependencyDashboard": false
+    "dependencyDashboard": {
+        "enabled": false
+    }
 }
