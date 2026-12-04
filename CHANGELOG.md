@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.15.0](https://github.com/Jubstaaa/configs/compare/v3.14.0...v3.15.0) (2026-12-04)
+
+
+### Features
+
+* **eslint:** kebab-case for every file and folder, and a generated option ([#102](https://github.com/Jubstaaa/configs/issues/102)) ([896429d](https://github.com/Jubstaaa/configs/commit/896429d68ee002e08a126d5cea018a5348ca0543))
+* **renovate:** own packages update at any time, not only on Monday mornings ([#101](https://github.com/Jubstaaa/configs/issues/101)) ([b1809a9](https://github.com/Jubstaaa/configs/commit/b1809a9f82235fd04d85dcfe6047dd558664f5d3))
+* **renovate:** own packages update the same day; pin Docker images by digest ([#96](https://github.com/Jubstaaa/configs/issues/96)) ([4a70296](https://github.com/Jubstaaa/configs/commit/4a702960930efe81a9dbf5f91b4d309f404b4bdd))
+
+
+### Bug Fixes
+
+* **renovate:** dependencyDashboard must be a boolean ([#100](https://github.com/Jubstaaa/configs/issues/100)) ([76ddd4f](https://github.com/Jubstaaa/configs/commit/76ddd4f0a42e90c5ce944e37af67ac4010783e8a))
+
 ## [3.14.0](https://github.com/Jubstaaa/configs/compare/v3.13.0...v3.14.0) (2026-12-03)
 
 
