@@ -70,7 +70,7 @@ const UNICORN_CONFIG: Linter.Config = {
     ),
 }
 
-const NAMING_LEVEL = 'warn'
+const NAMING_LEVEL = 'error'
 
 const FILENAME_CONFIG: Linter.Config[] = [
     {

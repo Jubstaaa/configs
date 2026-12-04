@@ -279,8 +279,7 @@ its naming and `null` rules are opinions, not defects.
 
 Every file and folder name is `kebab-case` (`use-thing.ts`, `site-header.tsx`,
 `edge-files.test.ts`, `features/site-header/`), checked by `unicorn/filename-case` and
-`check-file/folder-naming-convention`. Both rules are warnings while repositories are renamed and
-become errors once every repository is clean. Next.js conventions stay valid: `[slug]`, `(group)`
+`check-file/folder-naming-convention`, both errors. Next.js conventions stay valid: `[slug]`, `(group)`
 and `_private` folders, `not-found.tsx`, `mdx-components.tsx`, `*.d.ts` declaration files and tool
 configuration files named `*.config.ts`. A repository that must keep another
 spelling for a folder of files, such as e-mail templates named after their template id, overrides
