@@ -21,8 +21,8 @@
     "type": "module",
     "exports": {
         "./dependency-cruiser": {
-            "types": "./dist/dependencyCruiser.d.ts",
-            "default": "./dist/dependencyCruiser.js"
+            "types": "./dist/dependency-cruiser.d.ts",
+            "default": "./dist/dependency-cruiser.js"
         },
         "./eslint/base": {
             "types": "./dist/eslint/base.d.ts",
@@ -53,8 +53,8 @@
             "default": "./dist/prettier/tailwind.js"
         },
         "./size-limit": {
-            "types": "./dist/sizeLimit.d.ts",
-            "default": "./dist/sizeLimit.js"
+            "types": "./dist/size-limit.d.ts",
+            "default": "./dist/size-limit.js"
         },
         "./tsconfig/base": "./typescript/base.json",
         "./tsconfig/library": "./typescript/library.json",
@@ -78,7 +78,7 @@
         "prepack": "tsc -p tsconfig.build.json",
         "pack:check": "publint --strict && attw --pack . --profile esm-only",
         "prepare": "tsc -p tsconfig.build.json",
-        "presets:check": "bun scripts/presetsCheck.ts",
+        "presets:check": "bun scripts/presets-check.ts",
         "test": "bun test --timeout 60000",
         "typecheck": "tsc --noEmit"
     },

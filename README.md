@@ -47,6 +47,19 @@ export default [
 ]
 ```
 
+Pass `generated` with the folders a CLI writes and keeps updating, such as shadcn/ui or Magic UI
+components. Those files keep the generator's output unchanged: the preset turns off the rules such
+code breaks (explicit return types, unnecessary conditions, unsafe `any`, size limits and, in the
+React and Next.js presets, `react-hooks/set-state-in-effect`) for those globs only, after every
+other rule:
+
+```js
+next({
+    generated: ['src/components/ui/**'],
+    tsconfigRootDir: import.meta.dirname,
+})
+```
+
 Pass `internalPattern` when the project's path alias is not `@/`:
 
 ```js
@@ -264,11 +277,12 @@ list of `eslint-plugin-unicorn` rules that prefer the platform's own methods
 (`replaceAll`, `Set#has`, `node:` imports and similar). The rest of unicorn is left off:
 its naming and `null` rules are opinions, not defects.
 
-File and folder names are checked as warnings while repositories adapt: modules are
-`camelCase.ts`, React files are `camelCase.tsx` or `PascalCase.tsx`, and folders under `src` are
-`kebab-case` (`unicorn/filename-case` and `check-file/folder-naming-convention`). Next.js
-conventions stay valid: `[slug]`, `(group)` and `_private` folders, `not-found.tsx`,
-`mdx-components.tsx`, `*.d.ts` declaration files and tool configuration files named `*.config.ts`. A repository that must keep another
+Every file and folder name is `kebab-case` (`use-thing.ts`, `site-header.tsx`,
+`edge-files.test.ts`, `features/site-header/`), checked by `unicorn/filename-case` and
+`check-file/folder-naming-convention`. Both rules are warnings while repositories are renamed and
+become errors once every repository is clean. Next.js conventions stay valid: `[slug]`, `(group)`
+and `_private` folders, `not-found.tsx`, `mdx-components.tsx`, `*.d.ts` declaration files and tool
+configuration files named `*.config.ts`. A repository that must keep another
 spelling for a folder of files, such as e-mail templates named after their template id, overrides
 `unicorn/filename-case` for that glob.
 

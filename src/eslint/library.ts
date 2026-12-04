@@ -4,7 +4,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 import type { PresetOptions } from './base.js'
 
-import { base } from './base.js'
+import { base, generated } from './base.js'
 
 export function library(options: PresetOptions = {}): Linter.Config[] {
     return defineConfig([
@@ -16,6 +16,7 @@ export function library(options: PresetOptions = {}): Linter.Config[] {
                 '@typescript-eslint/explicit-module-boundary-types': 'error',
             },
         },
+        ...generated(options.generated),
     ])
 }
 

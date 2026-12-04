@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { sizeLimit } from '../src/sizeLimit.js'
+import { sizeLimit } from '../src/size-limit.js'
 
 void test('every budget becomes a named gzip check', () => {
     assert.deepEqual(

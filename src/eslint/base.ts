@@ -48,6 +48,7 @@ type ConfigInput = Parameters<typeof defineConfig>[number]
 export const DEFAULT_INTERNAL_PATTERN = ['^@/']
 
 export interface PresetOptions {
+    generated?: string[] | undefined
     internalPattern?: string[] | undefined
     tailwindEntry?: string | undefined
     tsconfigRootDir?: string | undefined
@@ -69,39 +70,15 @@ const UNICORN_CONFIG: Linter.Config = {
     ),
 }
 
-const FRAMEWORK_FILE_NAMES = [
-    String.raw`^not-found\.tsx$`,
-    String.raw`^mdx-components\.tsx$`,
-    String.raw`\.config\.(?:ts|mts|cts)$`,
-    String.raw`\.d\.ts$`,
-]
-
 const NAMING_LEVEL = 'warn'
 
 const FILENAME_CONFIG: Linter.Config[] = [
     {
-        files: ['**/*.{ts,mts,cts}'],
+        files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
         rules: {
             'unicorn/filename-case': [
                 NAMING_LEVEL,
-                {
-                    case: 'camelCase',
-                    checkDirectories: false,
-                    ignore: FRAMEWORK_FILE_NAMES,
-                },
-            ],
-        },
-    },
-    {
-        files: ['**/*.tsx'],
-        rules: {
-            'unicorn/filename-case': [
-                NAMING_LEVEL,
-                {
-                    cases: { camelCase: true, pascalCase: true },
-                    checkDirectories: false,
-                    ignore: FRAMEWORK_FILE_NAMES,
-                },
+                { case: 'kebabCase', checkDirectories: false },
             ],
         },
     },
@@ -111,11 +88,38 @@ const FILENAME_CONFIG: Linter.Config[] = [
         rules: {
             'check-file/folder-naming-convention': [
                 NAMING_LEVEL,
-                { '**/src/**/': 'NEXT_JS_APP_ROUTER_CASE' },
+                { '**/': 'NEXT_JS_APP_ROUTER_CASE' },
             ],
         },
     },
 ]
+
+const GENERATED_RULES: Linter.RulesRecord = {
+    '@typescript-eslint/array-type': 'off',
+    '@typescript-eslint/explicit-module-boundary-types': 'off',
+    '@typescript-eslint/no-confusing-void-expression': 'off',
+    '@typescript-eslint/no-deprecated': 'off',
+    '@typescript-eslint/no-non-null-assertion': 'off',
+    '@typescript-eslint/no-unnecessary-condition': 'off',
+    '@typescript-eslint/no-unsafe-argument': 'off',
+    '@typescript-eslint/no-unsafe-assignment': 'off',
+    '@typescript-eslint/no-unsafe-member-access': 'off',
+    '@typescript-eslint/no-unused-expressions': 'off',
+    '@typescript-eslint/prefer-optional-chain': 'off',
+    '@typescript-eslint/restrict-template-expressions': 'off',
+    'complexity': 'off',
+    'max-lines': 'off',
+    'max-lines-per-function': 'off',
+}
+
+export function generated(
+    files: string[] | undefined,
+    rules: Linter.RulesRecord = {}
+): Linter.Config[] {
+    if (files === undefined || files.length === 0) return []
+
+    return [{ files, rules: { ...GENERATED_RULES, ...rules } }]
+}
 
 const IMPORT_DEPTH_CONFIG: Linter.Config = {
     files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
