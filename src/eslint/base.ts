@@ -112,6 +112,10 @@ const GENERATED_RULES: Linter.RulesRecord = {
     'max-lines-per-function': 'off',
 }
 
+export const GENERATED_HOOK_RULES: Linter.RulesRecord = {
+    'react-hooks/set-state-in-effect': 'off',
+}
+
 export function generated(
     files: string[] | undefined,
     rules: Linter.RulesRecord = {}

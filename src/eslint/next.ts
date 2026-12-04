@@ -6,8 +6,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 import type { PresetOptions } from './base.js'
 
-import { base, generated } from './base.js'
-import { GENERATED_HOOK_RULES } from './react.js'
+import { base, generated, GENERATED_HOOK_RULES } from './base.js'
 
 export function next(options: PresetOptions = {}): Linter.Config[] {
     return defineConfig([
