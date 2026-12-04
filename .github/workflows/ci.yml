@@ -10,7 +10,7 @@ permissions:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@d635ffd5b122794733a51119d9b2a4cd92805b3c # v3.1.1
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@42a5401c38624c2bd6b0afdea10dbca93069af3d # v3.1.3
         with:
             node-version-file: .node-version
             knip: false
