@@ -9,7 +9,7 @@ const jsxViolating = 'export const view = <img src="a.png" />\n'
 function ruleIds(name: string, filePath: string, text: string): string[] {
     const output = execFileSync(
         process.execPath,
-        ['test/lintPreset.ts', name, filePath, text],
+        ['test/lint-preset.ts', name, filePath, text],
         { encoding: 'utf8' }
     )
     return JSON.parse(output) as string[]

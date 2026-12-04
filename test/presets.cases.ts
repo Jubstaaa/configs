@@ -9,13 +9,21 @@ import { react } from '../src/eslint/react.js'
 
 const root = '/nonexistent-preset-root'
 
-const cases: Record<string, Linter.Config[]> = {
+export const cases: Record<string, Linter.Config[]> = {
     'library': library({ tsconfigRootDir: root }),
     'library-custom-pattern': library({
         internalPattern: ['^~/'],
         tsconfigRootDir: root,
     }),
+    'library-generated': library({
+        generated: ['src/components/ui/**'],
+        tsconfigRootDir: root,
+    }),
     'next': next({ tsconfigRootDir: root }),
+    'next-generated': next({
+        generated: ['src/components/ui/**'],
+        tsconfigRootDir: root,
+    }),
     'next-tailwind': next({
         tailwindEntry: 'app/globals.css',
         tsconfigRootDir: root,

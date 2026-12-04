@@ -7,10 +7,14 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 import type { PresetOptions } from './base.js'
 
-import { base } from './base.js'
+import { base, generated } from './base.js'
 
 export interface ReactPresetOptions extends PresetOptions {
     refresh?: RefreshTarget | undefined
+}
+
+export const GENERATED_HOOK_RULES: Linter.RulesRecord = {
+    'react-hooks/set-state-in-effect': 'off',
 }
 
 export type RefreshTarget = 'next' | 'recommended' | 'vite'
@@ -27,6 +31,7 @@ export function react({
         ),
         jsxA11y.flatConfigs.recommended,
         ...base(options),
+        ...generated(options.generated, GENERATED_HOOK_RULES),
     ])
 }
 
