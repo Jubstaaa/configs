@@ -157,10 +157,11 @@
             "minimumReleaseAge": null
         },
         {
-            "description": "Own packages: no waiting period, so a fix in the shared actions or presets reaches every repository the same day",
+            "description": "Own packages: no waiting period and no weekly window, so a fix in the shared actions or presets reaches every repository the same day",
             "matchPackageNames": ["Jubstaaa/**", "@jubstaa/**"],
             "groupName": "jubstaa",
-            "minimumReleaseAge": null
+            "minimumReleaseAge": null,
+            "schedule": ["at any time"]
         },
         {
             "description": "Own packages merge automatically once CI is green, minor and patch only; a major waits for a review",
