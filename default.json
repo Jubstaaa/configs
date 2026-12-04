@@ -188,7 +188,5 @@
         "schedule": ["at any time"],
         "automerge": true
     },
-    "dependencyDashboard": {
-        "enabled": false
-    }
+    "dependencyDashboard": false
 }
