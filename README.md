@@ -225,13 +225,20 @@ uvx alint check -c node_modules/@jubstaa/config/alint.yml
 
 The reusable `doctor` workflow of
 [deploy-actions](https://github.com/Jubstaaa/deploy-actions) runs it on every
-pull request. YAML comments are limited to machine-readable ones: the version after
-a pinned action SHA, which Renovate reads, and the directives of
-`yaml-language-server`, `renovate`, `yamllint`, `checkov`, `trivy`, `noqa`,
-`shellcheck`, `prettier-ignore` and `zizmor`. The rule is a generated regex, so
-it misses prose that starts with a digit.
+pull request. Comments are limited to machine-readable ones:
 
-The reason to keep comments out of YAML is the same as in code: a comment
+- YAML: the version after a pinned action SHA, which Renovate reads, and the
+  `yaml-language-server`, `shellcheck`, `renovate` and `zizmor` directives.
+- Shell scripts: the shebang and `shellcheck` directives.
+- Dockerfiles: the `syntax`, `escape` and `check` parser directives and
+  `hadolint` directives.
+- Caddyfiles: none.
+
+Each rule selects the comment lines of a file and lets through only the lines
+that match the allowed directives (`for_each_match`), so the list above is the
+whole rule.
+
+The reason to keep comments out of these files is the same as in code: a comment
 cannot be run, so it goes stale without anything failing. Rationale belongs in
 the README, where it is read; the workflow should say what it does by itself.
 
