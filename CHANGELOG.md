@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.17.0](https://github.com/Jubstaaa/configs/compare/v3.16.0...v3.17.0) (2026-12-05)
+
+
+### Features
+
+* **alint:** fail on prose comments in shell, Dockerfile and Caddyfile ([#115](https://github.com/Jubstaaa/configs/issues/115)) ([48d99dd](https://github.com/Jubstaaa/configs/commit/48d99dd6b8fedd876b53dfc335d87d0bf265a9a1))
+* **alint:** limit shell, Dockerfile and Caddyfile comments to directives ([#113](https://github.com/Jubstaaa/configs/issues/113)) ([928d0b1](https://github.com/Jubstaaa/configs/commit/928d0b1be3a87990caadfd3e459661c052d1872f))
+
 ## [3.16.0](https://github.com/Jubstaaa/configs/compare/v3.15.1...v3.16.0) (2026-12-04)
 
 
