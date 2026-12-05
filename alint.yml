@@ -154,7 +154,7 @@ rules:
       select: '(?:^|\s)#'
       require:
           matches: ['^#!|(?:^|\s)#\s*shellcheck ']
-      level: warning
+      level: error
       message: No prose comments in shell scripts; keep the shebang and shellcheck directives only.
     - id: dockerfile-prose-comments
       kind: for_each_match
@@ -162,13 +162,13 @@ rules:
       select: '^\s*#'
       require:
           matches: ['^#\s*(?:syntax|escape|check)=|^\s*#\s*hadolint ']
-      level: warning
+      level: error
       message: No prose comments in Dockerfiles; keep parser and hadolint directives only.
     - id: caddyfile-comments
       kind: file_content_forbidden
       paths: '**/Caddyfile'
       pattern: '(?m)(?:^|\s)#'
-      level: warning
+      level: error
       message: No comments in Caddyfiles.
     - id: no-agent-files
       kind: file_absent
