@@ -31,21 +31,13 @@ import { next } from '@jubstaa/config/eslint/next'
 export default next({ tsconfigRootDir: import.meta.dirname })
 ```
 
-The presets ship their own types, so a TypeScript config is checked like any
-other source file: a misspelled option or a wrong `refresh` target is a type
-error rather than a silent no-op. ESLint loads it through `jiti`, which comes
-with this package — nothing else to install. `eslint.config.mjs` still works.
+The presets ship their own types, so a wrong option in `eslint.config.ts` is a
+type error; ESLint 10 loads it through `jiti`, which this package brings (ESLint 9
+lacks the `includeIgnoreFile` the presets use).
 
 `next` for a Next.js app, `node` for a server or CLI, `library` for a published
-package, `base` for anything else. Each returns a flat config array, so project
-rules go after it:
-
-```js
-export default [
-    ...next({ tsconfigRootDir: import.meta.dirname }),
-    { rules: { 'no-console': 'off' } },
-]
-```
+package, `base` for anything else. Each returns a flat config array; spread it
+and put project rules after it.
 
 Pass `generated` with the folders a CLI writes and keeps updating, such as shadcn/ui or Magic UI
 components. Those files keep the generator's output unchanged: the preset turns off the rules such
@@ -60,14 +52,8 @@ next({
 })
 ```
 
-Pass `internalPattern` when the project's path alias is not `@/`:
-
-```js
-next({
-    internalPattern: ['^@/', '^#site/'],
-    tsconfigRootDir: import.meta.dirname,
-})
-```
+Pass `internalPattern` (for example `['^@/', '^#site/']`) when the project's
+path alias is not `@/`.
 
 ### TypeScript
 
@@ -94,9 +80,7 @@ not its standards.
 { "extends": ["github>Jubstaaa/configs"] }
 ```
 
-One line per repository, and the dependency policy lives in one place. Dependabot
-has no equivalent — its configuration cannot be shared — which is the reason to
-move.
+One line per repository; the dependency policy lives here.
 
 Patch and minor updates merge on their own through Renovate's platform
 automerge, which waits for the branch ruleset's required checks, so no
@@ -130,25 +114,8 @@ orphan modules, no dev dependency imported from shipped code, nothing
 unresolvable, deprecated or missing from `package.json`. A project extends it and
 adds its own architecture rules; a rule with the same name replaces the shared one.
 
-```ts
-import type { IConfiguration } from 'dependency-cruiser'
-
-const config: IConfiguration = {
-    extends: '@jubstaa/config/dependency-cruiser',
-    forbidden: [
-        {
-            from: { path: '^src/lib/' },
-            name: 'lib-not-to-app',
-            severity: 'error',
-            to: { path: '^src/app/' },
-        },
-    ],
-}
-
-export default config
-```
-
-Save it as `.dependency-cruiser.ts`; Node 26 runs it as is. The package also ships `dependency-cruiser.js` at its root, because dependency-cruiser resolves `extends` without reading the `exports` map.
+A project's `.dependency-cruiser.ts` exports `{ extends: '@jubstaa/config/dependency-cruiser', forbidden: [...] }`
+with its own rules; Node 26 runs it as is. The package also ships `dependency-cruiser.js` at its root, because dependency-cruiser resolves `extends` without reading the `exports` map.
 
 ### Tailwind
 
@@ -209,15 +176,11 @@ entries, README structure, the dependency-cruiser and jscpd settings, and the
 banned `CLAUDE.md`, `AGENTS.md` and `docs/` files); read the file for the exact
 list instead of a copy of it here, which would drift.
 
-`.env.example` is checked in three ways: a private application whose source
-reads a credential from `process.env`, `import.meta.env` or `Bun.env` (a name
-ending in `_KEY`, `_SECRET`, `_TOKEN`, `_PASSWORD`, `_DSN`, or `DATABASE_URL`
-or `DATABASE_URI`) must commit one; its values must not look like real
-secrets; and `.gitignore` must not ignore it (ignore `.env` and `.env.local`,
-or add `!.env.example` after a `.env*` pattern). GitHub Actions, published
-libraries, and apps that read only `NODE_ENV`, `PORT`, `CI` or platform
-variables are exempt: alint cannot tell a required variable from an optional
-one, so the check keys on credential names and stays silent otherwise.
+`.env.example` is required in a private application that reads a credential
+(a name ending in `_KEY`, `_SECRET`, `_TOKEN`, `_PASSWORD` or `_DSN`, or
+`DATABASE_URL`/`DATABASE_URI`), must hold no real-looking secret and must not
+be ignored by `.gitignore`. Actions, libraries and apps that read only
+`NODE_ENV`, `PORT`, `CI` or platform variables are exempt.
 
 ```sh
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
@@ -234,49 +197,24 @@ pull request. Comments are limited to machine-readable ones:
   `hadolint` directives.
 - Caddyfiles: none.
 
-Each rule selects the comment lines of a file and lets through only the lines
-that match the allowed directives (`for_each_match`), so the list above is the
-whole rule.
+A comment cannot be run, so it goes stale without anything failing; rationale
+belongs in the README.
 
-The reason to keep comments out of these files is the same as in code: a comment
-cannot be run, so it goes stale without anything failing. Rationale belongs in
-the README, where it is read; the workflow should say what it does by itself.
-
-The release pull request is opened with a token minted from a GitHub App rather
-than `GITHUB_TOKEN`: a pull request opened with the built-in token starts no
-workflows, so its required checks would never report and the release would sit
-blocked behind the branch ruleset. The App's token lasts an hour, where a
-personal access token would live for ever.
-
-Two things the release workflow no longer says in a comment, because they are
-easy to break and belong here: it runs on the Node in `.node-version` (26), whose
-npm is newer than the 11.5.1 trusted publishing needs, and it deliberately sets **no `NODE_AUTH_TOKEN`** —
-npm reverts to token authentication when one is present, and the OIDC identity
-(`id-token: write`) is the credential that also produces provenance.
+This package is published through npm trusted publishing on the Node in
+`.node-version`, deliberately without `NODE_AUTH_TOKEN`: npm falls back to token
+authentication when one is set, and the OIDC identity also signs provenance.
 
 ### Branch protection
 
-Not here. [`Jubstaaa/protect-main`](https://github.com/Jubstaaa/protect-main)
-keeps a ruleset on every repository's default branch in step with the checks
-its pull requests actually report, on a schedule, so a repository created
-tomorrow is covered without being named.
-
-ESLint 10 is required: the presets read `.gitignore` through the
-`includeIgnoreFile` that `eslint/config` exports, which ESLint 9 does not have.
+Not here: [`Jubstaaa/protect-main`](https://github.com/Jubstaaa/protect-main)
+keeps every default branch's ruleset in step with the checks it reports.
 
 ### How this package is built
 
-The presets are TypeScript, compiled to JavaScript and `.d.ts` by `tsc` into
-`dist/`, which is what the `exports` map points at. Authoring them in
-TypeScript is not cosmetic: when they were `.js` the type-aware rules never
-looked at them, so a deprecated API and a plugin config that can be `undefined`
-sat in them unnoticed. Both are fixed here.
-
-`outDir` is not in the TypeScript bases any more. A relative `outDir` resolves
-against the file that declares it, so a project extending
-`@jubstaa/config/tsconfig/library` and emitting would have written its build
-into `node_modules`. Paths describe a project's layout, so they belong in the
-project.
+The presets are TypeScript, compiled by `tsc` into `dist/` (the `exports` map
+points there), so the type-aware rules check the presets themselves. The
+TypeScript bases set no `outDir`: a relative one resolves against the file that
+declares it, so paths belong in each project.
 
 The ESLint presets also include `eslint-plugin-regexp` (regex mistakes and super-linear backtracking), `eslint-plugin-eslint-comments` (every `eslint-disable` needs a `-- reason`), and `eslint-plugin-depend`, which flags a dependency that
 has a native or lighter replacement (`axios` for `fetch`, for example), and a short
