@@ -125,12 +125,24 @@ rules:
       pattern: '(?mi)^## (getting started|usage)\s*$'
       level: error
       message: README.md needs a "## Getting started" or "## Usage" section.
+    - id: readme-architecture
+      kind: file_content_matches
+      paths: README.md
+      pattern: '(?m)^## Architecture\s*$'
+      level: warning
+      message: README.md needs a "## Architecture" section that explains how the project is built.
+    - id: readme-architecture-diagram
+      kind: file_content_matches
+      paths: README.md
+      pattern: '(?m)^```mermaid\s*$'
+      level: warning
+      message: The Architecture section draws a Mermaid diagram.
     - id: readme-legacy-headings
       kind: file_content_forbidden
       paths: README.md
       pattern: '(?mi)^##\s+(stack|tech stack|running it|setup|install|installation|licence)\s*$'
       level: error
-      message: Rename the section to the README standard (Getting started, Usage, Development, Deployment, License).
+      message: Rename the section to the README standard (Architecture, Getting started, Usage, Development, Deployment, License).
     - id: readme-no-emoji-headings
       kind: file_content_forbidden
       paths: README.md
