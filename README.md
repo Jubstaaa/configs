@@ -28,6 +28,7 @@ Ten repositories used to carry ten drifting copies of these settings. The values
 - `console` is limited to `error` and `warn`; scripts and config files are exempt. Tests relax `no-unsafe-argument` and `no-unsafe-assignment` for asymmetric matchers.
 - Every file and folder name is kebab-case; Next.js conventions (`[slug]`, `(group)`, `_private`) and `*.config.ts` stay valid.
 - Size limits are errors: `complexity` 15, `max-depth` 4, `max-params` 5, `max-lines-per-function` 100, `max-lines` 400 (tests exempt from the line limits).
+- UI libraries the projects moved away from warn, with the replacement in the message: `framer-motion` (use `motion`), `react-icons` and FontAwesome solid or regular (use Lucide; FontAwesome brands stay for logos), `@heroui` and `@nextui-org` (use shadcn/ui, or react-native-reusables on React Native).
 - `eslint-plugin-depend` flags dependencies with a native replacement; only the unicorn rules that prefer platform methods are on, because the rest are opinions.
 - The TypeScript bases add `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch` and `verbatimModuleSyntax`. `noUnusedLocals` stays off because ESLint covers it and understands `_`. They set no `outDir`, since a relative one resolves against the declaring file.
 - Prettier goes last and owns formatting: four spaces, no semicolons, single quotes, `es5` trailing commas, default print width.
