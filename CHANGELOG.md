@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.19.0](https://github.com/Jubstaaa/configs/compare/v3.18.0...v3.19.0) (2026-12-07)
+
+
+### Features
+
+* **eslint:** relax the jsx-a11y and react-refresh rules shadcn output breaks ([#128](https://github.com/Jubstaaa/configs/issues/128)) ([b92fe6c](https://github.com/Jubstaaa/configs/commit/b92fe6c6aeb4a04f17e91c204c4d2182fed760fe))
+* **renovate:** turn on the Dependency Dashboard ([#124](https://github.com/Jubstaaa/configs/issues/124)) ([94f50f0](https://github.com/Jubstaaa/configs/commit/94f50f0717292bd4173258cffff7d2f273bbec53))
+
 ## [3.18.0](https://github.com/Jubstaaa/configs/compare/v3.17.0...v3.18.0) (2026-12-07)
 
 
