@@ -112,7 +112,10 @@ const GENERATED_RULES: Linter.RulesRecord = {
     'max-lines-per-function': 'off',
 }
 
-export const GENERATED_HOOK_RULES: Linter.RulesRecord = {
+export const GENERATED_JSX_RULES: Linter.RulesRecord = {
+    'jsx-a11y/anchor-has-content': 'off',
+    'jsx-a11y/click-events-have-key-events': 'off',
+    'jsx-a11y/no-noninteractive-element-interactions': 'off',
     'react-hooks/set-state-in-effect': 'off',
 }
 
