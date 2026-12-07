@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.18.0](https://github.com/Jubstaaa/configs/compare/v3.17.0...v3.18.0) (2026-12-07)
+
+
+### Features
+
+* **alint:** README needs an Architecture section with a Mermaid diagram ([#118](https://github.com/Jubstaaa/configs/issues/118)) ([763fc30](https://github.com/Jubstaaa/configs/commit/763fc307c39dea547f4cf2ed024e990f02f26941))
+* **alint:** require the README Architecture section and diagram ([#123](https://github.com/Jubstaaa/configs/issues/123)) ([dc5ab07](https://github.com/Jubstaaa/configs/commit/dc5ab07041ccd3f5879cc307a4609afad506cf5a))
+
 ## [3.17.0](https://github.com/Jubstaaa/configs/compare/v3.16.0...v3.17.0) (2026-12-06)
 
 
