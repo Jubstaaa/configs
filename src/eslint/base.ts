@@ -146,6 +146,47 @@ const IMPORT_DEPTH_CONFIG: Linter.Config = {
     },
 }
 
+const LIBRARY_CHOICE_CONFIG: ConfigInput = {
+    files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
+    plugins: { '@typescript-eslint': tseslint.plugin },
+    rules: {
+        '@typescript-eslint/no-restricted-imports': [
+            'warn',
+            {
+                paths: [
+                    {
+                        message:
+                            'Use motion ("motion/react"), the maintained successor of framer-motion.',
+                        name: 'framer-motion',
+                    },
+                    {
+                        message:
+                            'Use lucide-react (lucide-react-native on React Native). FontAwesome stays for brand logos only (@fortawesome/free-brands-svg-icons).',
+                        name: '@fortawesome/free-solid-svg-icons',
+                    },
+                    {
+                        message:
+                            'Use lucide-react (lucide-react-native on React Native). FontAwesome stays for brand logos only (@fortawesome/free-brands-svg-icons).',
+                        name: '@fortawesome/free-regular-svg-icons',
+                    },
+                ],
+                patterns: [
+                    {
+                        group: ['react-icons', 'react-icons/*'],
+                        message:
+                            'Use lucide-react (lucide-react-native on React Native); brand logos come from @fortawesome/free-brands-svg-icons.',
+                    },
+                    {
+                        group: ['@heroui/*', '@nextui-org/*'],
+                        message:
+                            'Use shadcn/ui components (react-native-reusables on React Native).',
+                    },
+                ],
+            },
+        ],
+    },
+}
+
 const COMPLEXITY_CONFIG: Linter.Config = {
     files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
     rules: {
@@ -251,6 +292,7 @@ export function base({
         ...FILENAME_CONFIG,
         COMPLEXITY_CONFIG,
         IMPORT_DEPTH_CONFIG,
+        LIBRARY_CHOICE_CONFIG,
         perfectionist.configs['recommended-natural'],
         importOrderConfig(internalPattern),
         NO_COMMENTS_CONFIG,
