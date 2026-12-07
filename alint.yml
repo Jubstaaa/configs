@@ -14,6 +14,10 @@ facts:
       file_content_matches:
           paths: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}']
           pattern: '(?:process\.env|import\.meta\.env|Bun\.env)(?:\.|\[\s*[''"])[A-Z0-9_]*(?:_KEY|_SECRET|_TOKEN|_PASSWORD|_PASS|_DSN|DATABASE_URL|DATABASE_URI)\b'
+    - id: has_code_of_conduct
+      any_file_exists: [CODE_OF_CONDUCT.md]
+    - id: has_security_policy
+      any_file_exists: [SECURITY.md]
     - id: gitignore_unignores_example
       file_content_matches:
           paths: .gitignore
@@ -129,13 +133,15 @@ rules:
       kind: file_content_matches
       paths: README.md
       pattern: '(?m)^## Architecture\s*$'
-      level: warning
+      when: not (facts.has_code_of_conduct and facts.has_security_policy and not facts.has_package)
+      level: error
       message: README.md needs a "## Architecture" section that explains how the project is built.
     - id: readme-architecture-diagram
       kind: file_content_matches
       paths: README.md
       pattern: '(?m)^```mermaid\s*$'
-      level: warning
+      when: not (facts.has_code_of_conduct and facts.has_security_policy and not facts.has_package)
+      level: error
       message: The Architecture section draws a Mermaid diagram.
     - id: readme-legacy-headings
       kind: file_content_forbidden
