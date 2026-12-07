@@ -3,11 +3,12 @@
     "library-custom-pattern": "edae0bd2bcabfa93a8b7bbd0d31c8744322607897da0775944bad1da9da1ea3c",
     "library-generated": "1762421fc8e8030392e45826174cd6c88fe5397d2452d061fc470428a9f247a6",
     "next": "28e1fff03520b47247034df88c1f8dee93e07b24a76daf7add19801e85c12851",
-    "next-generated": "f33072a03b2c0fc75712a6f72cef407b2217ba1ec4b2313bffbcb34fcfb5fde4",
+    "next-generated": "5533f287857820ef2978a6be564a516e6ccf5c4d235b0aa33fddcf57686f90fa",
     "next-tailwind": "e837900662770eec5621ba6b6a92068f8630806a6d1bfb410de28dab009d171f",
     "node": "b48ee1dfc52931507406d6eb2fc999ad3765e647b0cf7b3e036798333f0ca979",
     "node-custom-pattern": "2e3d4c277a1d1a0791993d8906c22849ecfb62a82e07df255fafa3c6d171bf7d",
     "react": "c63623127a56c1baac3c6e10ff64ab37d9a2fd094f0330fd9d0586daf9de0632",
-    "react-next-refresh": "930c30f23a220ad0df82717f903132613b9102fdb56960ca8320774531ce31d8",
-    "react-tailwind": "b2238cce7adaa21d9956cb23416018901a1d94b6c220ec84be32e4380c73ab31"
+    "react-generated": "151fa0b67b197e48e0dc7d5d32a7c652744206a3fa948858e8240aae689ca594",
+    "react-next-refresh": "72ab3313fa94484cbe896c500dacb989f5e9bc90c0dff642eac7aeb1943166c7",
+    "react-tailwind": "5f630f91f0c04e305fbaf9031f38c7d435dd1bd89ebaed28712881cd393351fc"
 }

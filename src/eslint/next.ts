@@ -6,7 +6,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 import type { PresetOptions } from './base.js'
 
-import { base, generated, GENERATED_HOOK_RULES } from './base.js'
+import { base, generated, GENERATED_JSX_RULES } from './base.js'
 
 export function next(options: PresetOptions = {}): Linter.Config[] {
     return defineConfig([
@@ -25,7 +25,7 @@ export function next(options: PresetOptions = {}): Linter.Config[] {
             files: ['next.config.{ts,mts,js,mjs}'],
             rules: { '@typescript-eslint/require-await': 'off' },
         },
-        ...generated(options.generated, GENERATED_HOOK_RULES),
+        ...generated(options.generated, GENERATED_JSX_RULES),
     ])
 }
 
