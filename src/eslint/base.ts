@@ -105,6 +105,15 @@ const GENERATED_RULES: Linter.RulesRecord = {
     '@typescript-eslint/no-unsafe-assignment': 'off',
     '@typescript-eslint/no-unsafe-member-access': 'off',
     '@typescript-eslint/no-unused-expressions': 'off',
+    '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+            argsIgnorePattern: '^_',
+            caughtErrorsIgnorePattern: '^_',
+            ignoreRestSiblings: true,
+            varsIgnorePattern: '^_',
+        },
+    ],
     '@typescript-eslint/prefer-optional-chain': 'off',
     '@typescript-eslint/restrict-template-expressions': 'off',
     'complexity': 'off',

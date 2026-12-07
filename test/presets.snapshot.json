@@ -1,14 +1,14 @@
 {
     "library": "58c5176aae152fe116ca52a682291bce17d7f9be423d5076da3d7eb62e07889f",
     "library-custom-pattern": "b7d94055144ed5d896463adf4288f82b0a715d0166507c49442faaeb205e3caa",
-    "library-generated": "af356ad5d99a1df731994e5d18f441e33b9fee0a2e1698756a8fa395bfdf998b",
+    "library-generated": "79c56b14da95bca4ed59b006c084df72de3aa8ac7b204e4a726704b8e46ce377",
     "next": "58b42fba390c0d645e0fa625a83dd8482c8c9fabd2d8842aeccb872e3deb19ee",
-    "next-generated": "a4a9290df1be845b550339876a95f9f0e7470ab3f35ee12ff777643246897195",
+    "next-generated": "8f9d50e42dcb70d23cec6f1d5057aa31ec07f6ba1c54a5d195c8b52804790ed9",
     "next-tailwind": "d1283358a173e3f2b054e72525f647e441c66ef8954a991195c319b5d603195b",
     "node": "b5150c65d5e69f0094652b4ca846653db74a9ce892b089f55329e3acaca99032",
     "node-custom-pattern": "3e73b7a7d2ee3cfb4afaf137a67a039904b23f8567286f183697f127a422bd6e",
     "react": "341bc8590db345adc134cee4bae8403cae4b3848747d06dc6e9fbf6f0d80dcad",
-    "react-generated": "c90c573f25622da0c9d6bfb97ce6484da324ac1fc147ff6ffc29d154e242c948",
+    "react-generated": "5c167889e5638cf1f5dcfdcdf943051b5401e1d05cc315783df993732ae2fb4e",
     "react-next-refresh": "35c099ff742f4002edd35d2c0c1c27e07b76283ce61da1fa8f0d886dfce8370a",
     "react-tailwind": "884bf68ac969c850e0f7c654b9959cec44291ae48fd44ea6fb5edb80adf2434b"
 }

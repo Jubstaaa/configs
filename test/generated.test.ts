@@ -23,6 +23,15 @@ void test('generated globs relax the rules generated code breaks', () => {
     assert.equal(rules['max-lines-per-function'], 'off')
     assert.equal(rules['react-hooks/set-state-in-effect'], 'off')
     assert.equal(rules['jsx-a11y/click-events-have-key-events'], 'off')
+    assert.deepEqual(rules['@typescript-eslint/no-unused-vars'], [
+        'error',
+        {
+            argsIgnorePattern: '^_',
+            caughtErrorsIgnorePattern: '^_',
+            ignoreRestSiblings: true,
+            varsIgnorePattern: '^_',
+        },
+    ])
 })
 
 void test('the react preset lets generated files export variants beside components', () => {
