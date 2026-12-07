@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.20.0](https://github.com/Jubstaaa/configs/compare/v3.19.0...v3.20.0) (2026-12-07)
+
+
+### Features
+
+* **eslint:** warn on UI libraries the projects replaced ([#129](https://github.com/Jubstaaa/configs/issues/129)) ([b10213d](https://github.com/Jubstaaa/configs/commit/b10213db60b074695765e9e644cacdbdbac6790a))
+
 ## [3.19.0](https://github.com/Jubstaaa/configs/compare/v3.18.0...v3.19.0) (2026-12-07)
 
 
