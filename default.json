@@ -165,9 +165,10 @@
             "automerge": true
         },
         {
-            "description": "Runtime dependencies get their own branch, also inside a group: Renovate takes a branch's commit type from its first update, so mixing them with development dependencies would hide the fix(deps) type that cuts a release",
+            "description": "Runtime dependencies are fix(deps) on their own branch, also inside a group and also when only the lockfile moves (the default for ^ ranges): Renovate takes a branch's commit type from its first update, and config:recommended types lockfile-only updates as chore, which would keep the update from cutting a release",
             "matchDepTypes": ["dependencies"],
-            "additionalBranchPrefix": "runtime-"
+            "additionalBranchPrefix": "runtime-",
+            "semanticCommitType": "fix"
         }
     ],
     "customManagers": [
