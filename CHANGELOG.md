@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.21.2](https://github.com/Jubstaaa/configs/compare/v3.21.1...v3.21.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **hadolint:** stop requiring pinned apt package versions ([#143](https://github.com/Jubstaaa/configs/issues/143)) ([13b17d9](https://github.com/Jubstaaa/configs/commit/13b17d941f9d1221ac8245f85cb280cfde1c361c))
+
 ## [3.21.1](https://github.com/Jubstaaa/configs/compare/v3.21.0...v3.21.1) (2026-12-08)
 
 
