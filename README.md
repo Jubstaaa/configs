@@ -2,6 +2,23 @@
 
 Shared ESLint, TypeScript, Prettier, Renovate, dependency-cruiser, size-limit, hadolint and alint configuration for the repositories in this account.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    repo[configs repository] -->|npm trusted publishing| pkg["@jubstaa/config"]
+    repo -->|github preset| renovate[Renovate]
+    pkg --> eslint[ESLint presets]
+    pkg --> ts[tsconfig bases]
+    pkg --> prettier[Prettier]
+    pkg --> rules[dependency-cruiser, size-limit, hadolint, alint]
+    eslint & ts & prettier & rules --> project[Each project]
+    rules --> gate[deploy-actions quality-gate and doctor]
+    renovate --> project
+```
+
+A project installs one package and extends it; the reusable workflows of [deploy-actions](https://github.com/Jubstaaa/deploy-actions) read the same files in CI.
+
 ## Getting started
 
 ```bash
