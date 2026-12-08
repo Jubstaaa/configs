@@ -148,3 +148,19 @@ rules:
       pattern: '(?m)^(?:\*\*/)?\.DS_Store$'
       level: error
       message: .gitignore must ignore .DS_Store.
+    - id: workflow-job-timeout
+      kind: yaml_path_absent
+      paths:
+          - .github/workflows/*.yml
+          - .github/workflows/*.yaml
+      path: "$.jobs[?(!@['timeout-minutes'] && !@.uses)]"
+      level: warning
+      message: Give every job that runs steps a timeout-minutes; the default is 6 hours, and a hung macOS or Windows job holds a scarce runner that long. A job that calls a reusable workflow cannot set it.
+    - id: workflow-pr-concurrency
+      kind: yaml_path_absent
+      paths:
+          - .github/workflows/*.yml
+          - .github/workflows/*.yaml
+      path: "$[?(!$.concurrency && ($.on == 'pull_request' || $.on.pull_request || $.on[?@ == 'pull_request']))]"
+      level: warning
+      message: "A workflow triggered by pull_request needs a workflow-level concurrency group that cancels superseded runs, for example group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }} with cancel-in-progress: ${{ github.event_name == 'pull_request' }}."
