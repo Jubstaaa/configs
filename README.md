@@ -92,7 +92,7 @@ The policy lives in `default.json`:
 - New npm, Cargo and Actions releases wait a week, since compromised versions are usually pulled within days; security updates do not wait.
 - Expo packages move as one group; the versions an Expo SDK pins are held only in `apps/mobile`, so web projects keep moving.
 - Own packages (`Jubstaaa/**` and `@jubstaa/**`, including the lefthook remote `ref`) arrive as one `jubstaa` pull request a day, between 05:00 and 09:00 Istanbul time, with no waiting period, and merge once CI is green. Security updates ignore every schedule.
-- Runtime dependencies (`dependencies`) are committed as `fix(deps)` on their own branch, so release-please ships them in apps and bundled artifacts; development dependencies, Actions and container images stay `chore(deps)`.
+- Runtime dependencies (`dependencies`) are committed as `fix(deps)` on their own branch, also when only the lockfile moves, so release-please ships them in apps and bundled artifacts; development dependencies, Actions and container images stay `chore(deps)`. A published library whose users resolve its `^` ranges themselves can type lockfile-only runtime updates as `chore` in its own `renovate.json`.
 
 ### Dependency rules
 
