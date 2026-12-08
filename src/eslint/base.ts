@@ -5,7 +5,6 @@ import prettier from 'eslint-config-prettier/flat'
 import betterTailwind from 'eslint-plugin-better-tailwindcss'
 import checkFile from 'eslint-plugin-check-file'
 import depend from 'eslint-plugin-depend'
-import noComments from 'eslint-plugin-no-comments'
 import perfectionist from 'eslint-plugin-perfectionist'
 import regexp from 'eslint-plugin-regexp'
 import unicorn from 'eslint-plugin-unicorn'
@@ -14,7 +13,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import tseslint from 'typescript-eslint'
 
-const COMPLEXITY_LEVEL = 'error'
+const COMPLEXITY_LEVEL = 'warn'
 
 const UNICORN_RULES = [
     'error-message',
@@ -209,33 +208,8 @@ const COMPLEXITY_CONFIG: Linter.Config = {
     },
 }
 
-const NO_COMMENTS_CONFIG: Linter.Config = {
-    plugins: { 'no-comments': noComments },
-    rules: {
-        'no-comments/disallowComments': [
-            'error',
-            {
-                allow: [
-                    '/(usr|bin)/',
-                    '#__PURE__',
-                    '/ <reference',
-                    '@jsx',
-                    '@license',
-                    '@preserve',
-                    '@ts-',
-                    '@vitest-environment',
-                    'biome-ignore',
-                    'c8 ignore',
-                    'eslint',
-                    'global',
-                    'istanbul ',
-                    'prettier-ignore',
-                    'v8 ignore',
-                ],
-            },
-        ],
-        'no-console': ['error', { allow: ['error', 'warn'] }],
-    },
+const CONSOLE_CONFIG: Linter.Config = {
+    rules: { 'no-console': ['error', { allow: ['error', 'warn'] }] },
 }
 
 const TEST_FILES_CONFIG: Linter.Config = {
@@ -295,7 +269,7 @@ export function base({
         LIBRARY_CHOICE_CONFIG,
         perfectionist.configs['recommended-natural'],
         importOrderConfig(internalPattern),
-        NO_COMMENTS_CONFIG,
+        CONSOLE_CONFIG,
         TEST_FILES_CONFIG,
         SCRIPT_FILES_CONFIG,
         prettier,
@@ -316,6 +290,10 @@ function importOrderConfig(internalPattern: string[]): Linter.Config {
                 'error',
                 { internalPattern, type: 'natural' },
             ],
+            'perfectionist/sort-interfaces': 'off',
+            'perfectionist/sort-jsx-props': 'off',
+            'perfectionist/sort-object-types': 'off',
+            'perfectionist/sort-objects': 'off',
         },
     }
 }
