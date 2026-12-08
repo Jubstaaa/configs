@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.21.1](https://github.com/Jubstaaa/configs/compare/v3.21.0...v3.21.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **alint:** drop env-not-committed, which needs Git and fails under --untrusted ([#141](https://github.com/Jubstaaa/configs/issues/141)) ([fb19b44](https://github.com/Jubstaaa/configs/commit/fb19b44c2387e16cfdd375a82f3190fe6ee035ee))
+
 ## [3.21.0](https://github.com/Jubstaaa/configs/compare/v3.20.0...v3.21.0) (2026-12-08)
 
 
