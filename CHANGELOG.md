@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.22.0](https://github.com/Jubstaaa/configs/compare/v3.21.2...v3.22.0) (2026-12-08)
+
+
+### Features
+
+* **alint:** warn on workflow jobs without timeout-minutes and pull_request workflows without concurrency ([9fdb478](https://github.com/Jubstaaa/configs/commit/9fdb4789758d92b938d11371dd78cdda2609919e))
+* **lefthook:** share pre-commit and pre-push hooks as a lefthook remote ([9fdb478](https://github.com/Jubstaaa/configs/commit/9fdb4789758d92b938d11371dd78cdda2609919e))
+* **renovate:** bump own packages once a day instead of on every release ([9fdb478](https://github.com/Jubstaaa/configs/commit/9fdb4789758d92b938d11371dd78cdda2609919e))
+
+
+### Bug Fixes
+
+* **dependency-cruiser:** keep only the rules knip and tsc do not cover ([9fdb478](https://github.com/Jubstaaa/configs/commit/9fdb4789758d92b938d11371dd78cdda2609919e))
+* **renovate:** commit runtime dependency updates as fix(deps) on their own branch so release-please ships them ([9fdb478](https://github.com/Jubstaaa/configs/commit/9fdb4789758d92b938d11371dd78cdda2609919e))
+
 ## [3.21.2](https://github.com/Jubstaaa/configs/compare/v3.21.1...v3.21.2) (2026-12-08)
 
 
