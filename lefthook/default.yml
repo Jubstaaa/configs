@@ -3,7 +3,7 @@ pre-commit:
     jobs:
         - name: lint
           glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
-          run: bunx eslint --fix --no-warn-ignored {staged_files}
+          run: bun run --if-present generate && bunx eslint --fix --no-warn-ignored {staged_files}
           stage_fixed: true
         - name: format
           run: bunx prettier --write --ignore-unknown {staged_files}
