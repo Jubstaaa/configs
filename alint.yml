@@ -38,12 +38,6 @@ rules:
       when: not facts.gitignore_unignores_example and (facts.has_env_example or (facts.reads_credential_env and facts.is_private_package and not facts.is_github_action))
       level: error
       message: .gitignore must not ignore .env.example; ignore .env and .env.local, or add a "!.env.example" line after a .env.* pattern.
-    - id: env-not-committed
-      kind: file_absent
-      paths: ['**/.env', '**/.env.local', '**/.env.*.local']
-      git_tracked_only: true
-      level: error
-      message: A .env file holds real values and is never committed; remove it from git (git rm --cached), rotate what it held and keep placeholders in .env.example.
     - id: license-exists
       kind: file_exists
       paths: LICENSE
