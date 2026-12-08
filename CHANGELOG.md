@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.22.1](https://github.com/Jubstaaa/configs/compare/v3.22.0...v3.22.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **renovate:** type lockfile-only runtime dependency updates as fix(deps) ([#150](https://github.com/Jubstaaa/configs/issues/150)) ([78697d5](https://github.com/Jubstaaa/configs/commit/78697d5cd75b9539c31df437a2438aedfd0d4576))
+
 ## [3.22.0](https://github.com/Jubstaaa/configs/compare/v3.21.2...v3.22.0) (2026-12-08)
 
 
