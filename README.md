@@ -2,37 +2,6 @@
 
 Shared ESLint, TypeScript, Prettier, Renovate, dependency-cruiser, size-limit, hadolint and alint configuration for the repositories in this account.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    repo[configs repository] -->|npm trusted publishing| pkg["@jubstaa/config"]
-    repo -->|github preset| renovate[Renovate]
-    pkg --> eslint[ESLint presets]
-    pkg --> ts[tsconfig bases]
-    pkg --> prettier[Prettier]
-    pkg --> rules[dependency-cruiser, size-limit, hadolint, alint]
-    eslint & ts & prettier & rules --> project[Each project]
-    rules --> gate[deploy-actions quality-gate and doctor]
-    renovate --> project
-```
-
-The presets are TypeScript compiled by `tsc` into `dist/`, so the type-aware rules check the presets themselves. A project installs one package and extends it; the reusable workflows of [deploy-actions](https://github.com/Jubstaaa/deploy-actions) read the same files in CI.
-
-Ten repositories used to carry ten drifting copies of these settings. The values here are the ones most of them already agreed on, raised to the strictest any of them had reached:
-
-- Type-aware linting everywhere (`strictTypeChecked`, `stylisticTypeChecked`): floating promises, unsafe `any` and misused `await` are bugs type checking alone misses.
-- Imports are sorted, type-only imports are inline, and an import reaches at most one level up; apps use `@/`, libraries the `imports` field (`#...`).
-- Unused code is an error, with a leading `_` as the escape hatch for a deliberate placeholder.
-- No comments, only tool directives: a comment cannot be run, so it goes stale without failing. Rationale belongs in the README, the commit or the pull request.
-- `console` is limited to `error` and `warn`; scripts and config files are exempt. Tests relax `no-unsafe-argument` and `no-unsafe-assignment` for asymmetric matchers.
-- Every file and folder name is kebab-case; Next.js conventions (`[slug]`, `(group)`, `_private`) and `*.config.ts` stay valid.
-- Size limits are errors: `complexity` 15, `max-depth` 4, `max-params` 5, `max-lines-per-function` 100, `max-lines` 400 (tests exempt from the line limits).
-- UI libraries the projects moved away from warn, with the replacement in the message: `framer-motion` (use `motion`), `react-icons` and FontAwesome solid or regular (use Lucide; FontAwesome brands stay for logos), `@heroui` and `@nextui-org` (use shadcn/ui, or react-native-reusables on React Native).
-- `eslint-plugin-depend` flags dependencies with a native replacement; only the unicorn rules that prefer platform methods are on, because the rest are opinions.
-- The TypeScript bases add `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch` and `verbatimModuleSyntax`. `noUnusedLocals` stays off because ESLint covers it and understands `_`. They set no `outDir`, since a relative one resolves against the declaring file.
-- Prettier goes last and owns formatting: four spaces, no semicolons, single quotes, `es5` trailing commas, default print width.
-
 ## Getting started
 
 ```bash
@@ -59,6 +28,17 @@ export default next({ tsconfigRootDir: import.meta.dirname })
 - `internalPattern: ['^@/', '^#site/']` when the path alias is not `@/`.
 - `tailwindEntry: 'src/app/globals.css'` (`next` and `react`) turns on the `eslint-plugin-better-tailwindcss` correctness rules.
 
+On top of `strictTypeChecked` and `stylisticTypeChecked`, every preset:
+
+- sorts imports, exports, union members and other lists whose order carries no meaning, but never object keys, interface or object type members, or JSX props; makes type-only imports inline, and allows imports at most one level up (`@/` in apps, the `imports` field `#...` in libraries);
+- reports unused code, with a leading `_` for a deliberate placeholder;
+- limits `console` to `error` and `warn`, except in scripts, config files and tests;
+- requires kebab-case file and folder names (Next.js conventions such as `[slug]`, `(group)` and `_private` stay valid);
+- warns above `complexity` 15, `max-depth` 4, `max-params` 5, `max-lines-per-function` 100 and `max-lines` 400 (tests skip the line limits);
+- requires a description on every `eslint-disable` directive;
+- warns on `framer-motion`, `react-icons`, FontAwesome solid and regular, `@heroui` and `@nextui-org`, naming the replacement;
+- runs `eslint-plugin-depend` and the unicorn rules that prefer platform methods.
+
 ### TypeScript
 
 ```json
@@ -69,9 +49,11 @@ export default next({ tsconfigRootDir: import.meta.dirname })
 }
 ```
 
-`paths`, `include` and `exclude` describe the project's layout, so they stay in the project. The bases are `base`, `library`, `next` and `node`.
+`paths`, `include` and `exclude` describe the project's layout, so they stay in the project. The bases are `base`, `library`, `next`, `node` and `vite` (a Vite app: DOM libs, `react-jsx`, `vite/client` types, no emit; `types` replaces rather than merges, so a project that adds `vitest/globals` lists `vite/client` again). All of them add `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch` and `verbatimModuleSyntax`, and set no `outDir`.
 
 ### Prettier
+
+Prettier owns formatting (four spaces, no semicolons, single quotes, `es5` trailing commas), and the ESLint presets turn off the rules it covers.
 
 ```json
 { "prettier": "@jubstaa/config/prettier" }
@@ -128,7 +110,7 @@ override:
 
 ### Repository checks
 
-`alint.yml` is the single source of truth for what a repository must have (files, package fields, scripts, `.node-version`, `.gitignore` entries, README structure, `.env.example`, and no `CLAUDE.md`, `AGENTS.md` or `docs/`). Comments in YAML, shell scripts and Dockerfiles are limited to tool directives (the version after a pinned action SHA, `shellcheck`, `hadolint`, `zizmor`, `renovate`, parser directives). Read the file for the exact list. The `doctor` workflow runs it on every pull request:
+`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md`, `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, no committed `.env`, and no `CLAUDE.md`, `AGENTS.md` or `docs/`. The `doctor` workflow runs it on every pull request:
 
 ```sh
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
@@ -137,6 +119,8 @@ uvx alint check -c node_modules/@jubstaa/config/alint.yml
 Branch protection lives in [protect-main](https://github.com/Jubstaaa/protect-main).
 
 ## Development
+
+The presets are TypeScript compiled by `tsc` into `dist/`, so the type-aware rules check the presets themselves.
 
 ```bash
 bun install

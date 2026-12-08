@@ -14,10 +14,6 @@ facts:
       file_content_matches:
           paths: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}']
           pattern: '(?:process\.env|import\.meta\.env|Bun\.env)(?:\.|\[\s*[''"])[A-Z0-9_]*(?:_KEY|_SECRET|_TOKEN|_PASSWORD|_PASS|_DSN|DATABASE_URL|DATABASE_URI)\b'
-    - id: has_code_of_conduct
-      any_file_exists: [CODE_OF_CONDUCT.md]
-    - id: has_security_policy
-      any_file_exists: [SECURITY.md]
     - id: gitignore_unignores_example
       file_content_matches:
           paths: .gitignore
@@ -42,6 +38,12 @@ rules:
       when: not facts.gitignore_unignores_example and (facts.has_env_example or (facts.reads_credential_env and facts.is_private_package and not facts.is_github_action))
       level: error
       message: .gitignore must not ignore .env.example; ignore .env and .env.local, or add a "!.env.example" line after a .env.* pattern.
+    - id: env-not-committed
+      kind: file_absent
+      paths: ['**/.env', '**/.env.local', '**/.env.*.local']
+      git_tracked_only: true
+      level: error
+      message: A .env file holds real values and is never committed; remove it from git (git rm --cached), rotate what it held and keep placeholders in .env.example.
     - id: license-exists
       kind: file_exists
       paths: LICENSE
@@ -93,101 +95,13 @@ rules:
       matches: '^\w+@\d'
       level: error
       message: Pin "packageManager" in package.json to the version CI installs.
-    - id: script-alias-typecheck
-      kind: json_path_absent
-      paths: package.json
-      path: '$.scripts["tsc","type","types","type-check","check-types","ts-check"]'
+    - id: lockfile-exists
+      kind: file_exists
+      paths: [bun.lock, bun.lockb, package-lock.json, pnpm-lock.yaml, yarn.lock]
+      root_only: true
+      when: facts.has_package
       level: error
-      message: Name the script "typecheck".
-    - id: script-alias-jscpd
-      kind: json_path_absent
-      paths: package.json
-      path: '$.scripts["dupes","duplication"]'
-      level: error
-      message: Name the script "jscpd".
-    - id: script-alias-depcruise
-      kind: json_path_absent
-      paths: package.json
-      path: '$.scripts["deps:check","deps:graph"]'
-      level: error
-      message: Name the script "depcruise".
-    - id: readme-title
-      kind: file_content_matches
-      paths: README.md
-      pattern: '(?m)^# \S'
-      level: error
-      message: README.md starts with a "# name" title.
-    - id: readme-license-last
-      kind: markdown_required_headings
-      paths: README.md
-      headings: ['*', '## License']
-      level: error
-      message: README.md ends with a "## License" section, spelled License.
-    - id: readme-start-section
-      kind: file_content_matches
-      paths: README.md
-      pattern: '(?mi)^## (getting started|usage)\s*$'
-      level: error
-      message: README.md needs a "## Getting started" or "## Usage" section.
-    - id: readme-architecture
-      kind: file_content_matches
-      paths: README.md
-      pattern: '(?m)^## Architecture\s*$'
-      when: not (facts.has_code_of_conduct and facts.has_security_policy and not facts.has_package)
-      level: error
-      message: README.md needs a "## Architecture" section that explains how the project is built.
-    - id: readme-architecture-diagram
-      kind: file_content_matches
-      paths: README.md
-      pattern: '(?m)^```mermaid\s*$'
-      when: not (facts.has_code_of_conduct and facts.has_security_policy and not facts.has_package)
-      level: error
-      message: The Architecture section draws a Mermaid diagram.
-    - id: readme-legacy-headings
-      kind: file_content_forbidden
-      paths: README.md
-      pattern: '(?mi)^##\s+(stack|tech stack|running it|setup|install|installation|licence)\s*$'
-      level: error
-      message: Rename the section to the README standard (Architecture, Getting started, Usage, Development, Deployment, License).
-    - id: readme-no-emoji-headings
-      kind: file_content_forbidden
-      paths: README.md
-      pattern: '(?m)^#{1,6} .*[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B50}]'
-      level: error
-      message: Headings carry no emoji.
-    - id: yaml-prose-comments
-      kind: for_each_match
-      paths: '**/*.{yml,yaml}'
-      select: '(?:^|\s)#'
-      require:
-          matches:
-              [
-                  '(?:^|\s)#\s*(?:v?\d[\w.+-]*\s*$|yaml-language-server: |shellcheck |renovate: |zizmor: )',
-              ]
-      level: error
-      message: No prose comments in YAML; keep version pins and tool directives only.
-    - id: shell-prose-comments
-      kind: for_each_match
-      paths: '**/*.{sh,bash,bats}'
-      select: '(?:^|\s)#'
-      require:
-          matches: ['^#!|(?:^|\s)#\s*shellcheck ']
-      level: error
-      message: No prose comments in shell scripts; keep the shebang and shellcheck directives only.
-    - id: dockerfile-prose-comments
-      kind: for_each_match
-      paths: '**/Dockerfile'
-      select: '^\s*#'
-      require:
-          matches: ['^#\s*(?:syntax|escape|check)=|^\s*#\s*hadolint ']
-      level: error
-      message: No prose comments in Dockerfiles; keep parser and hadolint directives only.
-    - id: caddyfile-comments
-      kind: file_content_forbidden
-      paths: '**/Caddyfile'
-      pattern: '(?m)(?:^|\s)#'
-      level: error
-      message: No comments in Caddyfiles.
+      message: Commit the lockfile of the package manager, so CI installs the versions that were tested.
     - id: no-agent-files
       kind: file_absent
       paths:
@@ -202,12 +116,6 @@ rules:
       pattern: '"typescript":\s*"[\^~]?\d[^" |]*"'
       level: error
       message: 'Depend on typescript as the alias "npm:@typescript/typescript6@^6.0.2".'
-    - id: jscpd-threshold
-      kind: file_content_forbidden
-      paths: .jscpd.json
-      pattern: '"threshold":\s*(?:[4-9]|[1-9][0-9]+)'
-      level: error
-      message: 'Duplication above 3 percent fails the build: set "threshold" to 3 or lower and remove the copies.'
     - id: node-version-file
       kind: file_exists
       paths: .node-version
@@ -221,14 +129,6 @@ rules:
       pattern: '^(?:2[6-9]|[3-9][0-9])(?:[.][0-9]+){0,2}\s*$'
       level: error
       message: .node-version must name Node 26 or newer.
-    - id: depcruise-config-ts
-      kind: file_absent
-      paths:
-          - .dependency-cruiser.cjs
-          - .dependency-cruiser.js
-          - .dependency-cruiser.mjs
-      level: error
-      message: 'Write the dependency-cruiser configuration as .dependency-cruiser.ts.'
     - id: gitignore-exists
       kind: file_exists
       paths: .gitignore
@@ -254,15 +154,3 @@ rules:
       pattern: '(?m)^(?:\*\*/)?\.DS_Store$'
       level: error
       message: .gitignore must ignore .DS_Store.
-    - id: gitignore-mcp
-      kind: file_content_matches
-      paths: .gitignore
-      pattern: '(?m)^/?\.mcp\.json$'
-      level: error
-      message: .gitignore must ignore the local .mcp.json.
-    - id: gitignore-claude
-      kind: file_content_matches
-      paths: .gitignore
-      pattern: '(?m)^/?\.claude/?\*?$'
-      level: error
-      message: .gitignore must ignore the local .claude folder.

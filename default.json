@@ -168,16 +168,6 @@
             "matchPackageNames": ["Jubstaaa/**", "@jubstaa/**"],
             "matchUpdateTypes": ["minor", "patch", "digest"],
             "automerge": true
-        },
-        {
-            "matchManagers": ["github-actions"],
-            "matchFileNames": [
-                ".github/workflows/standard.yml",
-                ".github/workflows/release-please.yml",
-                ".github/workflows/rollback.yml"
-            ],
-            "matchPackageNames": ["Jubstaaa/deploy-actions"],
-            "enabled": false
         }
     ],
     "lockFileMaintenance": {
