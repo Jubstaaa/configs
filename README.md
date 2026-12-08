@@ -117,7 +117,7 @@ Run `bunx size-limit` after the build with `size-limit` and `@size-limit/file` i
 
 ### Dockerfile lint
 
-`hadolint.yaml` ignores `DL3018` (pinned `apk add` versions break on every Alpine point release) and `DL3066`, and keeps every other rule. The `quality-gate` workflow uses it unless the repository has its own `.hadolint.yaml`. An image that serves HTTP opts in to the missing-`HEALTHCHECK` rule:
+`hadolint.yaml` ignores `DL3008` and `DL3018` (pinned `apt-get install` and `apk add` versions break when the distribution drops old packages; the base image digest is the pin) and `DL3066`, and keeps every other rule. The `quality-gate` workflow uses it unless the repository has its own `.hadolint.yaml`. An image that serves HTTP opts in to the missing-`HEALTHCHECK` rule:
 
 ```yaml
 override:
