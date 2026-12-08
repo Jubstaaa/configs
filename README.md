@@ -119,7 +119,7 @@ remotes:
           - lefthook/default.yml
 ```
 
-- `pre-commit` runs `eslint --fix`, then `prettier --write`, on the staged files only and stages what they fixed.
+- `pre-commit` runs `eslint --fix`, then `prettier --write`, on the staged files only and stages what they fixed. Before ESLint it runs the project's `generate` script when there is one, so type-aware rules see generated types (velite, `next typegen`) in a fresh clone.
 - `pre-push` runs `bun run typecheck`, which catches the cross-file breaks a staged-file lint cannot see.
 - The `quality-gate` workflow stays the full check; the hooks only save a round trip.
 
