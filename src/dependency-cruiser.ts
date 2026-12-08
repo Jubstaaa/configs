@@ -1,7 +1,5 @@
 import type { IConfiguration } from 'dependency-cruiser'
 
-const TEST_FILE = '[.](?:test|spec)[.]tsx?$'
-
 const config: IConfiguration = {
     forbidden: [
         {
@@ -9,43 +7,6 @@ const config: IConfiguration = {
             name: 'no-circular',
             severity: 'error',
             to: { circular: true },
-        },
-        {
-            from: {
-                orphan: true,
-                pathNot: [
-                    '[.]d[.]ts$',
-                    '(^|/)tsconfig[.]json$',
-                    '(^|/)[.][^/]+[.](?:js|cjs|mjs|ts|cts|mts|json)$',
-                    '[.]config[.](?:js|cjs|mjs|ts|cts|mts)$',
-                    TEST_FILE,
-                ],
-            },
-            name: 'no-orphans',
-            severity: 'error',
-            to: {},
-        },
-        {
-            from: { path: '^(src|app|lib)/', pathNot: TEST_FILE },
-            name: 'not-to-dev-dep',
-            severity: 'error',
-            to: {
-                dependencyTypes: ['npm-dev'],
-                dependencyTypesNot: ['type-only'],
-                pathNot: ['node_modules/@types/'],
-            },
-        },
-        {
-            from: {},
-            name: 'no-non-package-json',
-            severity: 'error',
-            to: { dependencyTypes: ['npm-no-pkg', 'npm-unknown'] },
-        },
-        {
-            from: {},
-            name: 'not-to-unresolvable',
-            severity: 'error',
-            to: { couldNotResolve: true },
         },
         {
             from: {},

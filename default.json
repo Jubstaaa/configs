@@ -1,11 +1,6 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": [
-        "config:recommended",
-        "docker:pinDigests",
-        ":semanticCommits",
-        ":semanticCommitTypeAll(chore)"
-    ],
+    "extends": ["config:recommended", "docker:pinDigests", ":semanticCommits"],
     "schedule": ["* 0-6 * * 1"],
     "timezone": "Europe/Istanbul",
     "labels": ["dependencies"],
@@ -157,17 +152,33 @@
             "minimumReleaseAge": null
         },
         {
-            "description": "Own packages: no waiting period and no weekly window, so a fix in the shared actions or presets reaches every repository the same day",
+            "description": "Own packages: no waiting period and a daily window instead of the weekly one, so the shared actions and presets reach every repository once a day as one pull request",
             "matchPackageNames": ["Jubstaaa/**", "@jubstaa/**"],
             "groupName": "jubstaa",
             "minimumReleaseAge": null,
-            "schedule": ["at any time"]
+            "schedule": ["* 5-8 * * *"]
         },
         {
             "description": "Own packages merge automatically once CI is green, minor and patch only; a major waits for a review",
             "matchPackageNames": ["Jubstaaa/**", "@jubstaa/**"],
             "matchUpdateTypes": ["minor", "patch", "digest"],
             "automerge": true
+        },
+        {
+            "description": "Runtime dependencies get their own branch, also inside a group: Renovate takes a branch's commit type from its first update, so mixing them with development dependencies would hide the fix(deps) type that cuts a release",
+            "matchDepTypes": ["dependencies"],
+            "additionalBranchPrefix": "runtime-"
+        }
+    ],
+    "customManagers": [
+        {
+            "description": "The ref of the shared lefthook config in lefthook.yml remotes",
+            "customType": "regex",
+            "managerFilePatterns": ["/(^|/)lefthook\\.ya?ml$/"],
+            "matchStrings": [
+                "git_url:\\s*https://github\\.com/(?<depName>Jubstaaa/configs)(?:\\.git)?\\s+ref:\\s*(?<currentValue>v\\S+)"
+            ],
+            "datasourceTemplate": "github-tags"
         }
     ],
     "lockFileMaintenance": {

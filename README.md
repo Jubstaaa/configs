@@ -1,6 +1,6 @@
 # configs
 
-Shared ESLint, TypeScript, Prettier, Renovate, dependency-cruiser, size-limit, hadolint and alint configuration for the repositories in this account.
+Shared ESLint, TypeScript, Prettier, Renovate, lefthook, dependency-cruiser, size-limit, hadolint and alint configuration for the repositories in this account.
 
 ## Architecture
 
@@ -91,6 +91,8 @@ The policy lives in `default.json`:
 - ESLint and Vite each move as one group. TypeScript majors are held until typescript-eslint supports TypeScript 7.
 - New npm, Cargo and Actions releases wait a week, since compromised versions are usually pulled within days; security updates do not wait.
 - Expo packages move as one group; the versions an Expo SDK pins are held only in `apps/mobile`, so web projects keep moving.
+- Own packages (`Jubstaaa/**` and `@jubstaa/**`, including the lefthook remote `ref`) arrive as one `jubstaa` pull request a day, between 05:00 and 09:00 Istanbul time, with no waiting period, and merge once CI is green. Security updates ignore every schedule.
+- Runtime dependencies (`dependencies`) are committed as `fix(deps)` on their own branch, so release-please ships them in apps and bundled artifacts; development dependencies, Actions and container images stay `chore(deps)`.
 
 ### Dependency rules
 
@@ -101,7 +103,40 @@ export default {
 }
 ```
 
-The shared rules forbid cycles, orphans, dev dependencies in shipped code and unresolvable, deprecated or undeclared imports. A project rule with the same name replaces the shared one. `dependency-cruiser.js` also sits at the package root, because dependency-cruiser resolves `extends` without the `exports` map.
+The shared rules forbid cycles, imports of deprecated packages and a package listed under two dependency types. Unused files, unlisted and unresolvable imports and dev dependencies in shipped code are left to knip and `tsc`. A project rule with the same name replaces the shared one. `dependency-cruiser.js` also sits at the package root, because dependency-cruiser resolves `extends` without the `exports` map.
+
+### Git hooks
+
+`lefthook/default.yml` holds the hooks every repository shares; a project pulls it in as a lefthook remote and keeps only the line that runs lefthook in its dev container:
+
+```yaml
+lefthook: docker compose run --rm -T -v $(git rev-parse --path-format=absolute --git-common-dir):$(git rev-parse --path-format=absolute --git-common-dir) dev bunx lefthook
+
+remotes:
+    - git_url: https://github.com/Jubstaaa/configs
+      ref: v3.22.0
+      configs:
+          - lefthook/default.yml
+```
+
+- `pre-commit` runs `eslint --fix`, then `prettier --write`, on the staged files only and stages what they fixed. Before ESLint it runs the project's `generate` script when there is one, so type-aware rules see generated types (velite, `next typegen`) in a fresh clone.
+- `pre-push` runs `bun run typecheck`, which catches the cross-file breaks a staged-file lint cannot see.
+- The `quality-gate` workflow stays the full check; the hooks only save a round trip.
+
+A project whose `package.json` is not at the root sets the folder on the named jobs, which lefthook merges with the remote ones:
+
+```yaml
+pre-commit:
+    jobs:
+        - name: lint
+          root: app/
+        - name: format
+          root: app/
+pre-push:
+    jobs:
+        - name: typecheck
+          root: app/
+```
 
 ### Bundle size budgets
 
@@ -127,7 +162,7 @@ override:
 
 ### Repository checks
 
-`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md`, `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, no committed `.env`, and no `CLAUDE.md`, `AGENTS.md` or `docs/`. The `doctor` workflow runs it on every pull request:
+`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md`, `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, and no `CLAUDE.md`, `AGENTS.md` or `docs/`. It warns on a workflow job that runs steps without `timeout-minutes` and on a `pull_request` workflow without a `concurrency` group. The `doctor` workflow runs it on every pull request:
 
 ```sh
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
