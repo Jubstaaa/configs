@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.21.0](https://github.com/Jubstaaa/configs/compare/v3.20.0...v3.21.0) (2026-12-08)
+
+
+### Features
+
+* allow comments, stop sorting object keys, warn on size limits and trim alint to hygiene ([#136](https://github.com/Jubstaaa/configs/issues/136)) ([7f99a4f](https://github.com/Jubstaaa/configs/commit/7f99a4f95d0e7ec92f7987e1ebea01909f13e490))
+
 ## [3.20.0](https://github.com/Jubstaaa/configs/compare/v3.19.0...v3.20.0) (2026-12-07)
 
 
