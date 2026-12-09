@@ -10,6 +10,8 @@ const eslint = new ESLint({
 })
 
 const GUARDED = [
+    'jest/no-disabled-tests',
+    'jest/no-focused-tests',
     'vitest/no-disabled-tests',
     'vitest/no-focused-tests',
     'eslint-comments/require-description',
@@ -26,19 +28,59 @@ async function findings(code: string): Promise<string[]> {
 }
 
 void test('skipped and focused vitest tests fail', async () => {
+    assert.deepEqual(
+        await findings("import { it } from 'vitest'\nit.skip('a', () => {})\n"),
+        ['vitest/no-disabled-tests']
+    )
+    assert.deepEqual(
+        await findings(
+            "import { describe } from 'vitest'\ndescribe.only('a', () => {})\n"
+        ),
+        ['vitest/no-focused-tests']
+    )
+})
+
+// Unimported globals are both Vitest's and Jest's, so both plugins report them.
+void test('skipped and focused global tests fail', async () => {
     for (const code of [
         "test.skip('a', () => {})\n",
         "describe.skip('a', () => {})\n",
         "xit('a', () => {})\n",
-        "import { it } from 'vitest'\nit.skip('a', () => {})\n",
     ]) {
-        assert.deepEqual(await findings(code), ['vitest/no-disabled-tests'])
+        assert.deepEqual(await findings(code), [
+            'jest/no-disabled-tests',
+            'vitest/no-disabled-tests',
+        ])
+    }
+    assert.deepEqual(await findings("it.only('a', () => {})\n"), [
+        'jest/no-focused-tests',
+        'vitest/no-focused-tests',
+    ])
+})
+
+void test('skipped and focused bun:test tests fail', async () => {
+    for (const code of [
+        "import { test } from 'bun:test'\ntest.skip('a', () => {})\n",
+        "import { it as check } from 'bun:test'\ncheck.skip('a', () => {})\n",
+        "import { it } from 'bun:test'\nif (process.env.CI) it.skip('a', () => {})\n",
+    ]) {
+        assert.deepEqual(await findings(code), ['jest/no-disabled-tests'])
     }
     for (const code of [
-        "it.only('a', () => {})\n",
-        "import { describe } from 'vitest'\ndescribe.only('a', () => {})\n",
+        "import { test } from 'bun:test'\ntest.only('a', () => {})\n",
+        "import { describe } from 'bun:test'\ndescribe.only('a', () => {})\n",
     ]) {
-        assert.deepEqual(await findings(code), ['vitest/no-focused-tests'])
+        assert.deepEqual(await findings(code), ['jest/no-focused-tests'])
+    }
+})
+
+void test('conditional and todo bun:test tests stay allowed', async () => {
+    for (const code of [
+        "import { test } from 'bun:test'\ntest.skipIf(process.env.CI)('a', () => {})\n",
+        "import { test } from 'bun:test'\ntest.if(process.env.CI)('a', () => {})\n",
+        "import { test } from 'bun:test'\ntest.todo('a')\n",
+    ]) {
+        assert.deepEqual(await findings(code), [])
     }
 })
 

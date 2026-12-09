@@ -6,6 +6,7 @@ import prettier from 'eslint-config-prettier/flat'
 import betterTailwind from 'eslint-plugin-better-tailwindcss'
 import checkFile from 'eslint-plugin-check-file'
 import depend from 'eslint-plugin-depend'
+import jest from 'eslint-plugin-jest'
 import perfectionist from 'eslint-plugin-perfectionist'
 import regexp from 'eslint-plugin-regexp'
 import unicorn from 'eslint-plugin-unicorn'
@@ -241,13 +242,19 @@ const TEST_FILES_CONFIG: Linter.Config = {
 }
 
 // A skipped or focused test turns CI green without the code passing it.
+// The vitest rules see tests imported from vitest; bun:test has the Jest API,
+// so eslint-plugin-jest covers it with bun:test as the package of the globals.
+// Conditional skips (skipIf, if, Playwright's test.skip(condition)) stay allowed.
 const TEST_INTEGRITY_CONFIG: ConfigInput = {
     files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
-    plugins: { vitest },
+    plugins: { jest, vitest },
     rules: {
+        'jest/no-disabled-tests': 'error',
+        'jest/no-focused-tests': 'error',
         'vitest/no-disabled-tests': 'error',
         'vitest/no-focused-tests': ['error', { fixable: false }],
     },
+    settings: { jest: { globalPackage: 'bun:test' } },
 }
 
 const SCRIPT_FILES_CONFIG: Linter.Config = {
