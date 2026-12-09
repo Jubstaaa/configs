@@ -152,9 +152,10 @@
             "minimumReleaseAge": null
         },
         {
-            "description": "Own packages: no waiting period and a daily window instead of the weekly one, so the shared actions and presets reach every repository once a day as one pull request",
+            "description": "Own packages: no waiting period, a daily window instead of the weekly one, and the range bumped (^3.11.0 to ^3.23.0) because Renovate does not move an in-range version in bun.lock, so the shared actions and presets reach every repository once a day as one pull request",
             "matchPackageNames": ["Jubstaaa/**", "@jubstaa/**"],
             "groupName": "jubstaa",
+            "rangeStrategy": "bump",
             "minimumReleaseAge": null,
             "schedule": ["* 5-8 * * *"]
         },
