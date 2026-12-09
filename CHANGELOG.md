@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.23.0](https://github.com/Jubstaaa/configs/compare/v3.22.1...v3.23.0) (2026-12-09)
+
+
+### Features
+
+* **eslint:** fail on skipped and focused vitest tests ([#152](https://github.com/Jubstaaa/configs/issues/152)) ([9c4c332](https://github.com/Jubstaaa/configs/commit/9c4c3322d582cda439e6872f5d4ce699fc4f0c8b))
+
 ## [3.22.1](https://github.com/Jubstaaa/configs/compare/v3.22.0...v3.22.1) (2026-12-08)
 
 
