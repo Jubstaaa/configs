@@ -163,7 +163,7 @@ override:
 
 ### Repository checks
 
-`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md`, `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, and no `CLAUDE.md`, `AGENTS.md` or `docs/`. It warns on a workflow job that runs steps without `timeout-minutes` and on a `pull_request` workflow without a `concurrency` group. The `doctor` workflow runs it on every pull request:
+`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md`, `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, and no `CLAUDE.md`, `AGENTS.md` or `docs/`. It fails on a workflow job that runs steps without `timeout-minutes` and on a `pull_request` workflow without a `concurrency` group. The `doctor` workflow runs it on every pull request:
 
 ```sh
 uvx alint check -c node_modules/@jubstaa/config/alint.yml
