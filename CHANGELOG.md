@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.25.0](https://github.com/Jubstaaa/configs/compare/v3.24.0...v3.25.0) (2026-12-09)
+
+
+### Features
+
+* **eslint:** fail on skipped and focused bun:test tests ([#158](https://github.com/Jubstaaa/configs/issues/158)) ([33182f4](https://github.com/Jubstaaa/configs/commit/33182f4c46a0f0bb8c544d20a520c1568dceebba))
+
 ## [3.24.0](https://github.com/Jubstaaa/configs/compare/v3.23.0...v3.24.0) (2026-12-09)
 
 
