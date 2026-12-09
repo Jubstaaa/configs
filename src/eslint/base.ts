@@ -1,6 +1,7 @@
 import type { Linter } from 'eslint'
 
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
+import vitest from '@vitest/eslint-plugin'
 import prettier from 'eslint-config-prettier/flat'
 import betterTailwind from 'eslint-plugin-better-tailwindcss'
 import checkFile from 'eslint-plugin-check-file'
@@ -239,6 +240,16 @@ const TEST_FILES_CONFIG: Linter.Config = {
     },
 }
 
+// A skipped or focused test turns CI green without the code passing it.
+const TEST_INTEGRITY_CONFIG: ConfigInput = {
+    files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
+    plugins: { vitest },
+    rules: {
+        'vitest/no-disabled-tests': 'error',
+        'vitest/no-focused-tests': ['error', { fixable: false }],
+    },
+}
+
 const SCRIPT_FILES_CONFIG: Linter.Config = {
     files: [
         'scripts/**',
@@ -271,6 +282,7 @@ export function base({
         importOrderConfig(internalPattern),
         CONSOLE_CONFIG,
         TEST_FILES_CONFIG,
+        TEST_INTEGRITY_CONFIG,
         SCRIPT_FILES_CONFIG,
         prettier,
     ])
