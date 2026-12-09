@@ -53,7 +53,7 @@ On top of `strictTypeChecked` and `stylisticTypeChecked`, every preset:
 - requires kebab-case file and folder names (Next.js conventions such as `[slug]`, `(group)` and `_private` stay valid);
 - warns above `complexity` 15, `max-depth` 4, `max-params` 5, `max-lines-per-function` 100 and `max-lines` 400 (tests skip the line limits);
 - requires a description on every `eslint-disable` directive and `@ts-expect-error`, and bans `@ts-ignore`, `@ts-nocheck` and an `eslint-disable` that names no rule;
-- fails on skipped and focused vitest tests (`it.skip`, `describe.only`, `xit`); `skipIf`, `runIf` and Playwright's conditional `test.skip(condition)` stay allowed;
+- fails on skipped and focused tests from vitest and `bun:test` (`it.skip`, `describe.only`, `xit`), also inside an `if`; `skipIf`, `runIf`, bun's `test.if`, `todo` and Playwright's conditional `test.skip(condition)` stay allowed;
 - warns on `framer-motion`, `react-icons`, FontAwesome solid and regular, `@heroui` and `@nextui-org`, naming the replacement;
 - runs `eslint-plugin-depend` and the unicorn rules that prefer platform methods.
 
