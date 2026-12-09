@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.24.0](https://github.com/Jubstaaa/configs/compare/v3.23.0...v3.24.0) (2026-12-09)
+
+
+### Features
+
+* **alint:** fail on workflow jobs without a timeout and pull request workflows without concurrency ([#157](https://github.com/Jubstaaa/configs/issues/157)) ([5fb51b8](https://github.com/Jubstaaa/configs/commit/5fb51b867e9698ec8d7130b44d0c33048b642851))
+
+
+### Bug Fixes
+
+* **renovate:** bump the range of own packages so new presets reach every repository ([#155](https://github.com/Jubstaaa/configs/issues/155)) ([03471b9](https://github.com/Jubstaaa/configs/commit/03471b9b75c491f66f34ed64015d865ccad0d5f6))
+
 ## [3.23.0](https://github.com/Jubstaaa/configs/compare/v3.22.1...v3.23.0) (2026-12-09)
 
 
