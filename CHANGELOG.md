@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.25.1](https://github.com/Jubstaaa/configs/compare/v3.25.0...v3.25.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* enforce the README and agent-file rules and close the lockfile cooldown gap ([#163](https://github.com/Jubstaaa/configs/issues/163)) ([c4778bd](https://github.com/Jubstaaa/configs/commit/c4778bd7f7e9a4a6d308951287ae8f1a6ab4a2a4))
+
 ## [3.25.0](https://github.com/Jubstaaa/configs/compare/v3.24.0...v3.25.0) (2026-12-09)
 
 
