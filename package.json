@@ -80,7 +80,7 @@
         "pack:check": "publint --strict && attw --pack . --profile esm-only",
         "prepare": "tsc -p tsconfig.build.json",
         "presets:check": "bun scripts/presets-check.ts",
-        "test": "bun test --timeout 60000",
+        "test": "vitest run",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
@@ -113,7 +113,8 @@
         "prettier": "^3.10.1",
         "publint": "^0.3.25",
         "size-limit": "^14.3.0",
-        "typescript": "npm:@typescript/typescript6@^6.0.2"
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "vitest": "^5.1.2"
     },
     "peerDependencies": {
         "eslint": "^10.0.0",

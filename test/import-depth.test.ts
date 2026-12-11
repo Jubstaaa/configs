@@ -1,6 +1,6 @@
 import { ESLint } from 'eslint'
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vitest'
 
 import { base } from '../src/eslint/base.js'
 
@@ -16,7 +16,7 @@ async function messages(code: string, filePath: string): Promise<string[]> {
         .map(message => message.message)
 }
 
-void test('imports two or more levels up are rejected', async () => {
+test('imports two or more levels up are rejected', async () => {
     for (const specifier of ['../../a', '../../../a', '../../a/b', '../..']) {
         const found = await messages(
             `import x from '${specifier}'\nexport { x }\n`,
@@ -26,7 +26,7 @@ void test('imports two or more levels up are rejected', async () => {
     }
 })
 
-void test('sibling and single parent imports are allowed', async () => {
+test('sibling and single parent imports are allowed', async () => {
     for (const specifier of ['./a', '../a', '../a/b', '@/a', '#a/b']) {
         const found = await messages(
             `import x from '${specifier}'\nexport { x }\n`,
@@ -36,7 +36,7 @@ void test('sibling and single parent imports are allowed', async () => {
     }
 })
 
-void test('the rule covers mjs files and dynamic export-from', async () => {
+test('the rule covers mjs files and dynamic export-from', async () => {
     const found = await messages(
         `export { x } from '../../a'\n`,
         'src/a/b/file.mjs'

@@ -1,6 +1,6 @@
 import { ESLint } from 'eslint'
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vitest'
 
 import { base } from '../src/eslint/base.js'
 
@@ -21,7 +21,7 @@ async function severities(specifier: string): Promise<number[]> {
         .map(message => message.severity)
 }
 
-void test('replaced UI libraries warn', async () => {
+test('replaced UI libraries warn', async () => {
     for (const specifier of [
         'framer-motion',
         'react-icons',
@@ -35,7 +35,7 @@ void test('replaced UI libraries warn', async () => {
     }
 })
 
-void test('their replacements and brand icons are allowed', async () => {
+test('their replacements and brand icons are allowed', async () => {
     for (const specifier of [
         'motion/react',
         'lucide-react',
@@ -47,7 +47,7 @@ void test('their replacements and brand icons are allowed', async () => {
     }
 })
 
-void test('the import depth rule still errors next to it', async () => {
+test('the import depth rule still errors next to it', async () => {
     const [result] = await eslint.lintText(
         `import x from '../../a'\nexport { x }\n`,
         {

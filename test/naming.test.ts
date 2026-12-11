@@ -1,6 +1,6 @@
 import { ESLint } from 'eslint'
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vitest'
 
 import { base } from '../src/eslint/base.js'
 
@@ -57,13 +57,13 @@ const rejected = [
     'someScripts/a.ts',
 ]
 
-void test('conforming file and folder names are accepted', async () => {
+test('conforming file and folder names are accepted', async () => {
     for (const filePath of accepted) {
         assert.deepEqual(await problems(filePath), [], filePath)
     }
 })
 
-void test('non conforming file and folder names are reported', async () => {
+test('non conforming file and folder names are reported', async () => {
     for (const filePath of rejected) {
         assert.equal((await problems(filePath)).length, 1, filePath)
     }

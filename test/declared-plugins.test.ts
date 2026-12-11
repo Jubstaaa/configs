@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { test } from 'node:test'
+import { test } from 'vitest'
 
 const sources = new URL('../src/eslint/', import.meta.url)
 
@@ -32,7 +32,7 @@ function packageName(specifier: string): string {
     return specifier.split('/').slice(0, depth).join('/')
 }
 
-void test('every package a preset imports is declared for consumers', () => {
+test('every package a preset imports is declared for consumers', () => {
     const declared = new Set([
         ...Object.keys(manifest.dependencies ?? {}),
         ...Object.keys(manifest.peerDependencies ?? {}),

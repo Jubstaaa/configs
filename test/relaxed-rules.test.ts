@@ -1,6 +1,6 @@
 import { ESLint } from 'eslint'
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vitest'
 
 import { base } from '../src/eslint/base.js'
 
@@ -19,7 +19,7 @@ async function messages(
     }))
 }
 
-void test('comments are allowed', async () => {
+test('comments are allowed', async () => {
     assert.deepEqual(
         await messages(
             '// Retries once because the upstream API drops the first request.\n/** Doc comment. */\nexport const a = 1\n'
@@ -28,7 +28,7 @@ void test('comments are allowed', async () => {
     )
 })
 
-void test('object keys keep their written order', async () => {
+test('object keys keep their written order', async () => {
     assert.deepEqual(
         await messages(
             'const c = { d: 1 }\nexport const a = { b: 1, a: 2, ...c }\n'
@@ -37,7 +37,7 @@ void test('object keys keep their written order', async () => {
     )
 })
 
-void test('imports are still sorted', async () => {
+test('imports are still sorted', async () => {
     const found = await messages(
         "import { b, a } from 'z'\nimport c from 'a'\nexport { a, b, c }\n"
     )
@@ -47,7 +47,7 @@ void test('imports are still sorted', async () => {
     ])
 })
 
-void test('size limits warn instead of failing', async () => {
+test('size limits warn instead of failing', async () => {
     const params = 'a, b, c, d, e, f'
     const found = await messages(
         `export function many(${params}) { return [${params}] }\n`

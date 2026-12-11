@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vitest'
 
 import { sizeLimit } from '../src/size-limit.js'
 
-void test('every budget becomes a named gzip check', () => {
+test('every budget becomes a named gzip check', () => {
     assert.deepEqual(
         sizeLimit({
             admin: { limit: '120 kB', path: 'apps/admin/out/**/*.js' },

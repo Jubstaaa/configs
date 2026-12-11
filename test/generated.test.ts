@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { test } from 'node:test'
+import { test } from 'vitest'
 
 import { generated, GENERATED_JSX_RULES } from '../src/eslint/base.js'
 import { cases } from './presets.cases.js'
 
 const FILES = ['src/components/ui/**']
 
-void test('no generated block without globs', () => {
+test('no generated block without globs', () => {
     assert.deepEqual(generated(undefined), [])
     assert.deepEqual(generated([]), [])
 })
 
-void test('generated globs relax the rules generated code breaks', () => {
+test('generated globs relax the rules generated code breaks', () => {
     const [block] = generated(FILES, GENERATED_JSX_RULES)
     const rules = block?.rules ?? {}
     assert.deepEqual(block?.files, FILES)
@@ -25,14 +25,14 @@ void test('generated globs relax the rules generated code breaks', () => {
     assert.equal(rules['jsx-a11y/click-events-have-key-events'], 'off')
 })
 
-void test('the react preset lets generated files export variants beside components', () => {
+test('the react preset lets generated files export variants beside components', () => {
     const block = cases['react-generated']?.at(-1)
     const rules = block?.rules ?? {}
     assert.deepEqual(block?.files, FILES)
     assert.equal(rules['react-refresh/only-export-components'], 'off')
 })
 
-void test('every preset puts the generated block last, after its own rules', () => {
+test('every preset puts the generated block last, after its own rules', () => {
     for (const name of [
         'base-generated',
         'library-generated',
@@ -43,7 +43,7 @@ void test('every preset puts the generated block last, after its own rules', () 
     }
 })
 
-void test('the next preset does not load the react preset and its plugins', () => {
+test('the next preset does not load the react preset and its plugins', () => {
     const source = readFileSync(
         new URL('../src/eslint/next.ts', import.meta.url),
         'utf8'

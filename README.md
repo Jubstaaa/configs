@@ -185,7 +185,7 @@ The presets are TypeScript compiled by `tsc` into `dist/`, so the type-aware rul
 
 ```bash
 bun install
-bun run lint && bun run typecheck && bun test
+bun run lint && bun run typecheck && bun run test
 bun run presets:check
 bun run pack:check
 ```
