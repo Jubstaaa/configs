@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 import type { PresetOptions } from './base.js'
 
-import { base, generated, GENERATED_JSX_RULES } from './base.js'
+import { core, generated, GENERATED_JSX_RULES } from './base.js'
 
 export interface ReactPresetOptions extends PresetOptions {
     refresh?: RefreshTarget | undefined
@@ -26,7 +26,7 @@ export function react({
             reactRefresh.configs[refresh]
         ),
         jsxA11y.flatConfigs.recommended,
-        ...base(options),
+        ...core(options),
         ...generated(options.generated, {
             ...GENERATED_JSX_RULES,
             'react-refresh/only-export-components': 'off',

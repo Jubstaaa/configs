@@ -90,7 +90,15 @@ The policy lives in `default.json`:
 - Patch and minor updates merge through platform automerge, which waits for the required checks, so no repository holds a token to merge its own pull requests.
 - Majors wait for a human, and so do Payload (a bump can need a migration), Next and React (prerendering and the RSC runtime), Tailwind (the generated CSS), GitHub Actions and container majors (they run next to deploy secrets). A rule only matches packages the project has.
 - ESLint and Vite each move as one group. TypeScript majors are held until typescript-eslint supports TypeScript 7.
-- New npm, Cargo and Actions releases wait a week, since compromised versions are usually pulled within days; security updates do not wait.
+- New npm, Cargo, Actions and container releases wait a week, since compromised versions are usually pulled within days; security updates do not wait.
+- Renovate cannot age lock file maintenance or transitive lockfile updates: the package manager picks those versions. Bun repositories therefore set the same week in `bunfig.toml`, which `alint.yml` checks (`bun-minimum-release-age`, a warning while repositories adopt it):
+
+```toml
+[install]
+minimumReleaseAge = 604800
+minimumReleaseAgeExcludes = ["@jubstaa/config", "@jubstaa/glitchtip"]
+```
+
 - Expo packages move as one group; the versions an Expo SDK pins are held only in `apps/mobile`, so web projects keep moving.
 - Own packages (`Jubstaaa/**` and `@jubstaa/**`, including the lefthook remote `ref`) arrive as one `jubstaa` pull request a day, between 05:00 and 09:00 Istanbul time, with no waiting period, and merge once CI is green. Security updates ignore every schedule.
 - Runtime dependencies (`dependencies`) are committed as `fix(deps)` on their own branch, also when only the lockfile moves, so release-please ships them in apps and bundled artifacts; development dependencies, Actions and container images stay `chore(deps)`. A published library whose users resolve its `^` ranges themselves can type lockfile-only runtime updates as `chore` in its own `renovate.json`.
@@ -163,7 +171,7 @@ override:
 
 ### Repository checks
 
-`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md`, `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, and no `CLAUDE.md`, `AGENTS.md` or `docs/`. It fails on a workflow job that runs steps without `timeout-minutes` and on a `pull_request` workflow without a `concurrency` group. The `doctor` workflow runs it on every pull request:
+`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md` (a `# name` title on the first line and `## License` as the last section), `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, no `CLAUDE.md` or `AGENTS.md` at any depth and no `docs/` folder. It warns when a Bun repository has no `bunfig.toml` minimum release age. It fails on a workflow job that runs steps without `timeout-minutes` and on a `pull_request` workflow without a `concurrency` group. The `doctor` workflow runs it on every pull request:
 
 ```sh
 uvx alint check -c node_modules/@jubstaa/config/alint.yml

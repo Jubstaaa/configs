@@ -2,6 +2,7 @@ import type { Linter } from 'eslint'
 
 import { createHash } from 'node:crypto'
 
+import { base } from '../src/eslint/base.js'
 import { library } from '../src/eslint/library.js'
 import { next } from '../src/eslint/next.js'
 import { node } from '../src/eslint/node.js'
@@ -10,6 +11,11 @@ import { react } from '../src/eslint/react.js'
 const root = '/nonexistent-preset-root'
 
 export const cases: Record<string, Linter.Config[]> = {
+    'base': base({ tsconfigRootDir: root }),
+    'base-generated': base({
+        generated: ['src/components/ui/**'],
+        tsconfigRootDir: root,
+    }),
     'library': library({ tsconfigRootDir: root }),
     'library-custom-pattern': library({
         internalPattern: ['^~/'],
