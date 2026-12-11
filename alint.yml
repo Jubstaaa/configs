@@ -2,6 +2,8 @@ version: 1
 facts:
     - id: has_package
       any_file_exists: [package.json]
+    - id: has_bun_lock
+      any_file_exists: [bun.lock, bun.lockb]
     - id: has_env_example
       any_file_exists: ['**/.env.example']
     - id: is_github_action
@@ -61,6 +63,18 @@ rules:
       root_only: true
       level: error
       message: The repository needs a README.md at the root.
+    - id: readme-title
+      kind: file_content_matches
+      paths: README.md
+      pattern: '\A# \S'
+      level: error
+      message: The README starts with a "# name" title on its first line.
+    - id: readme-license-last
+      kind: file_content_matches
+      paths: README.md
+      pattern: '(?m)^## License[ \t]*\r?\n(?:[^#\r\n][^\r\n]*)?(?:\r?\n(?:[^#\r\n][^\r\n]*)?)*\z'
+      level: error
+      message: The README ends with a "## License" section; no heading follows it.
     - id: package-license
       kind: json_path_matches
       paths: package.json
@@ -89,6 +103,20 @@ rules:
       matches: '^\w+@\d'
       level: error
       message: Pin "packageManager" in package.json to the version CI installs.
+    - id: bunfig-exists
+      kind: file_exists
+      paths: bunfig.toml
+      root_only: true
+      when: facts.has_bun_lock
+      level: warning
+      message: 'Add a bunfig.toml with [install] minimumReleaseAge = 604800 (7 days); see bun-minimum-release-age.'
+    - id: bun-minimum-release-age
+      kind: file_content_matches
+      paths: bunfig.toml
+      pattern: '(?m)^\s*minimumReleaseAge\s*=\s*(?:60[4-9]\d{3}|6[1-9]\d{4}|[7-9]\d{5}|\d{7,})\b'
+      when: facts.has_bun_lock
+      level: warning
+      message: 'Set [install] minimumReleaseAge = 604800 (7 days) in bunfig.toml. Renovate cannot age lock file maintenance, so Bun has to hold back versions published in the last week; exclude own packages with minimumReleaseAgeExcludes.'
     - id: lockfile-exists
       kind: file_exists
       paths: [bun.lock, bun.lockb, package-lock.json, pnpm-lock.yaml, yarn.lock]
@@ -99,11 +127,11 @@ rules:
     - id: no-agent-files
       kind: file_absent
       paths:
-          - CLAUDE.md
-          - AGENTS.md
-          - docs/**/*.md
+          - '**/CLAUDE.md'
+          - '**/AGENTS.md'
+          - 'docs/**'
       level: error
-      message: The README is the project documentation; no CLAUDE.md, AGENTS.md or markdown under docs/.
+      message: The README is the project documentation; no CLAUDE.md or AGENTS.md anywhere and no docs/ folder.
     - id: typescript-alias
       kind: file_content_forbidden
       paths: package.json

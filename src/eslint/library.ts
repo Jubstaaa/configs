@@ -4,12 +4,12 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 import type { PresetOptions } from './base.js'
 
-import { base, generated } from './base.js'
+import { core, generated } from './base.js'
 
 export function library(options: PresetOptions = {}): Linter.Config[] {
     return defineConfig([
         globalIgnores(['dist/**', 'lib/**', 'coverage/**', '*.d.ts']),
-        ...base(options),
+        ...core(options),
         {
             files: ['src/**/*.{ts,tsx}'],
             rules: {

@@ -34,6 +34,7 @@ void test('the react preset lets generated files export variants beside componen
 
 void test('every preset puts the generated block last, after its own rules', () => {
     for (const name of [
+        'base-generated',
         'library-generated',
         'next-generated',
         'react-generated',

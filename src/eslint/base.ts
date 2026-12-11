@@ -267,7 +267,16 @@ const SCRIPT_FILES_CONFIG: Linter.Config = {
     rules: { 'no-console': 'off' },
 }
 
-export function base({
+/** The preset for code that fits none of the others. */
+export function base(options: PresetOptions = {}): Linter.Config[] {
+    return defineConfig([...core(options), ...generated(options.generated)])
+}
+
+/**
+ * The rules every preset shares, without the `generated` overrides: the other
+ * presets add those last, after their own rules, so they win.
+ */
+export function core({
     internalPattern = DEFAULT_INTERNAL_PATTERN,
     tailwindEntry,
     tsconfigRootDir,
