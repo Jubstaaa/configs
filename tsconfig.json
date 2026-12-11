@@ -11,7 +11,8 @@
         "eslint.config.ts",
         "prettier.config.ts",
         "scripts",
-        "test"
+        "test",
+        "vitest.config.ts"
     ],
     "exclude": ["test/fixtures"]
 }

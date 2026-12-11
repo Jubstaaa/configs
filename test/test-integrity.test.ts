@@ -1,6 +1,6 @@
 import { ESLint } from 'eslint'
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vitest'
 
 import { base } from '../src/eslint/base.js'
 
@@ -27,7 +27,7 @@ async function findings(code: string): Promise<string[]> {
         .filter(ruleId => GUARDED.some(rule => ruleId.endsWith(rule)))
 }
 
-void test('skipped and focused vitest tests fail', async () => {
+test('skipped and focused vitest tests fail', async () => {
     assert.deepEqual(
         await findings("import { it } from 'vitest'\nit.skip('a', () => {})\n"),
         ['vitest/no-disabled-tests']
@@ -41,7 +41,7 @@ void test('skipped and focused vitest tests fail', async () => {
 })
 
 // Unimported globals are both Vitest's and Jest's, so both plugins report them.
-void test('skipped and focused global tests fail', async () => {
+test('skipped and focused global tests fail', async () => {
     for (const code of [
         "test.skip('a', () => {})\n",
         "describe.skip('a', () => {})\n",
@@ -58,7 +58,7 @@ void test('skipped and focused global tests fail', async () => {
     ])
 })
 
-void test('skipped and focused bun:test tests fail', async () => {
+test('skipped and focused bun:test tests fail', async () => {
     for (const code of [
         "import { test } from 'bun:test'\ntest.skip('a', () => {})\n",
         "import { it as check } from 'bun:test'\ncheck.skip('a', () => {})\n",
@@ -74,7 +74,7 @@ void test('skipped and focused bun:test tests fail', async () => {
     }
 })
 
-void test('conditional and todo bun:test tests stay allowed', async () => {
+test('conditional and todo bun:test tests stay allowed', async () => {
     for (const code of [
         "import { test } from 'bun:test'\ntest.skipIf(process.env.CI)('a', () => {})\n",
         "import { test } from 'bun:test'\ntest.if(process.env.CI)('a', () => {})\n",
@@ -84,7 +84,7 @@ void test('conditional and todo bun:test tests stay allowed', async () => {
     }
 })
 
-void test('a focused test is reported, not removed by --fix', async () => {
+test('a focused test is reported, not removed by --fix', async () => {
     const fixer = new ESLint({
         fix: true,
         overrideConfig: base(),
@@ -96,7 +96,7 @@ void test('a focused test is reported, not removed by --fix', async () => {
     assert.equal(result?.output, undefined)
 })
 
-void test('conditional and Playwright skips stay allowed', async () => {
+test('conditional and Playwright skips stay allowed', async () => {
     for (const code of [
         "import { it } from 'vitest'\nit.skipIf(process.env.CI)('a', () => {})\n",
         "import { test } from '@playwright/test'\ntest('a', ({ browserName }) => { test.skip(browserName === 'webkit', 'no WebGL') })\n",
@@ -105,7 +105,7 @@ void test('conditional and Playwright skips stay allowed', async () => {
     }
 })
 
-void test('eslint-disable needs a description and a rule', async () => {
+test('eslint-disable needs a description and a rule', async () => {
     assert.deepEqual(
         await findings('/* eslint-disable */\nexport const a = 1\n'),
         [
@@ -115,7 +115,7 @@ void test('eslint-disable needs a description and a rule', async () => {
     )
 })
 
-void test('ts-comment directives need a description', async () => {
+test('ts-comment directives need a description', async () => {
     const config = (await eslint.calculateConfigForFile('src/file.ts')) as {
         rules: Record<string, unknown>
     }
