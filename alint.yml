@@ -231,3 +231,55 @@ rules:
       pattern: '(?m)(?:^|\s)#'
       level: error
       message: No comments in Caddyfiles.
+    - id: rust-comments
+      kind: for_each_match
+      paths: '**/*.rs'
+      select: '(?:^|\s)//'
+      require:
+          matches: ['(?:^|\s)//\s*SAFETY:']
+      level: warning
+      message: No comments in Rust code; keep the SAFETY notes clippy::undocumented_unsafe_blocks asks for. Explain the why in the pull request.
+    - id: sql-comments
+      kind: for_each_match
+      paths: '**/*.sql'
+      select: '(?:^|\s)--'
+      require:
+          matches: ['-->\s*statement-breakpoint']
+      level: warning
+      message: No comments in SQL files; keep generated migration markers only. Explain the why in the pull request.
+    - id: css-comments
+      kind: for_each_match
+      paths: '**/*.css'
+      select: '/\*'
+      require:
+          matches:
+              ['/\*!', '/\*\s*(?:stylelint-(?:disable|enable)|prettier-ignore)']
+      level: warning
+      message: No comments in CSS; keep license headers and tool directives only. Explain the why in the pull request.
+    - id: readme-getting-started
+      kind: file_content_matches
+      paths: README.md
+      pattern: '(?m)^## Getting started[ \t]*\r?$'
+      level: warning
+      message: The README has a "## Getting started" section with the single command that runs the repository locally.
+    - id: package-verify-script
+      kind: json_path_matches
+      paths: package.json
+      path: '$.scripts.verify'
+      matches: '.+'
+      when: facts.has_package
+      level: warning
+      message: package.json needs a "verify" script that runs the gate's scripts in order; the lefthook pre-push hook runs it.
+    - id: lefthook-exists
+      kind: file_exists
+      paths: lefthook.yml
+      root_only: true
+      when: facts.has_package
+      level: warning
+      message: Add a lefthook.yml that pulls in the shared hooks; see lefthook-shared-remote.
+    - id: lefthook-shared-remote
+      kind: file_content_matches
+      paths: lefthook.yml
+      pattern: 'git_url:\s*https://github\.com/Jubstaaa/configs(?:\.git)?\s+ref:\s*v\d[^\n]*\n[\s\S]*lefthook/default\.yml'
+      level: warning
+      message: lefthook.yml pulls in lefthook/default.yml from a remotes entry for https://github.com/Jubstaaa/configs pinned by a tag ref, which Renovate bumps.
