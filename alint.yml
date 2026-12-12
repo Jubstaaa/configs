@@ -3,7 +3,7 @@ facts:
     - id: has_package
       any_file_exists: [package.json]
     - id: has_bun_lock
-      any_file_exists: [bun.lock, bun.lockb]
+      any_file_exists: ['**/bun.lock', '**/bun.lockb']
     - id: has_env_example
       any_file_exists: ['**/.env.example']
     - id: is_github_action
@@ -104,15 +104,14 @@ rules:
       level: error
       message: Pin "packageManager" in package.json to the version CI installs.
     - id: bunfig-exists
-      kind: file_exists
-      paths: bunfig.toml
-      root_only: true
-      when: facts.has_bun_lock
+      kind: pair
+      primary: '**/bun.{lock,lockb}'
+      partner: '{dir}/bunfig.toml'
       level: warning
-      message: 'Add a bunfig.toml with [install] minimumReleaseAge = 604800 (7 days); see bun-minimum-release-age.'
+      message: 'Add a bunfig.toml next to every bun.lock with [install] minimumReleaseAge = 604800 (7 days); see bun-minimum-release-age.'
     - id: bun-minimum-release-age
       kind: file_content_matches
-      paths: bunfig.toml
+      paths: '**/bunfig.toml'
       pattern: '(?m)^\s*minimumReleaseAge\s*=\s*(?:60[4-9]\d{3}|6[1-9]\d{4}|[7-9]\d{5}|\d{7,})\b'
       when: facts.has_bun_lock
       level: warning
@@ -260,6 +259,7 @@ rules:
       kind: file_content_matches
       paths: README.md
       pattern: '(?m)^## Getting started[ \t]*\r?$'
+      when: facts.has_package
       level: warning
       message: The README has a "## Getting started" section with the single command that runs the repository locally.
     - id: package-verify-script
