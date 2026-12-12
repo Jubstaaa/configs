@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.2.0](https://github.com/Jubstaaa/configs/compare/v4.1.1...v4.2.0) (2026-12-12)
+
+
+### Features
+
+* add an HTTP hadolint preset and a security headers baseline ([#176](https://github.com/Jubstaaa/configs/issues/176)) ([82f6d26](https://github.com/Jubstaaa/configs/commit/82f6d261e24419ae839764b94af2b4a78b31cd01))
+* **alint:** warn on Rust, SQL and CSS comments, a missing start section, verify script or shared hooks ([#177](https://github.com/Jubstaaa/configs/issues/177)) ([85c2137](https://github.com/Jubstaaa/configs/commit/85c2137be869dc38f42d47ebda489439fd3e61aa))
+
+
+### Bug Fixes
+
+* **renovate:** ship own packages at any time and move the config and its hooks together ([#174](https://github.com/Jubstaaa/configs/issues/174)) ([c454245](https://github.com/Jubstaaa/configs/commit/c4542453ba3a98d791f669da45d0e75ca48ec104))
+
 ## [4.1.1](https://github.com/Jubstaaa/configs/compare/v4.1.0...v4.1.1) (2026-12-12)
 
 
