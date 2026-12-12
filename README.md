@@ -52,7 +52,7 @@ On top of `strictTypeChecked` and `stylisticTypeChecked`, every preset:
 - limits `console` to `error` and `warn`, except in scripts, config files and tests;
 - requires kebab-case file and folder names (Next.js conventions such as `[slug]`, `(group)` and `_private` stay valid);
 - warns above `complexity` 15, `max-depth` 4, `max-params` 5, `max-lines-per-function` 100 and `max-lines` 400 (tests skip the line limits);
-- forbids comments except tool directives (`eslint-disable`, `@ts-expect-error`, `@vitest-environment`, `/// <reference`, `#__PURE__`, coverage and Prettier ignores); the reason for a change goes in its pull request;
+- forbids comments except tool directives (`eslint-disable`, `@ts-expect-error`, `@vitest-environment`, `/// <reference`, `#__PURE__`, bundler hints such as `webpackIgnore`, `turbopackIgnore` and `@vite-ignore`, coverage and Prettier ignores); the reason for a change goes in its pull request;
 - requires a description on every `eslint-disable` directive and `@ts-expect-error`, and bans `@ts-ignore`, `@ts-nocheck` and an `eslint-disable` that names no rule;
 - fails on skipped and focused tests from vitest and `bun:test` (`it.skip`, `describe.only`, `xit`), also inside an `if`; `skipIf`, `runIf`, bun's `test.if`, `todo` and Playwright's conditional `test.skip(condition)` stay allowed;
 - warns on `framer-motion`, `react-icons`, FontAwesome solid and regular, `@heroui` and `@nextui-org`, naming the replacement;
