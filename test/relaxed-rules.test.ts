@@ -35,6 +35,12 @@ test('comments are forbidden, tool directives are not', async () => {
         ),
         []
     )
+    assert.deepEqual(
+        await messages(
+            "export const a = () => import(/* turbopackIgnore: true */ './a.js')\nexport const b = () => import(/* webpackIgnore: true */ './b.js')\nexport const c = () => import(/* @vite-ignore */ './c.js')\n"
+        ),
+        []
+    )
 })
 
 test('object keys keep their written order', async () => {
