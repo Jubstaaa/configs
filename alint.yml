@@ -192,3 +192,42 @@ rules:
       path: "$[?(!$.concurrency && ($.on == 'pull_request' || $.on.pull_request || $.on[?@ == 'pull_request']))]"
       level: error
       message: "A workflow triggered by pull_request needs a workflow-level concurrency group that cancels superseded runs, for example group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }} with cancel-in-progress: ${{ github.event_name == 'pull_request' }}."
+    - id: yaml-prose-comments
+      kind: for_each_match
+      paths: '**/*.{yml,yaml}'
+      select: '(?:^|\s)#'
+      require:
+          matches:
+              [
+                  '(?:^|\s)#\s*(?:v?\d[\w.+-]*\s*$|yaml-language-server: |shellcheck |renovate: |zizmor: )',
+              ]
+      level: error
+      message: No prose comments in YAML; keep version pins and tool directives only. Explain the why in the pull request.
+    - id: shell-prose-comments
+      kind: for_each_match
+      paths: '**/*.{sh,bash,bats}'
+      select: '^\s*#'
+      require:
+          matches: ['^#!|^\s*#\s*shellcheck ']
+      level: error
+      message: No prose comments in shell scripts; keep the shebang and shellcheck directives only.
+    - id: dockerfile-prose-comments
+      kind: for_each_match
+      paths: '**/Dockerfile'
+      select: '^\s*#'
+      require:
+          matches: ['^#\s*(?:syntax|escape|check)=|^\s*#\s*hadolint ']
+      level: error
+      message: No prose comments in Dockerfiles; keep parser and hadolint directives only.
+    - id: toml-comments
+      kind: file_content_forbidden
+      paths: '**/*.toml'
+      pattern: '(?m)^\s*#'
+      level: error
+      message: No comments in TOML files. Explain the why in the pull request.
+    - id: caddyfile-comments
+      kind: file_content_forbidden
+      paths: '**/Caddyfile'
+      pattern: '(?m)(?:^|\s)#'
+      level: error
+      message: No comments in Caddyfiles.

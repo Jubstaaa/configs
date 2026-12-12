@@ -52,6 +52,7 @@ On top of `strictTypeChecked` and `stylisticTypeChecked`, every preset:
 - limits `console` to `error` and `warn`, except in scripts, config files and tests;
 - requires kebab-case file and folder names (Next.js conventions such as `[slug]`, `(group)` and `_private` stay valid);
 - warns above `complexity` 15, `max-depth` 4, `max-params` 5, `max-lines-per-function` 100 and `max-lines` 400 (tests skip the line limits);
+- forbids comments except tool directives (`eslint-disable`, `@ts-expect-error`, `@vitest-environment`, `/// <reference`, `#__PURE__`, coverage and Prettier ignores); the reason for a change goes in its pull request;
 - requires a description on every `eslint-disable` directive and `@ts-expect-error`, and bans `@ts-ignore`, `@ts-nocheck` and an `eslint-disable` that names no rule;
 - fails on skipped and focused tests from vitest and `bun:test` (`it.skip`, `describe.only`, `xit`), also inside an `if`; `skipIf`, `runIf`, bun's `test.if`, `todo` and Playwright's conditional `test.skip(condition)` stay allowed;
 - warns on `framer-motion`, `react-icons`, FontAwesome solid and regular, `@heroui` and `@nextui-org`, naming the replacement;
@@ -171,7 +172,7 @@ override:
 
 ### Repository checks
 
-`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md` (a `# name` title on the first line and `## License` as the last section), `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, no `CLAUDE.md` or `AGENTS.md` at any depth and no `docs/` folder. It warns when a Bun repository has no `bunfig.toml` minimum release age. It fails on a workflow job that runs steps without `timeout-minutes` and on a `pull_request` workflow without a `concurrency` group. The `doctor` workflow runs it on every pull request:
+`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md` (a `# name` title on the first line and `## License` as the last section), `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, no `CLAUDE.md` or `AGENTS.md` at any depth and no `docs/` folder. It also fails on comments in YAML, shell scripts, Dockerfiles, TOML files and Caddyfiles, other than version pins and tool directives (`shellcheck`, `hadolint`, `renovate:`, `zizmor:`, parser directives and the shebang). It warns when a Bun repository has no `bunfig.toml` minimum release age. It fails on a workflow job that runs steps without `timeout-minutes` and on a `pull_request` workflow without a `concurrency` group. The `doctor` workflow runs it on every pull request:
 
 ```sh
 uvx alint check -c node_modules/@jubstaa/config/alint.yml

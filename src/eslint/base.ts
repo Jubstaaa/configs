@@ -7,6 +7,7 @@ import betterTailwind from 'eslint-plugin-better-tailwindcss'
 import checkFile from 'eslint-plugin-check-file'
 import depend from 'eslint-plugin-depend'
 import jest from 'eslint-plugin-jest'
+import noComments from 'eslint-plugin-no-comments'
 import perfectionist from 'eslint-plugin-perfectionist'
 import regexp from 'eslint-plugin-regexp'
 import unicorn from 'eslint-plugin-unicorn'
@@ -210,8 +211,33 @@ const COMPLEXITY_CONFIG: Linter.Config = {
     },
 }
 
-const CONSOLE_CONFIG: Linter.Config = {
-    rules: { 'no-console': ['error', { allow: ['error', 'warn'] }] },
+const NO_COMMENTS_CONFIG: Linter.Config = {
+    plugins: { 'no-comments': noComments },
+    rules: {
+        'no-comments/disallowComments': [
+            'error',
+            {
+                allow: [
+                    '/(usr|bin)/',
+                    '#__PURE__',
+                    '/ <reference',
+                    '@jsx',
+                    '@license',
+                    '@preserve',
+                    '@ts-',
+                    '@vitest-environment',
+                    'biome-ignore',
+                    'c8 ignore',
+                    'eslint',
+                    'global',
+                    'istanbul ',
+                    'prettier-ignore',
+                    'v8 ignore',
+                ],
+            },
+        ],
+        'no-console': ['error', { allow: ['error', 'warn'] }],
+    },
 }
 
 const TEST_FILES_CONFIG: Linter.Config = {
@@ -241,10 +267,6 @@ const TEST_FILES_CONFIG: Linter.Config = {
     },
 }
 
-// A skipped or focused test turns CI green without the code passing it.
-// The vitest rules see tests imported from vitest; bun:test has the Jest API,
-// so eslint-plugin-jest covers it with bun:test as the package of the globals.
-// Conditional skips (skipIf, if, Playwright's test.skip(condition)) stay allowed.
 const TEST_INTEGRITY_CONFIG: ConfigInput = {
     files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
     plugins: { jest, vitest },
@@ -267,15 +289,10 @@ const SCRIPT_FILES_CONFIG: Linter.Config = {
     rules: { 'no-console': 'off' },
 }
 
-/** The preset for code that fits none of the others. */
 export function base(options: PresetOptions = {}): Linter.Config[] {
     return defineConfig([...core(options), ...generated(options.generated)])
 }
 
-/**
- * The rules every preset shares, without the `generated` overrides: the other
- * presets add those last, after their own rules, so they win.
- */
 export function core({
     internalPattern = DEFAULT_INTERNAL_PATTERN,
     tailwindEntry,
@@ -296,7 +313,7 @@ export function core({
         LIBRARY_CHOICE_CONFIG,
         perfectionist.configs['recommended-natural'],
         importOrderConfig(internalPattern),
-        CONSOLE_CONFIG,
+        NO_COMMENTS_CONFIG,
         TEST_FILES_CONFIG,
         TEST_INTEGRITY_CONFIG,
         SCRIPT_FILES_CONFIG,

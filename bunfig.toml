@@ -1,4 +1,2 @@
 [install]
-# Hold back versions published in the last week; Renovate cannot age lock
-# file maintenance, so Bun enforces it.
 minimumReleaseAge = 604800
