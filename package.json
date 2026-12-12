@@ -52,6 +52,10 @@
             "types": "./dist/prettier/tailwind.d.ts",
             "default": "./dist/prettier/tailwind.js"
         },
+        "./security-headers": {
+            "types": "./dist/security-headers.d.ts",
+            "default": "./dist/security-headers.js"
+        },
         "./size-limit": {
             "types": "./dist/size-limit.d.ts",
             "default": "./dist/size-limit.js"
@@ -67,6 +71,7 @@
         "default.json",
         "dependency-cruiser.js",
         "dist",
+        "hadolint-http.yaml",
         "hadolint.yaml",
         "typescript"
     ],

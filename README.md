@@ -1,6 +1,6 @@
 # configs
 
-Shared ESLint, TypeScript, Prettier, Renovate, lefthook, dependency-cruiser, size-limit, hadolint and alint configuration for the repositories in this account.
+Shared ESLint, TypeScript, Prettier, Renovate, lefthook, dependency-cruiser, size-limit, hadolint, security header and alint configuration for the repositories in this account.
 
 ## Architecture
 
@@ -166,13 +166,20 @@ Run `bunx size-limit` after the build with `size-limit` and `@size-limit/file` i
 
 ### Dockerfile lint
 
-`hadolint.yaml` ignores `DL3008` and `DL3018` (pinned `apt-get install` and `apk add` versions break when the distribution drops old packages; the base image digest is the pin) and `DL3066`, and keeps every other rule. The `quality-gate` workflow uses it unless the repository has its own `.hadolint.yaml`. An image that serves HTTP opts in to the missing-`HEALTHCHECK` rule:
+`hadolint.yaml` ignores `DL3008` and `DL3018` (pinned `apt-get install` and `apk add` versions break when the distribution drops old packages; the base image digest is the pin) and `DL3066`, and keeps every other rule. `hadolint-http.yaml` adds the missing-`HEALTHCHECK` rule (`DL3057`) as an error, for a repository whose image serves HTTP. The `quality-gate` workflow uses `hadolint.yaml`, or `hadolint-http.yaml` with `hadolint-preset: http`, unless the repository has its own `.hadolint.yaml`.
 
-```yaml
-override:
-    error:
-        - DL3057
+### Security headers
+
+```ts
+import { securityHeaders } from '@jubstaa/config/security-headers'
+
+const headers = Object.entries({
+    ...securityHeaders,
+    'X-Frame-Options': 'SAMEORIGIN',
+}).map(([key, value]) => ({ key, value }))
 ```
+
+The baseline response headers every web app sends: HSTS, `nosniff`, a strict referrer policy, no camera, microphone or geolocation, `same-origin` opener policy and no framing. Spread it and override a value an app needs differently; the Content-Security-Policy stays in each app, since its sources differ.
 
 ### Repository checks
 
