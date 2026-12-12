@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.1](https://github.com/Jubstaaa/configs/compare/v4.1.0...v4.1.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* allow bundler hints in the no-comments rule ([#172](https://github.com/Jubstaaa/configs/issues/172)) ([ebf95f6](https://github.com/Jubstaaa/configs/commit/ebf95f6dc491c285ca9c27a4ca1ee902d7468c06))
+
 ## [4.1.0](https://github.com/Jubstaaa/configs/compare/v4.0.0...v4.1.0) (2026-12-12)
 
 
