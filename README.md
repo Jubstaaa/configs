@@ -193,14 +193,19 @@ Branch protection lives in [protect-main](https://github.com/Jubstaaa/protect-ma
 
 ## Development
 
-The presets are TypeScript compiled by `tsc` into `dist/`, so the type-aware rules check the presets themselves.
+Requires Docker only.
 
-```bash
-bun install
-bun run lint && bun run typecheck && bun run test
-bun run presets:check
-bun run pack:check
+```sh
+docker compose up --watch
 ```
+
+This installs the dependencies inside the container and runs the tests in watch mode. The lefthook hooks of this repository's own `lefthook/default.yml`, pinned by tag like everywhere else, run in the container; pre-push runs alint against the `alint.yml` in the working tree instead of the published one. If the hooks are missing, write them with `docker compose run --rm dev bunx lefthook install`. Run the full checks by hand with:
+
+```sh
+docker compose run --rm dev bun run verify
+```
+
+The presets are TypeScript compiled by `tsc` into `dist/`, so the type-aware rules check the presets themselves.
 
 The package is published through npm trusted publishing without `NODE_AUTH_TOKEN`: npm falls back to token authentication when one is set, and the OIDC identity also signs provenance.
 
