@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/Jubstaaa/configs/compare/v3.25.1...v4.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* lint and alint fail on comments in repositories that update to this version; they are cleaned before their update merges.
+
+### Features
+
+* forbid comments in code and config files again ([#167](https://github.com/Jubstaaa/configs/issues/167)) ([3d6eef5](https://github.com/Jubstaaa/configs/commit/3d6eef5a5f289c2d84a26ae6fddad563e8b4685f))
+
 ## [3.25.1](https://github.com/Jubstaaa/configs/compare/v3.25.0...v3.25.1) (2026-12-11)
 
 
