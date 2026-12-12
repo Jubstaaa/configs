@@ -86,7 +86,8 @@
         "prepare": "tsc -p tsconfig.build.json",
         "presets:check": "bun scripts/presets-check.ts",
         "test": "vitest run",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit",
+        "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run build && bun run presets:check && bun run pack:check"
     },
     "dependencies": {
         "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
