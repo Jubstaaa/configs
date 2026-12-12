@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.1](https://github.com/Jubstaaa/configs/compare/v4.2.0...v4.2.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **alint:** check the bunfig next to every bun.lock and the start section only in packages ([#178](https://github.com/Jubstaaa/configs/issues/178)) ([bb9078b](https://github.com/Jubstaaa/configs/commit/bb9078bb15c29fd0a2c6961690b6f6926d715dd9))
+
 ## [4.2.0](https://github.com/Jubstaaa/configs/compare/v4.1.1...v4.2.0) (2026-12-12)
 
 
