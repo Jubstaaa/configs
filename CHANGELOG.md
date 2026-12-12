@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/Jubstaaa/configs/compare/v4.0.0...v4.1.0) (2026-12-12)
+
+
+### Features
+
+* run the local quality gate before every push ([#169](https://github.com/Jubstaaa/configs/issues/169)) ([24136cf](https://github.com/Jubstaaa/configs/commit/24136cf02541839d634e2958ebc6a580379048ce))
+
 ## [4.0.0](https://github.com/Jubstaaa/configs/compare/v3.25.1...v4.0.0) (2026-12-12)
 
 
