@@ -11,3 +11,10 @@ declare module 'prettier-plugin-tailwindcss' {
     const plugin: Plugin
     export = plugin
 }
+
+declare module 'eslint-plugin-no-comments' {
+    import type { ESLint } from 'eslint'
+
+    const plugin: ESLint.Plugin
+    export default plugin
+}

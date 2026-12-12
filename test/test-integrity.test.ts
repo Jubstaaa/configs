@@ -40,7 +40,6 @@ test('skipped and focused vitest tests fail', async () => {
     )
 })
 
-// Unimported globals are both Vitest's and Jest's, so both plugins report them.
 test('skipped and focused global tests fail', async () => {
     for (const code of [
         "test.skip('a', () => {})\n",
