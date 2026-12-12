@@ -10,6 +10,11 @@ pre-commit:
           stage_fixed: true
 
 pre-push:
+    piped: true
     jobs:
-        - name: typecheck
-          run: bun run typecheck
+        - name: verify
+          run: bun run verify
+        - name: audit
+          run: bun run --if-present audit
+        - name: alint
+          run: bunx @asamarts/alint@0.23.0 check -c node_modules/@jubstaa/config/alint.yml

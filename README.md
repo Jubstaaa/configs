@@ -130,8 +130,8 @@ remotes:
 ```
 
 - `pre-commit` runs `eslint --fix`, then `prettier --write`, on the staged files only and stages what they fixed. Before ESLint it runs the project's `generate` script when there is one, so type-aware rules see generated types (velite, `next typegen`) in a fresh clone.
-- `pre-push` runs `bun run typecheck`, which catches the cross-file breaks a staged-file lint cannot see.
-- The `quality-gate` workflow stays the full check; the hooks only save a round trip.
+- `pre-push` runs the local part of the `quality-gate`: `bun run verify`, the `audit` script when there is one, and alint with this package's `alint.yml` (`@asamarts/alint` 0.23.0, the version `setup-alint` in deploy-actions pins). A failing check stops the push. zizmor, actionlint, hadolint and Trivy stay in CI: they ship as Python, Go or Haskell binaries, not in the Bun dev image.
+- The `quality-gate` workflow stays the full check.
 
 A project whose `package.json` is not at the root sets the folder on the named jobs, which lefthook merges with the remote ones:
 
@@ -144,8 +144,12 @@ pre-commit:
           root: app/
 pre-push:
     jobs:
-        - name: typecheck
+        - name: verify
           root: app/
+        - name: audit
+          root: app/
+        - name: alint
+          run: bunx @asamarts/alint@0.23.0 check -c app/node_modules/@jubstaa/config/alint.yml
 ```
 
 ### Bundle size budgets
