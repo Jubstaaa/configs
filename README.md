@@ -1,6 +1,6 @@
 # configs
 
-Shared ESLint, TypeScript, Prettier, Renovate, lefthook, dependency-cruiser, size-limit, hadolint, security header and alint configuration for the repositories in this account.
+Shared ESLint, TypeScript, Prettier, Renovate, lefthook, dependency-cruiser, size-limit, Lighthouse CI, hadolint, security header, Sentry and alint configuration for the repositories in this account.
 
 ## Architecture
 
@@ -11,7 +11,7 @@ flowchart LR
     pkg --> eslint[ESLint presets]
     pkg --> ts[tsconfig bases]
     pkg --> prettier[Prettier]
-    pkg --> rules[dependency-cruiser, size-limit, hadolint, alint]
+    pkg --> rules[dependency-cruiser, size-limit, Lighthouse CI, hadolint, alint, Sentry]
     eslint & ts & prettier & rules --> project[Each project]
     rules --> gate[deploy-actions quality-gate and doctor]
     renovate --> project
@@ -184,6 +184,35 @@ const headers = Object.entries({
 ```
 
 The baseline response headers every web app sends: HSTS, `nosniff`, a strict referrer policy, no camera, microphone or geolocation, `same-origin` opener policy and no framing. Spread it and override a value an app needs differently; the Content-Security-Policy stays in each app, since its sources differ.
+
+### Lighthouse CI
+
+```json
+{
+    "ci": {
+        "extends": "./node_modules/@jubstaa/config/lighthouse.json",
+        "collect": { "url": ["http://localhost/"] }
+    }
+}
+```
+
+`lighthouse.json` asserts accessibility, best practices and performance scores and a full SEO score, over three runs. `extends` is a file path relative to the config, so an app inside a workspace points at the hoisted copy (`../../node_modules/@jubstaa/config/lighthouse.json`). The project keeps its pages, server and overrides; a key it sets wins. The config stays JSON, since the `lighthouse` workflow of deploy-actions reads its URLs with `jq`.
+
+### Sentry
+
+```ts
+import { sentryBrowserOptions } from '@jubstaa/config/sentry'
+
+Sentry.init({
+    ...sentryBrowserOptions,
+    dsn,
+    integrations: integrations =>
+        integrations.filter(({ name }) => name !== 'BrowserSession'),
+    release,
+})
+```
+
+`sentryOptions` turns off every `dataCollection` field, breadcrumbs and client reports, drops the host name from events and ignores aborted requests. `sentryBrowserOptions` adds the browser extension URLs and the `ResizeObserver` loop warnings. Both are plain objects for any Sentry SDK; `dsn`, `environment`, `release` and `integrations` stay in the app.
 
 ### Repository checks
 

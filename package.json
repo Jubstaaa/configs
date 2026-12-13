@@ -44,6 +44,7 @@
             "types": "./dist/eslint/react.d.ts",
             "default": "./dist/eslint/react.js"
         },
+        "./lighthouse": "./lighthouse.json",
         "./prettier": {
             "types": "./dist/prettier/index.d.ts",
             "default": "./dist/prettier/index.js"
@@ -55,6 +56,10 @@
         "./security-headers": {
             "types": "./dist/security-headers.d.ts",
             "default": "./dist/security-headers.js"
+        },
+        "./sentry": {
+            "types": "./dist/sentry.d.ts",
+            "default": "./dist/sentry.js"
         },
         "./size-limit": {
             "types": "./dist/size-limit.d.ts",
@@ -73,6 +78,7 @@
         "dist",
         "hadolint-http.yaml",
         "hadolint.yaml",
+        "lighthouse.json",
         "typescript"
     ],
     "scripts": {
@@ -110,6 +116,7 @@
     },
     "devDependencies": {
         "@arethetypeswrong/cli": "^0.18.5",
+        "@sentry/core": "^11.23.0",
         "@types/eslint-plugin-jsx-a11y": "^6.10.1",
         "@types/node": "^26.6.11",
         "dependency-cruiser": "^18.9.0",
