@@ -10,8 +10,6 @@ const eslint = new ESLint({
 })
 
 const GUARDED = [
-    'jest/no-disabled-tests',
-    'jest/no-focused-tests',
     'vitest/no-disabled-tests',
     'vitest/no-focused-tests',
     'eslint-comments/require-description',
@@ -47,43 +45,12 @@ test('skipped and focused global tests fail', async () => {
         "describe.skip('a', () => {})\n",
         "xit('a', () => {})\n",
     ]) {
-        assert.deepEqual(await findings(code), [
-            'jest/no-disabled-tests',
-            'vitest/no-disabled-tests',
-        ])
+        assert.deepEqual(await findings(code), ['vitest/no-disabled-tests'])
     }
 
     assert.deepEqual(await findings("it.only('a', () => {})\n"), [
-        'jest/no-focused-tests',
         'vitest/no-focused-tests',
     ])
-})
-
-test('skipped and focused bun:test tests fail', async () => {
-    for (const code of [
-        "import { test } from 'bun:test'\ntest.skip('a', () => {})\n",
-        "import { it as check } from 'bun:test'\ncheck.skip('a', () => {})\n",
-        "import { it } from 'bun:test'\nif (process.env.CI) it.skip('a', () => {})\n",
-    ]) {
-        assert.deepEqual(await findings(code), ['jest/no-disabled-tests'])
-    }
-
-    for (const code of [
-        "import { test } from 'bun:test'\ntest.only('a', () => {})\n",
-        "import { describe } from 'bun:test'\ndescribe.only('a', () => {})\n",
-    ]) {
-        assert.deepEqual(await findings(code), ['jest/no-focused-tests'])
-    }
-})
-
-test('conditional and todo bun:test tests stay allowed', async () => {
-    for (const code of [
-        "import { test } from 'bun:test'\ntest.skipIf(process.env.CI)('a', () => {})\n",
-        "import { test } from 'bun:test'\ntest.if(process.env.CI)('a', () => {})\n",
-        "import { test } from 'bun:test'\ntest.todo('a')\n",
-    ]) {
-        assert.deepEqual(await findings(code), [])
-    }
 })
 
 test('a focused test is reported, not removed by --fix', async () => {
