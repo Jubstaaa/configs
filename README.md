@@ -101,7 +101,7 @@ The policy lives in `default.json`:
 ```toml
 [install]
 minimumReleaseAge = 604800
-minimumReleaseAgeExcludes = ["@jubstaa/config", "@jubstaa/glitchtip"]
+minimumReleaseAgeExcludes = ["@jubstaa/config"]
 ```
 
 - Expo packages move as one group; the versions an Expo SDK pins are held only in `apps/mobile`, so web projects keep moving.
