@@ -93,7 +93,7 @@ Prettier owns formatting (four spaces, no semicolons, single quotes, `es5` trail
 The policy lives in `default.json`:
 
 - Patch and minor updates merge through platform automerge, which waits for the required checks, so no repository holds a token to merge its own pull requests.
-- Majors wait for a human, and so do Payload (a bump can need a migration), Next and React (prerendering and the RSC runtime), Tailwind (the generated CSS), GitHub Actions and container majors (they run next to deploy secrets). A rule only matches packages the project has.
+- Majors of other packages wait for a human, and so do Payload (a bump can need a migration), Next and React (prerendering and the RSC runtime), Tailwind (the generated CSS), GitHub Actions and container majors (they run next to deploy secrets). A rule only matches packages the project has.
 - ESLint and Vite each move as one group. TypeScript majors are held until typescript-eslint supports TypeScript 7.
 - New npm, Cargo, Actions and container releases wait a week, since compromised versions are usually pulled within days; security updates do not wait.
 - Renovate cannot age lock file maintenance or transitive lockfile updates: the package manager picks those versions. Bun repositories therefore set the same week in `bunfig.toml`, which `alint.yml` checks (`bun-minimum-release-age`, a warning while repositories adopt it):
@@ -105,7 +105,7 @@ minimumReleaseAgeExcludes = ["@jubstaa/config"]
 ```
 
 - Expo packages move as one group; the versions an Expo SDK pins are held only in `apps/mobile`, so web projects keep moving.
-- Own packages (`Jubstaaa/**` and `@jubstaa/**`) arrive as one `jubstaa` pull request at any time, with no waiting period, and merge once CI is green; a major waits for a review. `@jubstaa/config` and the lefthook remote `ref` arrive together as one `jubstaa-config` pull request, majors included, and merge once CI is green. Security updates ignore every schedule.
+- Own packages (`Jubstaaa/**` and `@jubstaa/**`) arrive as one `jubstaa` pull request at any time, with no waiting period, and merge once CI is green, majors included: the consumer's required `check` is the contract test. `@jubstaa/config` and the lefthook remote `ref` arrive together as one `jubstaa-config` pull request. Security updates ignore every schedule.
 - Runtime dependencies (`dependencies`) are committed as `fix(deps)` on their own branch, also when only the lockfile moves, so release-please ships them in apps and bundled artifacts; development dependencies, Actions and container images stay `chore(deps)`. A published library whose users resolve its `^` ranges themselves can type lockfile-only runtime updates as `chore` in its own `renovate.json`.
 
 ### Dependency rules
