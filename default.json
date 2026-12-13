@@ -167,18 +167,16 @@
             "schedule": ["at any time"]
         },
         {
-            "description": "Own packages merge automatically once CI is green, minor and patch only; a major waits for a review",
+            "description": "Own packages merge automatically once CI is green, majors included: the consumer's required check is the contract test",
             "matchPackageNames": ["Jubstaaa/**", "@jubstaa/**"],
-            "matchUpdateTypes": ["minor", "patch", "digest"],
             "automerge": true
         },
         {
-            "description": "The @jubstaa/config package and the lefthook remote ref of Jubstaaa/configs move together in one pull request, majors included, and merge once CI is green, so the hooks never lag the lint rules",
+            "description": "The @jubstaa/config package and the lefthook remote ref of Jubstaaa/configs move together in one pull request, majors included, so the hooks never lag the lint rules",
             "matchPackageNames": ["Jubstaaa/configs", "@jubstaa/config"],
             "groupName": "jubstaa config",
             "groupSlug": "jubstaa-config",
-            "separateMajorMinor": false,
-            "automerge": true
+            "separateMajorMinor": false
         },
         {
             "description": "Runtime dependencies are fix(deps) on their own branch, also inside a group and also when only the lockfile moves (the default for ^ ranges): Renovate takes a branch's commit type from its first update, and config:recommended types lockfile-only updates as chore, which would keep the update from cutting a release",
