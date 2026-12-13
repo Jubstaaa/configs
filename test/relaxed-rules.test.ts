@@ -13,6 +13,7 @@ async function messages(
     text: string
 ): Promise<{ ruleId: null | string; severity: number }[]> {
     const [result] = await eslint.lintText(text, { filePath: 'src/file.js' })
+
     return (result?.messages ?? []).map(({ ruleId, severity }) => ({
         ruleId,
         severity,
@@ -46,7 +47,7 @@ test('comments are forbidden, tool directives are not', async () => {
 test('object keys keep their written order', async () => {
     assert.deepEqual(
         await messages(
-            'const c = { d: 1 }\nexport const a = { b: 1, a: 2, ...c }\n'
+            'const c = { d: 1 }\n\nexport const a = { b: 1, a: 2, ...c }\n'
         ),
         []
     )
@@ -54,8 +55,9 @@ test('object keys keep their written order', async () => {
 
 test('imports are still sorted', async () => {
     const found = await messages(
-        "import { b, a } from 'z'\nimport c from 'a'\nexport { a, b, c }\n"
+        "import { b, a } from 'z'\nimport c from 'a'\n\nexport { a, b, c }\n"
     )
+
     assert.deepEqual(found.map(message => message.ruleId).sort(), [
         'perfectionist/sort-imports',
         'perfectionist/sort-named-imports',
@@ -67,5 +69,6 @@ test('size limits warn instead of failing', async () => {
     const found = await messages(
         `export function many(${params}) { return [${params}] }\n`
     )
+
     assert.deepEqual(found, [{ ruleId: 'max-params', severity: 1 }])
 })

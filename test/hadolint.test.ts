@@ -12,6 +12,7 @@ test('hadolint.yaml is published and ignores only DL3008, DL3018 and DL3066', ()
         new URL('../hadolint.yaml', import.meta.url),
         'utf8'
     )
+
     assert.equal(text, 'ignored:\n    - DL3008\n    - DL3018\n    - DL3066\n')
 })
 
@@ -21,6 +22,7 @@ test('hadolint-http.yaml is published and adds the HEALTHCHECK rule as an error'
         new URL('../hadolint-http.yaml', import.meta.url),
         'utf8'
     )
+
     assert.equal(
         text,
         'ignored:\n    - DL3008\n    - DL3018\n    - DL3066\noverride:\n    error:\n        - DL3057\n'

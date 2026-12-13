@@ -41,13 +41,16 @@ export default next({ tsconfigRootDir: import.meta.dirname })
 
 `next` for a Next.js app, `react` for a React app, `node` for a server or CLI, `library` for a published package, `base` for anything else. Each returns a flat config array; put project rules after it. The presets ship their types, and ESLint 10 loads `eslint.config.ts` through `jiti`, which this package brings.
 
-- `generated: ['src/components/ui/**']` keeps the output of a generator such as shadcn/ui unchanged by turning off the rules such code breaks for those globs only.
+- `generated: ['src/components/ui/**']` keeps the output of a generator such as shadcn/ui unchanged by turning off the rules such code breaks, and the sorting, blank-line and naming rules, for those globs only.
 - `internalPattern: ['^@/', '^#site/']` when the path alias is not `@/`.
 - `tailwindEntry: 'src/app/globals.css'` (`next` and `react`) turns on the `eslint-plugin-better-tailwindcss` correctness rules.
 
 On top of `strictTypeChecked` and `stylisticTypeChecked`, every preset:
 
-- sorts imports, exports, union members and other lists whose order carries no meaning, but never object keys, interface or object type members, or JSX props; makes type-only imports inline, and allows imports at most one level up (`@/` in apps, the `imports` field `#...` in libraries);
+- sorts imports, exports, union members, interface and object type members, destructured keys and other lists whose order carries no meaning, but never object literal keys; makes type-only imports inline, and allows imports at most one level up (`@/` in apps, the `imports` field `#...` in libraries);
+- sorts JSX props with `key` and `ref` first and `on*` callbacks last; a spread prop keeps its place and splits the sort;
+- puts a blank line after imports, directives and a group of declarations, around block statements (`if`, loops, `try`, `switch`, functions) and before `return`; requires braces on every block (`curly: all`), `object-shorthand` and concise arrow bodies;
+- checks names: camelCase by default, PascalCase for types, components and imports, UPPER_CASE for constants and enum members; object keys, type properties and destructured names stay free;
 - reports unused code, with a leading `_` for a deliberate placeholder;
 - limits `console` to `error` and `warn`, except in scripts, config files and tests;
 - requires kebab-case file and folder names (Next.js conventions such as `[slug]`, `(group)` and `_private` stay valid);

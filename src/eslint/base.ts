@@ -16,6 +16,8 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import tseslint from 'typescript-eslint'
 
+import { STYLE_CONFIGS } from './style.js'
+
 const COMPLEXITY_LEVEL = 'warn'
 
 const UNICORN_RULES = [
@@ -97,8 +99,10 @@ const FILENAME_CONFIG: Linter.Config[] = [
 ]
 
 const GENERATED_RULES: Linter.RulesRecord = {
+    '@stylistic/padding-line-between-statements': 'off',
     '@typescript-eslint/array-type': 'off',
     '@typescript-eslint/explicit-module-boundary-types': 'off',
+    '@typescript-eslint/naming-convention': 'off',
     '@typescript-eslint/no-confusing-void-expression': 'off',
     '@typescript-eslint/no-deprecated': 'off',
     '@typescript-eslint/no-non-null-assertion': 'off',
@@ -109,9 +113,16 @@ const GENERATED_RULES: Linter.RulesRecord = {
     '@typescript-eslint/no-unused-expressions': 'off',
     '@typescript-eslint/prefer-optional-chain': 'off',
     '@typescript-eslint/restrict-template-expressions': 'off',
+    'arrow-body-style': 'off',
     'complexity': 'off',
+    'curly': 'off',
     'max-lines': 'off',
     'max-lines-per-function': 'off',
+    'object-shorthand': 'off',
+    'perfectionist/sort-interfaces': 'off',
+    'perfectionist/sort-jsx-props': 'off',
+    'perfectionist/sort-object-types': 'off',
+    'perfectionist/sort-objects': 'off',
 }
 
 export const GENERATED_JSX_RULES: Linter.RulesRecord = {
@@ -125,7 +136,9 @@ export function generated(
     files: string[] | undefined,
     rules: Linter.RulesRecord = {}
 ): Linter.Config[] {
-    if (files === undefined || files.length === 0) return []
+    if (files === undefined || files.length === 0) {
+        return []
+    }
 
     return [{ files, rules: { ...GENERATED_RULES, ...rules } }]
 }
@@ -322,11 +335,15 @@ export function core({
         TEST_INTEGRITY_CONFIG,
         SCRIPT_FILES_CONFIG,
         prettier,
+        ...STYLE_CONFIGS,
     ])
 }
 
 function gitignore(root: string | undefined): Linter.Config[] {
-    if (root === undefined) return []
+    if (root === undefined) {
+        return []
+    }
+
     const file = join(root, '.gitignore')
 
     return existsSync(file) ? [includeIgnoreFile(file)] : []
@@ -339,16 +356,15 @@ function importOrderConfig(internalPattern: string[]): Linter.Config {
                 'error',
                 { internalPattern, type: 'natural' },
             ],
-            'perfectionist/sort-interfaces': 'off',
-            'perfectionist/sort-jsx-props': 'off',
-            'perfectionist/sort-object-types': 'off',
-            'perfectionist/sort-objects': 'off',
         },
     }
 }
 
 function tailwindConfigs(entry: string | undefined): Linter.Config[] {
-    if (!entry) return []
+    if (!entry) {
+        return []
+    }
+
     return [
         {
             ...betterTailwind.configs['correctness-error'],

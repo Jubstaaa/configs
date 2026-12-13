@@ -16,6 +16,7 @@ async function severities(specifier: string): Promise<number[]> {
         `import x from '${specifier}'\nexport { x }\n`,
         { filePath: 'src/file.js' }
     )
+
     return (result?.messages ?? [])
         .filter(message => message.ruleId === RULE)
         .map(message => message.severity)
@@ -57,6 +58,7 @@ test('the import depth rule still errors next to it', async () => {
     const depth = (result?.messages ?? []).filter(
         message => message.ruleId === 'no-restricted-imports'
     )
+
     assert.deepEqual(
         depth.map(message => message.severity),
         [2]
