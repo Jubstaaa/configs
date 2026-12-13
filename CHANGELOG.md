@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.2.0](https://github.com/Jubstaaa/configs/compare/v5.1.0...v5.2.0) (2026-12-13)
+
+
+### Features
+
+* add shared Sentry privacy options and a Lighthouse CI score preset ([#193](https://github.com/Jubstaaa/configs/issues/193)) ([e61097b](https://github.com/Jubstaaa/configs/commit/e61097be4c97ba099eaa534434a3350beda387e0))
+
+
+### Bug Fixes
+
+* **eslint:** drop eslint-plugin-jest and check that the package installs under a 7-day release age ([#190](https://github.com/Jubstaaa/configs/issues/190)) ([a2f0b26](https://github.com/Jubstaaa/configs/commit/a2f0b26ca098f4df79d3222bcfd0f5c6e3a1ef6f))
+* **renovate:** merge majors of own packages once CI is green, like the config group ([#191](https://github.com/Jubstaaa/configs/issues/191)) ([f18c636](https://github.com/Jubstaaa/configs/commit/f18c636d65386bb33090da98676096fa56c9082c))
+
 ## [5.1.0](https://github.com/Jubstaaa/configs/compare/v5.0.0...v5.1.0) (2026-12-13)
 
 
