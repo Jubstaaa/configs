@@ -6,7 +6,6 @@ import prettier from 'eslint-config-prettier/flat'
 import betterTailwind from 'eslint-plugin-better-tailwindcss'
 import checkFile from 'eslint-plugin-check-file'
 import depend from 'eslint-plugin-depend'
-import jest from 'eslint-plugin-jest'
 import noComments from 'eslint-plugin-no-comments'
 import perfectionist from 'eslint-plugin-perfectionist'
 import regexp from 'eslint-plugin-regexp'
@@ -286,14 +285,11 @@ const TEST_FILES_CONFIG: Linter.Config = {
 
 const TEST_INTEGRITY_CONFIG: ConfigInput = {
     files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
-    plugins: { jest, vitest },
+    plugins: { vitest },
     rules: {
-        'jest/no-disabled-tests': 'error',
-        'jest/no-focused-tests': 'error',
         'vitest/no-disabled-tests': 'error',
         'vitest/no-focused-tests': ['error', { fixable: false }],
     },
-    settings: { jest: { globalPackage: 'bun:test' } },
 }
 
 const SCRIPT_FILES_CONFIG: Linter.Config = {

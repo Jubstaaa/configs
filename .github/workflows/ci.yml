@@ -23,6 +23,7 @@ jobs:
             scripts: |
                 presets:check
                 pack:check
+                install:check
 
     check:
         if: always()
