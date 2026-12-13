@@ -22,6 +22,7 @@ async function findings(code: string): Promise<string[]> {
     const [result] = await eslint.lintText(code, {
         filePath: 'src/file.test.js',
     })
+
     return (result?.messages ?? [])
         .map(({ ruleId }) => ruleId ?? '')
         .filter(ruleId => GUARDED.some(rule => ruleId.endsWith(rule)))
@@ -51,6 +52,7 @@ test('skipped and focused global tests fail', async () => {
             'vitest/no-disabled-tests',
         ])
     }
+
     assert.deepEqual(await findings("it.only('a', () => {})\n"), [
         'jest/no-focused-tests',
         'vitest/no-focused-tests',
@@ -65,6 +67,7 @@ test('skipped and focused bun:test tests fail', async () => {
     ]) {
         assert.deepEqual(await findings(code), ['jest/no-disabled-tests'])
     }
+
     for (const code of [
         "import { test } from 'bun:test'\ntest.only('a', () => {})\n",
         "import { describe } from 'bun:test'\ndescribe.only('a', () => {})\n",
@@ -92,6 +95,7 @@ test('a focused test is reported, not removed by --fix', async () => {
     const [result] = await fixer.lintText("it.only('a', () => {})\n", {
         filePath: 'src/file.test.js',
     })
+
     assert.equal(result?.output, undefined)
 })
 
@@ -118,6 +122,7 @@ test('ts-comment directives need a description', async () => {
     const config = (await eslint.calculateConfigForFile('src/file.ts')) as {
         rules: Record<string, unknown>
     }
+
     assert.deepEqual(config.rules['@typescript-eslint/ban-ts-comment'], [
         2,
         { minimumDescriptionLength: 10 },

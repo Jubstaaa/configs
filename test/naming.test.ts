@@ -21,6 +21,7 @@ async function problems(filePath: string): Promise<string[]> {
     const [result] = await eslint.lintText('export const a = 1\n', {
         filePath,
     })
+
     return (result?.messages ?? []).map(message => message.message)
 }
 

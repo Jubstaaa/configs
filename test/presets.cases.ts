@@ -65,14 +65,22 @@ export function snapshot(): Record<string, string> {
 function normalize(value: unknown): unknown {
     return JSON.parse(
         JSON.stringify(value, (key, item: unknown) => {
-            if (typeof item === 'function') return '[function]'
+            if (typeof item === 'function') {
+                return '[function]'
+            }
+
             if (key === 'plugins' && typeof item === 'object' && item) {
                 return Object.keys(item).sort()
             }
+
             if (key === 'parser' && typeof item === 'object' && item) {
                 return '[parser]'
             }
-            if (key === 'processor') return '[processor]'
+
+            if (key === 'processor') {
+                return '[processor]'
+            }
+
             if (key === 'import/resolver' && typeof item === 'object' && item) {
                 return Object.fromEntries(
                     Object.entries(item).map(([resolver, settings]) => [
@@ -81,6 +89,7 @@ function normalize(value: unknown): unknown {
                     ])
                 )
             }
+
             return item
         })
     ) as unknown

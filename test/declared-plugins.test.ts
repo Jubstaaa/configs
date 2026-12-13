@@ -13,22 +13,31 @@ const manifest = JSON.parse(
 
 function importedPackages(): Map<string, string[]> {
     const found = new Map<string, string[]>()
+
     for (const file of readdirSync(sources)) {
-        if (!file.endsWith('.ts')) continue
+        if (!file.endsWith('.ts')) {
+            continue
+        }
+
         const text = readFileSync(new URL(file, sources), 'utf8')
+
         for (const [, specifier = ''] of text.matchAll(/\bfrom '([^']+)'/gu)) {
             if (specifier.startsWith('.') || specifier.startsWith('node:')) {
                 continue
             }
+
             const name = packageName(specifier)
+
             found.set(name, [...(found.get(name) ?? []), file])
         }
     }
+
     return found
 }
 
 function packageName(specifier: string): string {
     const depth = specifier.startsWith('@') ? 2 : 1
+
     return specifier.split('/').slice(0, depth).join('/')
 }
 

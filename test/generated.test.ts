@@ -15,6 +15,7 @@ test('no generated block without globs', () => {
 test('generated globs relax the rules generated code breaks', () => {
     const [block] = generated(FILES, GENERATED_JSX_RULES)
     const rules = block?.rules ?? {}
+
     assert.deepEqual(block?.files, FILES)
     assert.equal(
         rules['@typescript-eslint/explicit-module-boundary-types'],
@@ -28,6 +29,7 @@ test('generated globs relax the rules generated code breaks', () => {
 test('the react preset lets generated files export variants beside components', () => {
     const block = cases['react-generated']?.at(-1)
     const rules = block?.rules ?? {}
+
     assert.deepEqual(block?.files, FILES)
     assert.equal(rules['react-refresh/only-export-components'], 'off')
 })
@@ -48,5 +50,6 @@ test('the next preset does not load the react preset and its plugins', () => {
         new URL('../src/eslint/next.ts', import.meta.url),
         'utf8'
     )
+
     assert.doesNotMatch(source, /from '\.\/react\.js'/)
 })

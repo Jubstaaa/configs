@@ -12,12 +12,14 @@ function ruleIds(name: string, filePath: string, text: string): string[] {
         ['test/lint-preset.ts', name, filePath, text],
         { encoding: 'utf8' }
     )
+
     return JSON.parse(output) as string[]
 }
 
 for (const name of ['library', 'next', 'node', 'react']) {
     test(`${name} preset reports violations and passes clean code`, () => {
         const found = ruleIds(name, 'src/eslint/base.ts', violating)
+
         assert.ok(
             found.includes('@typescript-eslint/no-explicit-any'),
             `${name}: no-explicit-any missing`
@@ -30,6 +32,7 @@ for (const name of ['library', 'next', 'node', 'react']) {
 for (const name of ['next', 'react']) {
     test(`${name} preset activates jsx-a11y rules`, () => {
         const found = ruleIds(name, 'test/fixtures/view.tsx', jsxViolating)
+
         assert.ok(found.includes('jsx-a11y/alt-text'), found.join())
     })
 }

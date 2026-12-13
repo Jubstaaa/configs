@@ -11,8 +11,10 @@ for (const preset of presets) {
         default: Preset
     }
     const blocks = loaded.default({ tsconfigRootDir: process.cwd() })
+
     if (blocks.length === 0) {
         throw new Error(`${preset} produced no config`)
     }
+
     console.log(`${preset}: ${String(blocks.length)} blocks`)
 }
