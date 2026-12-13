@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.0](https://github.com/Jubstaaa/configs/compare/v5.0.0...v5.1.0) (2026-12-13)
+
+
+### Features
+
+* **eslint:** add a react-router refresh target for route module exports ([#186](https://github.com/Jubstaaa/configs/issues/186)) ([1f1a380](https://github.com/Jubstaaa/configs/commit/1f1a380a604492b5294266535f9b37dadfb2e207))
+
 ## [5.0.0](https://github.com/Jubstaaa/configs/compare/v4.2.1...v5.0.0) (2026-12-13)
 
 
