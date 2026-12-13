@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.0.0](https://github.com/Jubstaaa/configs/compare/v4.2.1...v5.0.0) (2026-12-13)
+
+
+### ⚠ BREAKING CHANGES
+
+* enforce blank lines, braces, type member and JSX prop order and naming ([#183](https://github.com/Jubstaaa/configs/issues/183))
+
+### Features
+
+* enforce blank lines, braces, type member and JSX prop order and naming ([#183](https://github.com/Jubstaaa/configs/issues/183)) ([b6f7924](https://github.com/Jubstaaa/configs/commit/b6f79243b0995bce7a91cce308e57fddac53fcbf))
+
 ## [4.2.1](https://github.com/Jubstaaa/configs/compare/v4.2.0...v4.2.1) (2026-12-12)
 
 
