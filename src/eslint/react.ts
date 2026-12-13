@@ -13,17 +13,37 @@ export interface ReactPresetOptions extends PresetOptions {
     refresh?: RefreshTarget | undefined
 }
 
-export type RefreshTarget = 'next' | 'recommended' | 'vite'
+export type RefreshTarget = 'next' | 'react-router' | 'recommended' | 'vite'
+
+export const REACT_ROUTER_EXPORTS = [
+    'action',
+    'clientAction',
+    'clientLoader',
+    'ErrorBoundary',
+    'handle',
+    'headers',
+    'HydrateFallback',
+    'Layout',
+    'links',
+    'loader',
+    'meta',
+    'shouldRevalidate',
+]
 
 export function react({
     refresh = 'vite',
     ...options
 }: ReactPresetOptions = {}): Linter.Config[] {
     return defineConfig([
-        globalIgnores(['dist/**', 'build/**', 'coverage/**']),
+        globalIgnores([
+            'dist/**',
+            'build/**',
+            'coverage/**',
+            ...(refresh === 'react-router' ? ['.react-router/**'] : []),
+        ]),
         ...present<Linter.Config>(
             reactHooks.configs.flat.recommended,
-            reactRefresh.configs[refresh]
+            refreshConfig(refresh)
         ),
         jsxA11y.flatConfigs.recommended,
         ...core(options),
@@ -36,6 +56,26 @@ export function react({
 
 function present<T>(...configs: (T | undefined)[]): T[] {
     return configs.filter(config => config !== undefined)
+}
+
+function refreshConfig(target: RefreshTarget): Linter.Config | undefined {
+    if (target !== 'react-router') {
+        return reactRefresh.configs[target]
+    }
+
+    return {
+        ...reactRefresh.configs.vite,
+        rules: {
+            'react-refresh/only-export-components': [
+                'error',
+                {
+                    allowCompoundComponents: true,
+                    allowConstantExport: true,
+                    allowExportNames: REACT_ROUTER_EXPORTS,
+                },
+            ],
+        },
+    }
 }
 
 export default react

@@ -45,6 +45,7 @@ export const cases: Record<string, Linter.Config[]> = {
         tsconfigRootDir: root,
     }),
     'react-next-refresh': react({ refresh: 'next', tsconfigRootDir: root }),
+    'react-router': react({ refresh: 'react-router', tsconfigRootDir: root }),
     'react-tailwind': react({
         tailwindEntry: 'src/index.css',
         tsconfigRootDir: root,

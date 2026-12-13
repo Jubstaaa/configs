@@ -12,5 +12,6 @@
     "react": "d68f077ccaab55b5988edb78bd3c72629e1fc0ea7262740e39366822ef7d6118",
     "react-generated": "2243cba6bd9eac1c542d9b383622a6267b57582e758513b4402fa91bb3049e8e",
     "react-next-refresh": "281de3cf504fc66eab1b36a8762285cdb8fb426627dc56f6dcbbf9aebbe5b52d",
-    "react-tailwind": "2cf4d2d63cbbc7e0271792fe26c45bbb771f9df686bd7125669dbe00cb93dbc8"
+    "react-router": "27e565235c6b2e46123f8e631df8d55c8a13351dc694f730b0a339311b6a97d5",
+    "react-tailwind": "6112deb78da49d9e2f8e42e2a42e2befe078f1159de7cd591de221049524fda6"
 }

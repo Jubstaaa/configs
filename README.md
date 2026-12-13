@@ -44,6 +44,7 @@ export default next({ tsconfigRootDir: import.meta.dirname })
 - `generated: ['src/components/ui/**']` keeps the output of a generator such as shadcn/ui unchanged by turning off the rules such code breaks, and the sorting, blank-line and naming rules, for those globs only.
 - `internalPattern: ['^@/', '^#site/']` when the path alias is not `@/`.
 - `tailwindEntry: 'src/app/globals.css'` (`next` and `react`) turns on the `eslint-plugin-better-tailwindcss` correctness rules.
+- `refresh` (`react`): `'vite'` by default; `'react-router'` for React Router framework mode allows the route module exports (`meta`, `links`, `headers`, `loader`, `clientLoader`, `action`, `clientAction`, `HydrateFallback`, `ErrorBoundary`, `Layout`, `handle`, `shouldRevalidate`) next to the component and ignores `.react-router/`; `'next'` and `'recommended'` use the plugin's presets of those names.
 
 On top of `strictTypeChecked` and `stylisticTypeChecked`, every preset:
 
