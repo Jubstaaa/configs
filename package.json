@@ -1,6 +1,6 @@
 {
     "name": "@jubstaa/config",
-    "version": "5.2.0",
+    "version": "5.3.0",
     "description": "Shared ESLint, TypeScript, Prettier and Renovate configuration",
     "keywords": [
         "eslint-config",
