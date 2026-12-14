@@ -1,0 +1,39 @@
+{
+    "name": "@jubstaa/sentry-config",
+    "version": "1.0.0",
+    "description": "Privacy-first Sentry options for any Sentry SDK, with no dependencies",
+    "keywords": [
+        "sentry",
+        "privacy"
+    ],
+    "homepage": "https://github.com/Jubstaaa/configs/tree/main/packages/sentry-config#readme",
+    "bugs": {
+        "url": "https://github.com/Jubstaaa/configs/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Jubstaaa/configs.git",
+        "directory": "packages/sentry-config"
+    },
+    "license": "MIT",
+    "author": "İlker Balcılar",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "prepack": "tsc",
+        "pack:check": "tsc && publint --strict && attw --pack . --profile esm-only"
+    },
+    "packageManager": "bun@1.4.5",
+    "publishConfig": {
+        "access": "public"
+    }
+}

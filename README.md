@@ -212,7 +212,7 @@ Sentry.init({
 })
 ```
 
-`sentryOptions` turns off every `dataCollection` field, breadcrumbs and client reports, drops the host name from events and ignores aborted requests. `sentryBrowserOptions` adds the browser extension URLs and the `ResizeObserver` loop warnings. Both are plain objects for any Sentry SDK; `dsn`, `environment`, `release` and `integrations` stay in the app.
+`sentryOptions` turns off every `dataCollection` field, breadcrumbs and client reports, drops the host name from events and ignores aborted requests. `sentryBrowserOptions` adds the browser extension URLs and the `ResizeObserver` loop warnings. Both are plain objects for any Sentry SDK; `dsn`, `environment`, `release` and `integrations` stay in the app. A server app whose production image installs only `dependencies` uses the same options from [`@jubstaa/sentry-config`](packages/sentry-config), a package without dependencies.
 
 ### Repository checks
 

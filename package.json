@@ -81,6 +81,9 @@
         "lighthouse.json",
         "typescript"
     ],
+    "workspaces": [
+        "packages/*"
+    ],
     "scripts": {
         "audit": "bun audit --audit-level=high",
         "build": "tsc -p tsconfig.build.json",
@@ -89,7 +92,7 @@
         "install:check": "sh scripts/install-check.sh",
         "lint": "eslint .",
         "prepack": "tsc -p tsconfig.build.json",
-        "pack:check": "publint --strict && attw --pack . --profile esm-only",
+        "pack:check": "publint --strict && attw --pack . --profile esm-only && bun run --cwd packages/sentry-config pack:check",
         "prepare": "tsc -p tsconfig.build.json",
         "presets:check": "bun scripts/presets-check.ts",
         "test": "vitest run",
