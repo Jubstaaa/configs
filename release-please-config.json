@@ -1,0 +1,16 @@
+{
+    "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+    "release-type": "node",
+    "separate-pull-requests": true,
+    "packages": {
+        ".": {
+            "package-name": "@jubstaa/config",
+            "include-component-in-tag": false,
+            "exclude-paths": ["packages"]
+        },
+        "packages/sentry-config": {
+            "package-name": "@jubstaa/sentry-config",
+            "component": "sentry-config"
+        }
+    }
+}
