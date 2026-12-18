@@ -20,14 +20,22 @@ async function messages(
     }))
 }
 
-test('comments are forbidden, tool directives are not', async () => {
+test('comments are allowed, an undescribed disable is not', async () => {
     assert.deepEqual(
         await messages(
             '// Retries once because the upstream API drops the first request.\n/** Doc comment. */\nexport const a = 1\n'
         ),
+        []
+    )
+    assert.deepEqual(
+        await messages(
+            '// eslint-disable-next-line no-console\nconsole.log(1)\n'
+        ),
         [
-            { ruleId: 'no-comments/disallowComments', severity: 2 },
-            { ruleId: 'no-comments/disallowComments', severity: 2 },
+            {
+                ruleId: '@eslint-community/eslint-comments/require-description',
+                severity: 2,
+            },
         ]
     )
     assert.deepEqual(

@@ -6,7 +6,6 @@ import prettier from 'eslint-config-prettier/flat'
 import betterTailwind from 'eslint-plugin-better-tailwindcss'
 import checkFile from 'eslint-plugin-check-file'
 import depend from 'eslint-plugin-depend'
-import noComments from 'eslint-plugin-no-comments'
 import perfectionist from 'eslint-plugin-perfectionist'
 import regexp from 'eslint-plugin-regexp'
 import unicorn from 'eslint-plugin-unicorn'
@@ -223,35 +222,8 @@ const COMPLEXITY_CONFIG: Linter.Config = {
     },
 }
 
-const NO_COMMENTS_CONFIG: Linter.Config = {
-    plugins: { 'no-comments': noComments },
+const NO_CONSOLE_CONFIG: Linter.Config = {
     rules: {
-        'no-comments/disallowComments': [
-            'error',
-            {
-                allow: [
-                    '/(usr|bin)/',
-                    '#__PURE__',
-                    '/ <reference',
-                    '@jsx',
-                    '@license',
-                    '@preserve',
-                    '@ts-',
-                    '@vite-ignore',
-                    '@vitest-environment',
-                    'biome-ignore',
-                    'c8 ignore',
-                    'eslint',
-                    'global',
-                    'istanbul ',
-                    'prettier-ignore',
-                    'turbopackIgnore',
-                    'v8 ignore',
-                    'webpackChunkName',
-                    'webpackIgnore',
-                ],
-            },
-        ],
         'no-console': ['error', { allow: ['error', 'warn'] }],
     },
 }
@@ -326,7 +298,7 @@ export function core({
         LIBRARY_CHOICE_CONFIG,
         perfectionist.configs['recommended-natural'],
         importOrderConfig(internalPattern),
-        NO_COMMENTS_CONFIG,
+        NO_CONSOLE_CONFIG,
         TEST_FILES_CONFIG,
         TEST_INTEGRITY_CONFIG,
         SCRIPT_FILES_CONFIG,
