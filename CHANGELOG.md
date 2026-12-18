@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.0](https://github.com/Jubstaaa/configs/compare/v5.3.0...v5.4.0) (2026-12-18)
+
+
+### Features
+
+* let comments say why ([#209](https://github.com/Jubstaaa/configs/issues/209)) ([a602efc](https://github.com/Jubstaaa/configs/commit/a602efc58bac5f9af535206a76a23beccfc230f0))
+* run the hooks on the host and lighten the pre-push gate ([#208](https://github.com/Jubstaaa/configs/issues/208)) ([b6a9a2f](https://github.com/Jubstaaa/configs/commit/b6a9a2f0e62476d479872e8e09403856215c30f2))
+
 ## [5.3.0](https://github.com/Jubstaaa/configs/compare/v5.2.0...v5.3.0) (2026-12-14)
 
 
