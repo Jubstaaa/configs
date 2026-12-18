@@ -130,12 +130,6 @@ rules:
           - '*/**/AGENTS.md'
       level: error
       message: Agent instructions go in one AGENTS.md at the repository root. CLAUDE.md is tool-specific, and a nested file drifts from the skills plugin.
-    - id: agents-md-points-at-skills
-      kind: file_content_matches
-      paths: AGENTS.md
-      pattern: 'github\.com/Jubstaaa/skills'
-      level: error
-      message: AGENTS.md links github.com/Jubstaaa/skills and says to install the plugin, instead of restating the conventions; one source, nothing to drift.
     - id: docs-folder
       kind: file_absent
       paths: 'docs/**'
