@@ -85,7 +85,9 @@ function normalize(value: unknown): unknown {
             if (key === 'import/resolver' && typeof item === 'object' && item) {
                 return Object.fromEntries(
                     Object.entries(item).map(([resolver, settings]) => [
-                        resolver.replace(/^.*node_modules\//u, ''),
+                        resolver
+                            .replaceAll('\\', '/')
+                            .replace(/^.*node_modules\//u, ''),
                         settings as unknown,
                     ])
                 )
