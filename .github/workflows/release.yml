@@ -28,7 +28,7 @@ jobs:
             sentry-config-tag: ${{ fromJSON(steps.release.outputs.outputs)['packages/sentry-config--tag_name'] }}
         steps:
             - id: release
-              uses: Jubstaaa/deploy-actions/release-please@3324ca42fb1b84713fb9912cfab7cd0a1e5db013 # v8.10.0
+              uses: Jubstaaa/deploy-actions/release-please@96e3adcc233c1e3e32a3dbefd11603b5eeecb255 # v8.10.1
               with:
                   client-id: ${{ vars.APP_CLIENT_ID }}
                   private-key: ${{ secrets.APP_PRIVATE_KEY }}
@@ -39,7 +39,7 @@ jobs:
         permissions:
             contents: read
             id-token: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/npm-publish.yml@3324ca42fb1b84713fb9912cfab7cd0a1e5db013 # v8.10.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/npm-publish.yml@96e3adcc233c1e3e32a3dbefd11603b5eeecb255 # v8.10.1
         with:
             tag: ${{ inputs.tag || needs.release-please.outputs.tag }}
 
@@ -49,7 +49,7 @@ jobs:
         permissions:
             contents: read
             id-token: write
-        uses: Jubstaaa/deploy-actions/.github/workflows/npm-publish.yml@3324ca42fb1b84713fb9912cfab7cd0a1e5db013 # v8.10.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/npm-publish.yml@96e3adcc233c1e3e32a3dbefd11603b5eeecb255 # v8.10.1
         with:
             tag: ${{ needs.release-please.outputs.sentry-config-tag }}
             working-directory: packages/sentry-config
