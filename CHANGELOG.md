@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.1](https://github.com/Jubstaaa/configs/compare/v5.4.0...v5.4.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update dependency eslint-plugin-unicorn to v81 ([#213](https://github.com/Jubstaaa/configs/issues/213)) ([5ec1d0c](https://github.com/Jubstaaa/configs/commit/5ec1d0ce03131cca7d5098207316cc05ea5f7b0e))
+* **renovate:** automerge more low-risk updates ([#217](https://github.com/Jubstaaa/configs/issues/217)) ([9c29595](https://github.com/Jubstaaa/configs/commit/9c29595fc0a8ab207802dd1d35d7adcd19d27e00))
+
 ## [5.4.0](https://github.com/Jubstaaa/configs/compare/v5.3.0...v5.4.0) (2026-12-18)
 
 
