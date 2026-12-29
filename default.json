@@ -24,13 +24,13 @@
         },
         {
             "matchManagers": ["dockerfile", "docker-compose"],
-            "matchUpdateTypes": ["patch", "digest"],
+            "matchUpdateTypes": ["minor", "patch", "digest"],
             "groupName": "container images",
             "automerge": true
         },
         {
             "matchManagers": ["dockerfile", "docker-compose"],
-            "matchUpdateTypes": ["major", "minor"],
+            "matchUpdateTypes": ["major"],
             "groupName": "container images",
             "automerge": false
         },
@@ -124,6 +124,28 @@
             "matchPackageNames": ["tailwindcss", "@tailwindcss/**"],
             "groupName": "tailwind",
             "automerge": false
+        },
+        {
+            "description": "Patches of the hand-reviewed frameworks merge automatically",
+            "matchPackageNames": [
+                "payload",
+                "@payloadcms/**",
+                "next",
+                "@next/**",
+                "eslint-config-next",
+                "react",
+                "react-dom",
+                "@types/react",
+                "@types/react-dom",
+                "tailwindcss",
+                "@tailwindcss/**"
+            ],
+            "matchUpdateTypes": ["patch"],
+            "automerge": true
+        },
+        {
+            "matchUpdateTypes": ["pin", "pinDigest"],
+            "automerge": true
         },
         {
             "matchPackageNames": ["@fortawesome/**"],

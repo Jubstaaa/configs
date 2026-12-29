@@ -92,8 +92,8 @@ Prettier owns formatting (four spaces, no semicolons, single quotes, `es5` trail
 
 The policy lives in `default.json`:
 
-- Patch and minor updates merge through platform automerge, which waits for the required checks, so no repository holds a token to merge its own pull requests.
-- Majors of other packages wait for a human, and so do Payload (a bump can need a migration), Next and React (prerendering and the RSC runtime), Tailwind (the generated CSS), GitHub Actions majors and container majors (they run next to deploy secrets). A rule only matches packages the project has.
+- Patch and minor updates, and pins, merge through platform automerge, which waits for the required checks, so no repository holds a token to merge its own pull requests.
+- Majors wait for a human, and so do minor updates of Payload (a bump can need a migration), Next and React (prerendering and the RSC runtime) and Tailwind (the generated CSS); their patches merge. A rule only matches packages the project has.
 - ESLint and Vite each move as one group. TypeScript majors are held until typescript-eslint supports TypeScript 7.
 - New npm, Cargo, Actions and container releases wait a week, since compromised versions are usually pulled within days; security updates do not wait.
 - Renovate cannot age lock file maintenance or transitive lockfile updates: the package manager picks those versions. Bun repositories therefore set the same week in `bunfig.toml`, which `alint.yml` checks (`bun-minimum-release-age`, a warning while repositories adopt it):
