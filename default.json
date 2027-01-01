@@ -1,6 +1,11 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["config:recommended", "docker:pinDigests", ":semanticCommits"],
+    "extends": [
+        "config:recommended",
+        "docker:pinDigests",
+        ":semanticCommits",
+        ":disableDependencyDashboard"
+    ],
     "schedule": ["* 0-6 * * 1"],
     "timezone": "Europe/Istanbul",
     "labels": ["dependencies"],
@@ -225,6 +230,5 @@
         "labels": ["security"],
         "schedule": ["at any time"],
         "automerge": true
-    },
-    "dependencyDashboard": true
+    }
 }
