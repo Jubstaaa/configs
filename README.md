@@ -134,7 +134,7 @@ remotes:
 ```
 
 - `pre-commit` runs `eslint --fix`, then `prettier --write`, on the staged files only and stages what they fixed. Before ESLint it runs the project's `generate` script when there is one, so type-aware rules see generated types (velite, `next typegen`) in a fresh clone.
-- `pre-push` runs the local part of the `quality-gate`: `bun run verify`, the `audit` script when there is one, and alint with this package's `alint.yml` (`@asamarts/alint` 0.23.0, the version `setup-alint` in deploy-actions pins). A failing check stops the push. zizmor, actionlint, hadolint and Trivy stay in CI: they ship as Python, Go or Haskell binaries, not in the Bun dev image.
+- `pre-push` runs the `typecheck` script when there is one. Everything else stays in CI.
 - The `quality-gate` workflow stays the full check.
 
 A project whose `package.json` is not at the root sets the folder on the named jobs, which lefthook merges with the remote ones:
@@ -148,13 +148,13 @@ pre-commit:
           root: app/
 pre-push:
     jobs:
-        - name: verify
+        - name: typecheck
           root: app/
-        - name: audit
-          root: app/
-        - name: alint
-          run: bunx @asamarts/alint@0.23.0 check -c app/node_modules/@jubstaa/config/alint.yml
 ```
+
+### Required documents
+
+`alint.yml` fails a repository without a `README.md`, `LICENSE` or `AGENTS.md` (sections Commands, Standards, Documentation, Do not touch; under 60 lines; every path in it exists), an `UNLICENSED` package whose `LICENSE` grants an open source license, and a record in `docs/adr` without the expected name and sections. Templates: the `documentation-standard` skill of [skills](https://github.com/Jubstaaa/skills).
 
 ### Bundle size budgets
 
@@ -216,7 +216,7 @@ Sentry.init({
 
 ### Repository checks
 
-`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md` (a `# name` title on the first line and `## License` as the last section), `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, no `CLAUDE.md` or `AGENTS.md` at any depth and no `docs/` folder. It also fails on comments in YAML, shell scripts, Dockerfiles, TOML files and Caddyfiles, other than version pins and tool directives (`shellcheck`, `hadolint`, `renovate:`, `zizmor:`, parser directives and the shebang). It warns when a folder with a `bun.lock` has no `bunfig.toml` minimum release age next to it, on comments in Rust (other than `// SAFETY:`), SQL (other than migration markers) and CSS (other than `/*!` headers and tool directives), on a package whose README has no `## Getting started` section, and on a package without a `verify` script or a `lefthook.yml` that pulls in `lefthook/default.yml` from this repository by tag. It fails on a workflow job that runs steps without `timeout-minutes` and on a `pull_request` workflow without a `concurrency` group. The `doctor` workflow runs it on every pull request:
+`alint.yml` checks basic repository hygiene: `LICENSE`, `README.md` (a `# name` title on the first line and `## License` as the last section), `CODEOWNERS`, a committed lockfile, required `package.json` fields, `.node-version`, `.gitignore` entries, `.env.example` when an app reads credentials, no `CLAUDE.md`, no `AGENTS.md` below the root and a warning for a `docs/` folder that holds more than decision records. It also fails on comments in YAML, shell scripts, Dockerfiles, TOML files and Caddyfiles, other than version pins and tool directives (`shellcheck`, `hadolint`, `renovate:`, `zizmor:`, parser directives and the shebang). It warns when a folder with a `bun.lock` has no `bunfig.toml` minimum release age next to it, on comments in Rust (other than `// SAFETY:`), SQL (other than migration markers) and CSS (other than `/*!` headers and tool directives), on a package whose README has no `## Getting started` section, and on a package without a `verify` script or a `lefthook.yml` that pulls in `lefthook/default.yml` from this repository by tag. It fails on a workflow job that runs steps without `timeout-minutes` and on a `pull_request` workflow without a `concurrency` group. The `doctor` workflow runs it on every pull request:
 
 ```sh
 uvx alint check -c node_modules/@jubstaa/config/alint.yml

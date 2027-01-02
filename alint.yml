@@ -12,6 +12,10 @@ facts:
       file_content_matches:
           paths: package.json
           pattern: '"private":\s*true\b'
+    - id: is_unlicensed
+      file_content_matches:
+          paths: package.json
+          pattern: '"license":\s*"UNLICENSED"'
     - id: reads_credential_env
       file_content_matches:
           paths: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}']
@@ -46,6 +50,13 @@ rules:
       root_only: true
       level: error
       message: The repository needs a LICENSE file at the root.
+    - id: license-matches-package
+      kind: file_content_forbidden
+      paths: LICENSE
+      pattern: '(?i)permission is hereby granted|^\s*(?:MIT|Apache|ISC) License'
+      when: facts.is_unlicensed
+      level: error
+      message: package.json says UNLICENSED, so LICENSE must not grant an open source license; state that all rights are reserved.
     - id: codeowners-exists
       kind: file_exists
       paths: .github/CODEOWNERS
@@ -130,9 +141,45 @@ rules:
           - '*/**/AGENTS.md'
       level: error
       message: Agent instructions go in one AGENTS.md at the repository root. CLAUDE.md is tool-specific, and a nested file drifts from the skills plugin.
+    - id: agents-exists
+      kind: file_exists
+      paths: AGENTS.md
+      root_only: true
+      level: error
+      message: The repository needs an AGENTS.md at the root; the documentation-standard skill of github.com/Jubstaaa/skills has the template.
+    - id: agents-sections
+      kind: file_content_matches
+      paths: AGENTS.md
+      pattern: '(?ms)^## Commands\s*$.*^## Standards\s*$.*^## Documentation\s*$.*^## Do not touch\s*$'
+      level: error
+      message: AGENTS.md has the sections Commands, Standards, Documentation and Do not touch, in that order.
+    - id: agents-short
+      kind: file_max_lines
+      paths: AGENTS.md
+      max_lines: 60
+      level: error
+      message: AGENTS.md stays under 60 lines; link to the README and the skills instead of repeating them.
+    - id: agents-paths-resolve
+      kind: markdown_paths_resolve
+      paths: AGENTS.md
+      prefixes: [apps/, packages/, src/, scripts/, .github/]
+      level: error
+      message: This path no longer exists. Correct the documentation in the pull request that moved it.
+    - id: adr-name
+      kind: filename_regex
+      paths: 'docs/adr/**'
+      pattern: '^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$'
+      level: error
+      message: Name a decision record docs/adr/NNNN-short-title.md.
+    - id: adr-sections
+      kind: file_content_matches
+      paths: 'docs/adr/*.md'
+      pattern: '(?ms)\A# \S.*^Status: (?:Accepted|Superseded by \S+)[^\n]*$.*^## Context\s*$.*^## Decision\s*$.*^## Consequences\s*$'
+      level: error
+      message: A decision record has a title, a Status line and the sections Context, Decision and Consequences.
     - id: docs-folder
       kind: file_absent
-      paths: 'docs/**'
+      paths: ['docs/**', '!docs/adr/**']
       level: warning
       message: The README is the documentation by default. Keep docs/ only where the surface has outgrown one file (an action or package per directory) or for architecture decision records.
     - id: typescript-alias
